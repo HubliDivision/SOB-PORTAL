@@ -805,7 +805,7 @@
            INSTRUCTIONS:
            1. Open your site with ?admin=true at the end of the URL (or click the
               top-left icon / copyright text 5 times quickly) to reveal the Admin buttons.
-           2. Click "Admin: Generate Entry Code", fill in the form, and click "Copy Code".
+           2. Click "Admin: Add Entry", fill in the form, and click "Copy Code".
            3. Paste the copied snippet right underneath the line: const sobList = [
            4. Save (Commit changes) on GitHub!
 
@@ -813,75 +813,10 @@
            - SAFETY    -> "SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"
            - TECHNICAL -> "G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"
            - OTHER     -> "" (leave empty)
-
-           NOTE: Entries starting with "DEMO:" are sample placeholders.
-                 You can replace or delete them once you add your real PDFs!
            =====================================================================
         ===================================================================== */
         const sobList = [
-            {
-                sobNo: "SOB/2026/018",
-                title: "Revised Speed Restriction Guidelines During Dense Fog",
-                category: "SAFETY",
-                subCategory: "SPEED",
-                issueDate: "2026-12-24",
-                pdfUrl: "DEMO:sob-2026-018-speed-fog.pdf",
-                description: "Maximum permissible speed ceilings and caution order compliance during restricted visibility."
-            },
-            {
-                sobNo: "SOB/2026/017",
-                title: "KAVACH On-Board System Pre-Departure Self-Test Protocol",
-                category: "SAFETY",
-                subCategory: "KAVACH",
-                issueDate: "2026-12-19",
-                pdfUrl: "DEMO:sob-2026-017-kavach-test.pdf",
-                description: "Mandatory verification steps for Loco Pilots before entering KAVACH-fitted automatic sections."
-            },
-            {
-                sobNo: "SOB/2026/015",
-                title: "WAG-9 / WAP-7 Regenerative Braking & Troubleshooting Guide",
-                category: "TECHNICAL",
-                subCategory: "LOCO",
-                issueDate: "2026-11-10",
-                pdfUrl: "DEMO:sob-2026-015-loco-brake.pdf",
-                description: "Quick fault-isolation steps for traction converter alerts and brake feel test parameters."
-            },
-            {
-                sobNo: "SOB/2025/042",
-                title: "Safety Precautions During OHE Power Block & Permit-to-Work",
-                category: "SAFETY",
-                subCategory: "OHE",
-                issueDate: "2025-09-18",
-                pdfUrl: "DEMO:sob-2025-042-ohe-safety.pdf",
-                description: "Updated isolation, earthing, and crew clearance procedures near 25kV AC overhead equipment."
-            },
-            {
-                sobNo: "SOB/2025/029",
-                title: "Correction Memo No. 04 to Working Time Table (WTT)",
-                category: "TECHNICAL",
-                subCategory: "CORRECTION MEMO",
-                issueDate: "2025-06-05",
-                pdfUrl: "DEMO:sob-2025-029-correction-memo.pdf",
-                description: "Revised sectional running times and updated temporary halt schedule effective immediately."
-            },
-            {
-                sobNo: "SOB/2025/011",
-                title: "Crew Lobby Sign-On & Breathalyzer Testing Compliance",
-                category: "OTHER",
-                subCategory: "",
-                issueDate: "2025-02-14",
-                pdfUrl: "DEMO:sob-2025-011-crew-lobby.pdf",
-                description: "General administrative instructions regarding CMS sign-on, rest hours, and running room allocation."
-            },
-            {
-                sobNo: "SOB/2024/064",
-                title: "Securing of Stabled Loads & Handbrake Verification Checklist",
-                category: "SAFETY",
-                subCategory: "SECURING",
-                issueDate: "2024-08-22",
-                pdfUrl: "DEMO:sob-2024-064-securing-loads.pdf",
-                description: "Standardized procedures for securing stabled trains on gradients using wooden wedges and safety chains."
-            }
+            // Paste your first SOB entry here (generated from Admin: Add Entry)
         ];
 
         /* =====================================================================
@@ -1754,12 +1689,30 @@
             // Update results counter
             const total = sobList.length;
             const shown = filtered.length;
-            resultsCount.textContent = shown === total
-                ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
-                : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
+            if (total === 0) {
+                resultsCount.textContent = "No instructions published yet";
+            } else {
+                resultsCount.textContent = shown === total
+                    ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
+                    : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
+            }
 
             // Handle empty state
             if (shown === 0) {
+                const emptyTitle = emptyState.querySelector("h3");
+                const emptyDesc = emptyState.querySelector("p");
+
+                if (total === 0) {
+                    if (emptyTitle) emptyTitle.textContent = "No instructions available yet";
+                    if (emptyDesc) emptyDesc.textContent = "This portal is ready for your first document. Open Admin Mode to generate an SOB entry and paste it into index.html on GitHub.";
+                } else {
+                    if (emptyTitle) emptyTitle.textContent = "No matching instructions found";
+                    if (emptyDesc) emptyDesc.textContent = "No documents match your current search or category selection. Try a different keyword or reset the filters.";
+                }
+
+                emptyClearBtn.classList.toggle("hidden", total === 0);
+                emptyClearBtn.classList.toggle("inline-flex", total !== 0);
+
                 documentContainer.innerHTML = "";
                 documentContainer.classList.add("hidden");
                 emptyState.classList.remove("hidden");
