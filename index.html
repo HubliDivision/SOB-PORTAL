@@ -59,10 +59,11 @@
                 </div>
 
                 <!-- Subtle Top-Right Admin Button (Hidden from regular visitors by default) -->
-                <div id="headerAdminWrap" class="hidden items-center gap-2 self-start sm:self-center">
+                <div id="headerAdminWrap" class="hidden flex-wrap items-center gap-2 self-start sm:self-center">
                     <button
                         type="button"
                         data-open-admin
+                        data-admin-tab="add"
                         class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer backdrop-blur-sm"
                         title="Generate code for a new SOB entry"
                     >
@@ -70,6 +71,18 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                         </svg>
                         <span>Admin: Add Entry</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-open-admin
+                        data-admin-tab="manage"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 px-3.5 py-2 text-xs font-semibold text-rose-100 transition cursor-pointer backdrop-blur-sm"
+                        title="Manage or delete existing SOB entries"
+                    >
+                        <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        <span>Manage / Delete</span>
                     </button>
                     <button
                         id="hideAdminBtn"
@@ -190,28 +203,52 @@
                 </div>
             </div>
 
-            <!-- Row 2: Primary Category Filter Buttons -->
+            <!-- Row 2: Primary Category Filter Tabs -->
             <div class="mt-4 pt-4 border-t border-slate-100">
-                <div class="flex flex-wrap items-center gap-2.5" id="primaryCategoryBar" role="tablist" aria-label="Primary categories">
+                <div id="primaryCategoryBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Primary categories">
                     <!-- Populated dynamically -->
                 </div>
             </div>
 
-            <!-- Row 3: Dynamic Sub-Category Filter Pills (Hidden unless SAFETY or TECHNICAL is active) -->
-            <div
-                id="subCategoryWrapper"
-                class="hidden mt-4 pt-4 border-t border-dashed border-slate-200 transition-all duration-200"
-            >
-                <div class="flex flex-col gap-3">
-                    <span id="subCategoryLabel" class="text-base sm:text-lg font-extrabold uppercase tracking-wider text-slate-800 shrink-0">
-                        Sub-Category:
-                    </span>
-                    <div class="flex flex-wrap items-center gap-2.5" id="subCategoryBar" role="tablist" aria-label="Subcategories">
-                        <!-- Populated dynamically -->
-                    </div>
+            <!-- Row 3: Dynamic Sub-Category Filter Pills (Shown for SAFETY & TECHNICAL) -->
+            <div id="subCategoryWrapper" class="hidden mt-4 pt-4 border-t border-slate-200">
+                <p id="subCategoryLabel" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-slate-700 mb-3"></p>
+                <div id="subCategoryBar" class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Sub-categories">
+                    <!-- Populated dynamically -->
                 </div>
             </div>
         </section>
+
+        <!-- Admin Unsaved Changes Banner (Shown only in Admin Mode after deleting entries) -->
+        <div
+            id="unsavedChangesBanner"
+            class="hidden mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm"
+        >
+            <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-amber-900">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                </svg>
+                <p>
+                    <strong id="unsavedBannerCount">1 entry</strong> removed in this preview. Copy the updated <code class="font-mono bg-amber-100 px-1 rounded text-xs">sobList</code> and paste it into GitHub to save for everyone.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button
+                    id="bannerOpenManageBtn"
+                    type="button"
+                    class="rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                >
+                    Copy Updated Code
+                </button>
+                <button
+                    id="bannerRestoreBtn"
+                    type="button"
+                    class="rounded-xl border border-amber-300 bg-white hover:bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-900 transition cursor-pointer"
+                >
+                    Restore
+                </button>
+            </div>
+        </div>
 
         <!-- Active Results Count & Clear Filters Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
@@ -271,7 +308,7 @@
                 <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                 </svg>
-                <span>Admin: Generate Entry Code</span>
+                <span>Admin: Add / Delete Entries</span>
             </button>
         </div>
     </footer>
@@ -281,25 +318,22 @@
     <!-- =================================================================== -->
     <div
         id="pdfModal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pdfModalTitle"
     >
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <!-- Modal Header -->
-            <div class="bg-[#0f172a] text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
+            <div class="bg-[#0f172a] text-white px-4 sm:px-5 py-3.5 flex items-start sm:items-center justify-between gap-3 shrink-0">
                 <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <span id="pdfModalNumber" class="font-bold font-mono text-blue-300 tracking-wide">SOB-2026-00</span>
-                        <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border">CATEGORY</span>
-                        <span id="pdfModalSubBadge" class="hidden inline-flex items-center rounded-md bg-white/10 border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-200">SUB</span>
-                        <span class="text-slate-400 hidden sm:inline">&bull;</span>
-                        <span id="pdfModalDate" class="text-slate-300 text-[11px]">29 Dec 2026</span>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="pdfModalNumber" class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold font-mono text-blue-200"></span>
+                        <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border"></span>
+                        <span id="pdfModalSubBadge" class="hidden items-center rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"></span>
+                        <span id="pdfModalDate" class="text-xs text-slate-300"></span>
                     </div>
-                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate mt-1">
-                        Document Title
-                    </h2>
+                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <a
@@ -307,17 +341,17 @@
                         href="#"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition"
+                        class="hidden items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition"
                     >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <span>Open in New Tab</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                         </svg>
-                        <span class="hidden sm:inline">Open in New Tab</span>
                     </a>
                     <button
                         id="closePdfModalBtn"
                         type="button"
-                        aria-label="Close document viewer"
+                        aria-label="Close PDF viewer"
                         class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 hover:text-white transition cursor-pointer"
                     >
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -328,48 +362,42 @@
             </div>
 
             <!-- Modal Body -->
-            <div class="flex-1 bg-slate-200 relative overflow-hidden">
-                <!-- Loading Spinner Overlay -->
-                <div id="pdfLoadingSpinner" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-100/95">
-                    <div class="w-10 h-10 border-4 border-slate-300 border-t-blue-600 rounded-full animate-spin"></div>
-                    <p class="text-xs font-semibold text-slate-600 mt-3">Loading PDF preview...</p>
+            <div class="relative flex-1 bg-slate-100 overflow-hidden">
+                <!-- Loading Spinner -->
+                <div id="pdfLoadingSpinner" class="hidden absolute inset-0 items-center justify-center bg-slate-100 z-10">
+                    <div class="flex flex-col items-center gap-3 text-slate-600">
+                        <div class="w-10 h-10 rounded-full border-4 border-slate-300 border-t-blue-600 animate-spin"></div>
+                        <p class="text-sm font-medium">Loading PDF document...</p>
+                    </div>
                 </div>
 
-                <!-- Real PDF / Google Drive Iframe -->
-                <iframe
-                    id="pdfIframe"
-                    title="PDF Document Viewer"
-                    class="w-full h-full border-0 bg-white hidden"
-                    allow="autoplay"
-                ></iframe>
+                <!-- Embedded PDF Frame -->
+                <iframe id="pdfIframe" title="PDF Document Viewer" class="w-full h-full border-0" allow="autoplay"></iframe>
 
-                <!-- Sample Placeholder Notice (Shown for DEMO: entries) -->
-                <div id="pdfDemoNotice" class="hidden w-full h-full flex items-center justify-center p-6 overflow-y-auto">
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-300 max-w-lg w-full p-6 sm:p-8 text-center">
-                        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                <!-- Demo Entry Notice -->
+                <div id="pdfDemoNotice" class="hidden absolute inset-0 items-center justify-center p-6 overflow-y-auto bg-slate-50">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm max-w-lg w-full p-6 text-center space-y-4">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                         </div>
-                        <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 uppercase tracking-wide">
-                            Sample Demo Entry
-                        </span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mt-3">
-                            Your Real PDF Will Load Here
-                        </h3>
-                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                            This is a sample railway entry so you can test the filters and viewer. Paste a public <strong>Google Drive</strong> link or upload a file to your <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs text-slate-800">pdfs/</code> folder on GitHub to view the real document right inside this window.
-                        </p>
-                        <div class="mt-5 bg-slate-50 rounded-xl border border-slate-200 p-4 text-left text-xs text-slate-600 space-y-1.5">
-                            <p><strong class="text-slate-800">SOB Number:</strong> <span id="demoSobNum"></span></p>
-                            <p><strong class="text-slate-800">Category:</strong> <span id="demoSobCat"></span></p>
-                            <p><strong class="text-slate-800">Issue Date:</strong> <span id="demoSobDate"></span></p>
-                            <p><strong class="text-slate-800">Remarks:</strong> <span id="demoSobDesc"></span></p>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Sample Demo Entry</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                This is a placeholder entry for testing. Replace its <code class="font-mono bg-slate-100 px-1 rounded">DEMO:</code> link with a real Google Drive PDF link or delete it in Admin Mode.
+                            </p>
+                        </div>
+                        <div class="text-left rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700 space-y-1.5">
+                            <p><strong class="text-slate-900">SOB No.:</strong> <span id="demoSobNum"></span></p>
+                            <p><strong class="text-slate-900">Category:</strong> <span id="demoSobCat"></span></p>
+                            <p><strong class="text-slate-900">Issue Date:</strong> <span id="demoSobDate"></span></p>
+                            <p><strong class="text-slate-900">Remarks:</strong> <span id="demoSobDesc"></span></p>
                         </div>
                         <button
                             id="closeDemoBtn"
                             type="button"
-                            class="mt-6 w-full sm:w-auto rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-6 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+                            class="inline-flex items-center justify-center rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
                         >
                             Close Preview
                         </button>
@@ -380,7 +408,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- ADMIN: GENERATE ENTRY CODE MODAL                                    -->
+    <!-- ADMIN PANEL MODAL (ADD NEW ENTRY & MANAGE / DELETE)                 -->
     <!-- =================================================================== -->
     <div
         id="adminModal"
@@ -389,12 +417,12 @@
         aria-modal="true"
         aria-labelledby="adminModalTitle"
     >
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 my-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-slate-200 my-auto">
             <!-- Header -->
             <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between gap-3">
                 <div>
-                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">+ Admin: Generate Entry Code</h2>
-                    <p class="text-xs text-blue-200/80 mt-0.5">Create a ready-to-paste entry for <code class="font-mono text-blue-300">index.html</code> without coding errors.</p>
+                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">Admin Panel &mdash; SOB Manager</h2>
+                    <p class="text-xs text-blue-200/80 mt-0.5">Add new entries or delete existing ones (password required to delete).</p>
                 </div>
                 <button
                     id="closeAdminModalBtn"
@@ -408,8 +436,39 @@
                 </button>
             </div>
 
-            <!-- Form Body -->
-            <div class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-4">
+            <!-- Admin Modal Tabs -->
+            <div class="bg-slate-100 border-b border-slate-200 px-5 pt-3 flex items-center gap-2" role="tablist">
+                <button
+                    id="adminTabAdd"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>Add New Entry</span>
+                </button>
+                <button
+                    id="adminTabManage"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="inline-flex items-center gap-2 rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span>Manage / Delete</span>
+                    <span id="adminManageCountBadge" class="rounded-md bg-slate-200 px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 tabular-nums">0</span>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto">
+                <!-- TAB 1: ADD NEW ENTRY -->
+                <div id="adminPanelAdd" class="space-y-4">
                 <form id="adminForm" class="space-y-4" onsubmit="return false;">
                     <!-- Title & SOB Number -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -553,8 +612,80 @@
                         <ol class="list-decimal list-inside space-y-0.5 text-blue-800">
                             <li>Open <code class="bg-white/80 px-1 rounded font-mono">index.html</code> in your GitHub repository and click the <strong>pencil (Edit)</strong> icon.</li>
                             <li>Press <strong>Ctrl + F</strong> to find <code class="bg-white/80 px-1 rounded font-mono">const sobList = [</code>, then paste this code right below the <code class="bg-white/80 px-1 rounded font-mono">[</code> bracket.</li>
-                            <li>Click the green <strong>Commit changes</strong> button to publish (updates live in 1–2 minutes).</li>
+                            <li>Click the green <strong>Commit changes</strong> button to publish (updates live in 1&ndash;2 minutes).</li>
                         </ol>
+                    </div>
+                </div>
+                </div>
+
+                <!-- TAB 2: MANAGE / DELETE EXISTING ENTRIES -->
+                <div id="adminPanelManage" class="hidden space-y-4">
+                    <!-- Quick Note -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600 leading-relaxed">
+                        <strong class="text-slate-800">How deletion works:</strong> Deleting an entry requires your Admin Delete Password. Because this portal is hosted on static GitHub Pages, deletions update the live view here immediately&mdash;then click <strong>Copy Updated sobList</strong> below and replace <code class="bg-white px-1 rounded border border-slate-200 font-mono text-slate-800">const sobList = [ ... ];</code> inside <code class="bg-white px-1 rounded border border-slate-200 font-mono text-slate-800">index.html</code> on GitHub to save permanently for everyone.
+                    </div>
+
+                    <!-- Search & Bulk Actions -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <input
+                            type="text"
+                            id="adminManageSearch"
+                            placeholder="Filter entries by SOB no., title, or category..."
+                            class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                        >
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                                id="deleteAllDemoBtn"
+                                type="button"
+                                class="hidden inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                                <span id="deleteAllDemoBtnText">Delete All Demo</span>
+                            </button>
+                            <button
+                                id="restoreSobListBtn"
+                                type="button"
+                                class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition cursor-pointer"
+                            >
+                                <span>Restore Original</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Entries List -->
+                    <div id="adminManageList" class="max-h-64 overflow-y-auto space-y-2 pr-1">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Updated sobList Export Section -->
+                    <div class="pt-4 border-t border-slate-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Updated Full sobList Code</span>
+                                <span id="unsavedCodeBadge" class="hidden rounded-full bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">Unsaved Changes</span>
+                            </div>
+                            <button
+                                id="copyUpdatedListBtn"
+                                type="button"
+                                class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer shadow-sm"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span id="copyUpdatedListBtnText">Copy Updated sobList</span>
+                            </button>
+                        </div>
+                        <pre id="updatedSobListBox" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs font-mono max-h-52 overflow-auto leading-relaxed border border-slate-800 select-all"></pre>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+                            <p class="font-bold">How to save deletions permanently on GitHub (3 Steps):</p>
+                            <ol class="list-decimal list-inside space-y-0.5 text-amber-800">
+                                <li>Click <strong>Copy Updated sobList</strong> above, then open <code class="bg-white/80 px-1 rounded font-mono">index.html</code> on GitHub and click the <strong>pencil (Edit)</strong> icon.</li>
+                                <li>Find <code class="bg-white/80 px-1 rounded font-mono">const sobList = [</code> and select everything down to its closing <code class="bg-white/80 px-1 rounded font-mono">];</code>.</li>
+                                <li>Press <strong>Ctrl + V</strong> to replace it, then click <strong>Commit changes</strong> twice (updates live in 1&ndash;2 minutes).</li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -562,9 +693,103 @@
     </div>
 
     <!-- =================================================================== -->
+    <!-- PASSWORD-PROTECTED DELETE CONFIRMATION MODAL                        -->
+    <!-- =================================================================== -->
+    <div
+        id="deleteConfirmModal"
+        class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deleteModalTitle"
+    >
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
+            <div class="bg-rose-600 text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="deleteModalTitle" class="text-base font-bold">Confirm Delete SOB</h3>
+                        <p class="text-[11px] text-rose-100">Admin password verification required</p>
+                    </div>
+                </div>
+                <button
+                    id="closeDeleteModalBtn"
+                    type="button"
+                    aria-label="Close delete confirmation"
+                    class="rounded-xl bg-rose-700 hover:bg-rose-800 p-1.5 text-rose-100 hover:text-white transition cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="deletePasswordForm" class="p-5 space-y-4">
+                <p id="deleteModalMessage" class="text-sm text-slate-600">
+                    Are you sure you want to delete this instruction?
+                </p>
+
+                <div id="deleteModalTargetBox" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div>
+                    <label for="deletePasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                        Enter Admin Password <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="deletePasswordInput"
+                            autocomplete="off"
+                            required
+                            placeholder="Enter password to confirm delete"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20"
+                        >
+                        <button
+                            id="toggleDeletePassBtn"
+                            type="button"
+                            aria-label="Toggle password visibility"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="deletePasswordError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+                        Incorrect password. Please try again.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button
+                        id="cancelDeleteBtn"
+                        type="button"
+                        class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        id="confirmDeleteBtn"
+                        type="submit"
+                        class="rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer shadow-sm"
+                    >
+                        Confirm Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
     <!-- TOAST NOTIFICATION                                                  -->
     <!-- =================================================================== -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5">
         <span id="toastIcon" class="text-emerald-400 shrink-0"></span>
         <span id="toastMessage">Notification</span>
     </div>
@@ -663,6 +888,11 @@
            CATEGORY CONFIGURATION & APPLICATION LOGIC
            (No need to edit anything below this line!)
         ===================================================================== */
+        // Password required to delete SOB entries when Admin Mode is enabled.
+        // Note: Because this file is hosted on a public GitHub Pages site, anyone can
+        // view the page source. Only your GitHub login can permanently edit the live site.
+        const ADMIN_DELETE_PASSWORD = "Abhi9415@";
+
         const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER"];
 
         const SUB_CATEGORIES = {
@@ -718,8 +948,13 @@
         let secretClickCount = 0;
         let secretClickTimer = null;
         let toastTimer = null;
+        let initialSobListBackup = [];
+        let hasUnsavedChanges = false;
+        let deletedCount = 0;
+        let activeAdminTab = "add"; // "add" or "manage"
+        let pendingDeleteAction = null; // { mode: "single", index } or { mode: "allDemo" }
 
-        // DOM References
+        // Core DOM Elements
         const statsBar = document.getElementById("statsBar");
         const primaryCategoryBar = document.getElementById("primaryCategoryBar");
         const subCategoryWrapper = document.getElementById("subCategoryWrapper");
@@ -777,15 +1012,57 @@
         const copyCodeBtn = document.getElementById("copyCodeBtn");
         const copyCodeBtnText = document.getElementById("copyCodeBtnText");
 
+        // Admin Tabs, Manage / Delete & Unsaved Banner Elements
+        const adminTabAdd = document.getElementById("adminTabAdd");
+        const adminTabManage = document.getElementById("adminTabManage");
+        const adminPanelAdd = document.getElementById("adminPanelAdd");
+        const adminPanelManage = document.getElementById("adminPanelManage");
+        const adminManageCountBadge = document.getElementById("adminManageCountBadge");
+        const adminManageSearch = document.getElementById("adminManageSearch");
+        const adminManageList = document.getElementById("adminManageList");
+        const deleteAllDemoBtn = document.getElementById("deleteAllDemoBtn");
+        const deleteAllDemoBtnText = document.getElementById("deleteAllDemoBtnText");
+        const restoreSobListBtn = document.getElementById("restoreSobListBtn");
+        const unsavedCodeBadge = document.getElementById("unsavedCodeBadge");
+        const updatedSobListBox = document.getElementById("updatedSobListBox");
+        const copyUpdatedListBtn = document.getElementById("copyUpdatedListBtn");
+        const copyUpdatedListBtnText = document.getElementById("copyUpdatedListBtnText");
+        const unsavedChangesBanner = document.getElementById("unsavedChangesBanner");
+        const unsavedBannerCount = document.getElementById("unsavedBannerCount");
+        const bannerOpenManageBtn = document.getElementById("bannerOpenManageBtn");
+        const bannerRestoreBtn = document.getElementById("bannerRestoreBtn");
+
+        // Delete Confirmation Modal Elements
+        const deleteConfirmModal = document.getElementById("deleteConfirmModal");
+        const deleteModalTitle = document.getElementById("deleteModalTitle");
+        const deleteModalMessage = document.getElementById("deleteModalMessage");
+        const deleteModalTargetBox = document.getElementById("deleteModalTargetBox");
+        const deletePasswordForm = document.getElementById("deletePasswordForm");
+        const deletePasswordInput = document.getElementById("deletePasswordInput");
+        const toggleDeletePassBtn = document.getElementById("toggleDeletePassBtn");
+        const deletePasswordError = document.getElementById("deletePasswordError");
+        const closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn");
+        const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+
         // Toast Elements
         const toast = document.getElementById("toast");
         const toastIcon = document.getElementById("toastIcon");
         const toastMessage = document.getElementById("toastMessage");
 
         /**
-         * Shows or hides the Admin buttons (kept hidden for regular visitors by default).
+         * Locks or unlocks page scrolling based on whether any modal is currently open.
          */
-        function setAdminMode(enabled, notify = false) {
+        function syncBodyScrollLock() {
+            const anyOpen = [pdfModal, adminModal, deleteConfirmModal].some(
+                modal => modal && !modal.classList.contains("hidden")
+            );
+            document.body.classList.toggle("overflow-hidden", anyOpen);
+        }
+
+        /**
+         * Shows or hides the Admin buttons and card Delete icons (hidden for regular visitors by default).
+         */
+        function setAdminMode(enabled, notify = false, shouldRender = true) {
             isAdminMode = Boolean(enabled);
 
             if (headerAdminWrap) {
@@ -798,10 +1075,16 @@
             }
 
             if (!isAdminMode) {
+                if (deleteConfirmModal && !deleteConfirmModal.classList.contains("hidden")) {
+                    deleteConfirmModal.classList.add("hidden");
+                    deleteConfirmModal.classList.remove("flex");
+                    pendingDeleteAction = null;
+                }
                 if (adminModal && !adminModal.classList.contains("hidden")) {
                     adminModal.classList.add("hidden");
-                    document.body.classList.remove("overflow-hidden");
                 }
+                syncBodyScrollLock();
+
                 // Remove ?admin=... or #admin from the address bar when hiding
                 try {
                     const url = new URL(window.location.href);
@@ -822,9 +1105,16 @@
                 }
             }
 
+            if (typeof updateUnsavedBanner === "function") {
+                updateUnsavedBanner();
+            }
+            if (shouldRender && typeof renderDocuments === "function") {
+                renderDocuments();
+            }
+
             if (notify) {
                 showToast(
-                    isAdminMode ? "Admin mode enabled. Admin buttons are now visible." : "Admin mode hidden.",
+                    isAdminMode ? "Admin mode enabled. Add & Delete options are now visible." : "Admin mode hidden.",
                     "info"
                 );
             }
@@ -1301,16 +1591,31 @@
                             </svg>
                             <span>${escapeHtml(issueDate)}</span>
                         </div>
-                        <button
-                            type="button"
-                            data-open-doc="${index}"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
-                        >
-                            <span>View PDF</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            ${isAdminMode ? `
+                                <button
+                                    type="button"
+                                    data-delete-doc="${index}"
+                                    title="Delete ${escapeHtml(sobNo)} (Admin)"
+                                    aria-label="Delete ${escapeHtml(sobNo)}"
+                                    class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white p-2 transition cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            ` : ""}
+                            <button
+                                type="button"
+                                data-open-doc="${index}"
+                                class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                            >
+                                <span>View PDF</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </article>
             `;
@@ -1375,16 +1680,32 @@
                             </svg>
                             <span>${escapeHtml(issueDate)}</span>
                         </span>
-                        <button
-                            type="button"
-                            data-open-doc="${index}"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer"
-                        >
-                            <span>View PDF</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            ${isAdminMode ? `
+                                <button
+                                    type="button"
+                                    data-delete-doc="${index}"
+                                    title="Delete ${escapeHtml(sobNo)} (Admin)"
+                                    aria-label="Delete ${escapeHtml(sobNo)}"
+                                    class="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white px-3 py-2 text-xs font-semibold transition cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">Delete</span>
+                                </button>
+                            ` : ""}
+                            <button
+                                type="button"
+                                data-open-doc="${index}"
+                                class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                            >
+                                <span>View PDF</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </article>
             `;
@@ -1532,14 +1853,24 @@
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    const cat = btn.getAttribute("data-filter-cat");
-                    const sub = btn.getAttribute("data-filter-sub");
+                    const cat = btn.getAttribute("data-filter-cat") || "ALL";
+                    const sub = btn.getAttribute("data-filter-sub") || "ALL";
                     activeCategory = cat;
-                    activeSubCategory = sub || "ALL";
+                    activeSubCategory = sub;
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
                     renderDocuments();
+                });
+            });
+
+            documentContainer.querySelectorAll("[data-delete-doc]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute("data-delete-doc"));
+                    if (!Number.isNaN(idx) && sobList[idx]) {
+                        openDeleteConfirmModal({ mode: "single", index: idx });
+                    }
                 });
             });
 
@@ -1618,7 +1949,7 @@
         function closePdfModal() {
             pdfModal.classList.add("hidden");
             pdfModal.classList.remove("flex");
-            document.body.classList.remove("overflow-hidden");
+            syncBodyScrollLock();
             pdfIframe.src = "";
             pdfLoadingSpinner.classList.add("hidden");
             pdfLoadingSpinner.classList.remove("flex");
@@ -1695,26 +2026,32 @@
         }
 
         /**
-         * Copies the generated code snippet to the clipboard using execCommand for iframe compatibility.
+         * Copies text to the clipboard using execCommand for iframe compatibility.
+         */
+        function copyTextToClipboard(text) {
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = text;
+            tempTextarea.setAttribute("readonly", "");
+            tempTextarea.style.position = "fixed";
+            tempTextarea.style.opacity = "0";
+            tempTextarea.style.pointerEvents = "none";
+            document.body.appendChild(tempTextarea);
+            tempTextarea.focus();
+            tempTextarea.select();
+            const copied = document.execCommand("copy");
+            document.body.removeChild(tempTextarea);
+            return copied;
+        }
+
+        /**
+         * Copies the generated single-entry code snippet to the clipboard.
          */
         function copyGeneratedCode() {
             const text = generatedCodeBox.textContent || "";
             if (!text) return;
 
             try {
-                const tempTextarea = document.createElement("textarea");
-                tempTextarea.value = text;
-                tempTextarea.setAttribute("readonly", "");
-                tempTextarea.style.position = "fixed";
-                tempTextarea.style.opacity = "0";
-                tempTextarea.style.pointerEvents = "none";
-                document.body.appendChild(tempTextarea);
-                tempTextarea.focus();
-                tempTextarea.select();
-                const copied = document.execCommand("copy");
-                document.body.removeChild(tempTextarea);
-
-                if (copied) {
+                if (copyTextToClipboard(text)) {
                     copyCodeBtnText.textContent = "Copied!";
                     showToast("Entry code copied! Paste it into sobList on GitHub.", "success");
                     setTimeout(() => {
@@ -1730,6 +2067,344 @@
         }
 
         /**
+         * Switches between the "Add New Entry" and "Manage / Delete" tabs inside the Admin modal.
+         */
+        function switchAdminTab(tabName) {
+            activeAdminTab = tabName === "manage" ? "manage" : "add";
+            const isAdd = activeAdminTab === "add";
+
+            adminTabAdd.setAttribute("aria-selected", String(isAdd));
+            adminTabManage.setAttribute("aria-selected", String(!isAdd));
+
+            adminTabAdd.className = isAdd
+                ? "inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer"
+                : "inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+
+            adminTabManage.className = !isAdd
+                ? "inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer"
+                : "inline-flex items-center gap-2 rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+
+            adminPanelAdd.classList.toggle("hidden", !isAdd);
+            adminPanelManage.classList.toggle("hidden", isAdd);
+
+            if (isAdd) {
+                updateGeneratedCode();
+            } else {
+                renderAdminManageList();
+            }
+        }
+
+        /**
+         * Opens the Admin Panel modal on the requested tab.
+         */
+        function openAdminModal(tabName = "add") {
+            switchAdminTab(tabName);
+            adminModal.classList.remove("hidden");
+            syncBodyScrollLock();
+        }
+
+        /**
+         * Closes the Admin Panel modal.
+         */
+        function closeAdminModal() {
+            adminModal.classList.add("hidden");
+            syncBodyScrollLock();
+        }
+
+        /**
+         * Shows or hides the top unsaved changes banner and Admin export badge.
+         */
+        function updateUnsavedBanner() {
+            const showBanner = isAdminMode && hasUnsavedChanges;
+            if (unsavedChangesBanner) {
+                unsavedChangesBanner.classList.toggle("hidden", !showBanner);
+                unsavedChangesBanner.classList.toggle("flex", showBanner);
+            }
+            if (unsavedBannerCount) {
+                unsavedBannerCount.textContent = `${deletedCount} entr${deletedCount === 1 ? "y" : "ies"}`;
+            }
+            if (unsavedCodeBadge) {
+                unsavedCodeBadge.classList.toggle("hidden", !hasUnsavedChanges);
+            }
+            if (restoreSobListBtn) {
+                restoreSobListBtn.classList.toggle("hidden", !hasUnsavedChanges);
+                restoreSobListBtn.classList.toggle("inline-flex", hasUnsavedChanges);
+            }
+        }
+
+        /**
+         * Builds the full, cleanly formatted `const sobList = [ ... ];` code string for GitHub.
+         */
+        function buildFullSobListCode() {
+            if (sobList.length === 0) {
+                return "        const sobList = [\n\n        ];";
+            }
+
+            const blocks = sobList.map(doc => {
+                const lines = [
+                    "            {",
+                    `                sobNo: ${JSON.stringify(getSobNumber(doc))},`,
+                    `                title: ${JSON.stringify(String(doc.title || "").trim())},`,
+                    `                category: ${JSON.stringify(getCategory(doc))},`,
+                    `                subCategory: ${JSON.stringify(getSubCategory(doc))},`,
+                    `                issueDate: ${JSON.stringify(getIssueDate(doc))},`,
+                    `                pdfUrl: ${JSON.stringify(getPdfUrl(doc))},`,
+                    `                description: ${JSON.stringify(String(doc.description || "").trim())}${typeof doc.isNew === "boolean" ? "," : ""}`
+                ];
+                if (typeof doc.isNew === "boolean") {
+                    lines.push(`                isNew: ${doc.isNew}`);
+                }
+                lines.push("            }");
+                return lines.join("\n");
+            });
+
+            return `        const sobList = [\n${blocks.join(",\n")}\n        ];`;
+        }
+
+        /**
+         * Renders the Manage / Delete list and updates the full `sobList` export code box.
+         */
+        function renderAdminManageList() {
+            if (!adminManageList) return;
+
+            const filterText = (adminManageSearch ? adminManageSearch.value : "").trim().toLowerCase();
+            const demoCount = sobList.filter(doc => getPdfUrl(doc).startsWith("DEMO:")).length;
+
+            if (adminManageCountBadge) {
+                adminManageCountBadge.textContent = String(sobList.length);
+            }
+
+            if (deleteAllDemoBtn) {
+                deleteAllDemoBtn.classList.toggle("hidden", demoCount === 0);
+                deleteAllDemoBtn.classList.toggle("inline-flex", demoCount === 0 ? false : true);
+                if (deleteAllDemoBtnText) {
+                    deleteAllDemoBtnText.textContent = `Delete All Demo (${demoCount})`;
+                }
+            }
+
+            const filtered = sobList
+                .map((doc, index) => ({ doc, index }))
+                .filter(({ doc }) => {
+                    if (!filterText) return true;
+                    const haystack = [
+                        getSobNumber(doc),
+                        doc.title,
+                        getCategory(doc),
+                        getSubCategory(doc),
+                        getIssueDate(doc)
+                    ].join(" ").toLowerCase();
+                    return haystack.includes(filterText);
+                });
+
+            if (filtered.length === 0) {
+                adminManageList.innerHTML = `
+                    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
+                        ${sobList.length === 0 ? "No SOB entries remain in the list." : "No entries match your filter."}
+                    </div>
+                `;
+            } else {
+                adminManageList.innerHTML = filtered.map(({ doc, index }) => {
+                    const sobNo = getSobNumber(doc);
+                    const cat = getCategory(doc);
+                    const sub = getSubCategory(doc);
+                    const style = CATEGORY_STYLES[cat];
+                    const dateStr = formatDate(getIssueDate(doc));
+                    const isDemo = getPdfUrl(doc).startsWith("DEMO:");
+
+                    return `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 hover:border-slate-300 transition">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span class="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(sobNo)}</span>
+                                    <span class="font-bold uppercase px-2 py-0.5 rounded border ${style.badge}">${escapeHtml(cat)}</span>
+                                    ${sub ? `<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(sub)}</span>` : ""}
+                                    ${isDemo ? `<span class="font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Demo</span>` : ""}
+                                    <span class="text-slate-400">${escapeHtml(dateStr)}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">
+                                    ${escapeHtml(doc.title || "Untitled Instruction")}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                data-manage-delete="${index}"
+                                class="inline-flex items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-1.5 text-xs font-semibold transition cursor-pointer shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                                <span>Delete</span>
+                            </button>
+                        </div>
+                    `;
+                }).join("");
+
+                adminManageList.querySelectorAll("[data-manage-delete]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.getAttribute("data-manage-delete"));
+                        if (!Number.isNaN(idx) && sobList[idx]) {
+                            openDeleteConfirmModal({ mode: "single", index: idx });
+                        }
+                    });
+                });
+            }
+
+            if (updatedSobListBox) {
+                updatedSobListBox.textContent = buildFullSobListCode();
+            }
+            updateUnsavedBanner();
+        }
+
+        /**
+         * Opens the password-protected delete confirmation modal.
+         */
+        function openDeleteConfirmModal(action) {
+            if (!isAdminMode) {
+                showToast("Enable Admin Mode first to delete entries.", "error");
+                return;
+            }
+
+            pendingDeleteAction = action;
+            deletePasswordInput.value = "";
+            deletePasswordInput.type = "password";
+            deletePasswordError.classList.add("hidden");
+
+            if (action.mode === "allDemo") {
+                const demoCount = sobList.filter(doc => getPdfUrl(doc).startsWith("DEMO:")).length;
+                if (demoCount === 0) {
+                    showToast("There are no demo entries left to delete.", "info");
+                    return;
+                }
+                deleteModalTitle.textContent = "Delete All Demo Entries";
+                deleteModalMessage.textContent = `Enter your Admin password to remove all ${demoCount} sample demo entr${demoCount === 1 ? "y" : "ies"} from the portal preview.`;
+                deleteModalTargetBox.innerHTML = `
+                    <p><strong class="text-slate-900">Action:</strong> Remove all entries whose PDF link starts with <code class="font-mono bg-slate-200 px-1 rounded">DEMO:</code></p>
+                    <p><strong class="text-slate-900">Entries affected:</strong> ${demoCount} demo entr${demoCount === 1 ? "y" : "ies"} (your real entries will stay safe)</p>
+                `;
+            } else {
+                const doc = sobList[action.index];
+                if (!doc) return;
+                deleteModalTitle.textContent = "Confirm Delete SOB";
+                deleteModalMessage.textContent = "Enter your Admin password to delete this instruction from the portal preview:";
+                deleteModalTargetBox.innerHTML = `
+                    <p><strong class="text-slate-900">SOB No.:</strong> ${escapeHtml(getSobNumber(doc))}</p>
+                    <p><strong class="text-slate-900">Title:</strong> ${escapeHtml(doc.title || "Untitled Instruction")}</p>
+                    <p><strong class="text-slate-900">Category:</strong> ${escapeHtml(getCategory(doc))}${getSubCategory(doc) ? " / " + escapeHtml(getSubCategory(doc)) : ""}</p>
+                `;
+            }
+
+            deleteConfirmModal.classList.remove("hidden");
+            deleteConfirmModal.classList.add("flex");
+            syncBodyScrollLock();
+            setTimeout(() => deletePasswordInput.focus(), 50);
+        }
+
+        /**
+         * Closes the delete confirmation modal and clears sensitive input.
+         */
+        function closeDeleteConfirmModal() {
+            deleteConfirmModal.classList.add("hidden");
+            deleteConfirmModal.classList.remove("flex");
+            deletePasswordInput.value = "";
+            deletePasswordInput.type = "password";
+            deletePasswordError.classList.add("hidden");
+            pendingDeleteAction = null;
+            syncBodyScrollLock();
+        }
+
+        /**
+         * Validates the Admin password and performs the pending deletion.
+         */
+        function handleConfirmDelete(e) {
+            e.preventDefault();
+            if (!pendingDeleteAction) return;
+
+            const entered = deletePasswordInput.value;
+            if (entered !== ADMIN_DELETE_PASSWORD) {
+                deletePasswordError.classList.remove("hidden");
+                deletePasswordInput.focus();
+                deletePasswordInput.select();
+                return;
+            }
+
+            const action = pendingDeleteAction;
+            let removedNow = 0;
+
+            if (action.mode === "allDemo") {
+                for (let i = sobList.length - 1; i >= 0; i -= 1) {
+                    if (getPdfUrl(sobList[i]).startsWith("DEMO:")) {
+                        sobList.splice(i, 1);
+                        removedNow += 1;
+                    }
+                }
+            } else if (action.mode === "single" && sobList[action.index]) {
+                sobList.splice(action.index, 1);
+                removedNow = 1;
+            }
+
+            closeDeleteConfirmModal();
+
+            if (removedNow > 0) {
+                deletedCount += removedNow;
+                hasUnsavedChanges = true;
+                renderStats();
+                renderYearFilter();
+                renderPrimaryCategories();
+                renderSubCategories();
+                renderDocuments();
+                renderAdminManageList();
+                updateUnsavedBanner();
+                showToast(
+                    `${removedNow} entr${removedNow === 1 ? "y" : "ies"} deleted! Copy the updated sobList to save on GitHub.`,
+                    "success"
+                );
+                // Open the Admin Manage tab so the user can immediately copy the updated sobList
+                openAdminModal("manage");
+            }
+        }
+
+        /**
+         * Restores sobList back to how it was when the page originally loaded.
+         */
+        function restoreOriginalSobList() {
+            sobList.length = 0;
+            initialSobListBackup.forEach(item => sobList.push({ ...item }));
+            hasUnsavedChanges = false;
+            deletedCount = 0;
+            renderStats();
+            renderYearFilter();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+            renderAdminManageList();
+            updateUnsavedBanner();
+            showToast("Original SOB list restored.", "info");
+        }
+
+        /**
+         * Copies the updated full `sobList` code to the clipboard.
+         */
+        function copyUpdatedSobList() {
+            const text = updatedSobListBox.textContent || "";
+            if (!text) return;
+
+            try {
+                if (copyTextToClipboard(text)) {
+                    copyUpdatedListBtnText.textContent = "Copied!";
+                    showToast("Updated sobList copied! Replace const sobList = [...]; on GitHub.", "success");
+                    setTimeout(() => {
+                        copyUpdatedListBtnText.textContent = "Copy Updated sobList";
+                    }, 2000);
+                } else {
+                    showToast("Could not copy automatically. Please select and copy manually.", "error");
+                }
+            } catch (err) {
+                console.error("Copy updated sobList failed:", err);
+                showToast("Copy failed. Please select and press Ctrl+C manually.", "error");
+            }
+        }
+
+        /**
          * Initializes the portal and wires up all event listeners.
          */
         function init() {
@@ -1737,11 +2412,14 @@
                 document.getElementById("currentYear").textContent = new Date().getFullYear();
                 genDate.value = getTodayIso();
 
+                // Save a snapshot for the Admin "Restore Original" button
+                initialSobListBackup = sobList.map(item => ({ ...item }));
+
                 // Enable Admin buttons only if opened with ?admin=true, ?admin=1, or #admin
                 const urlParams = new URLSearchParams(window.location.search);
                 const adminParam = (urlParams.get("admin") || "").toLowerCase();
                 const openInAdmin = adminParam === "true" || adminParam === "1" || window.location.hash.toLowerCase() === "#admin";
-                setAdminMode(openInAdmin, false);
+                setAdminMode(openInAdmin, false, false);
 
                 // Initial renders
                 renderStats();
@@ -1750,6 +2428,7 @@
                 renderSubCategories();
                 renderDocuments();
                 syncAdminSubCategories();
+                renderAdminManageList();
 
                 // Search events
                 searchInput.addEventListener("input", (e) => {
@@ -1784,6 +2463,7 @@
                 // PDF iframe load hides spinner
                 pdfIframe.addEventListener("load", () => {
                     pdfLoadingSpinner.classList.add("hidden");
+                    pdfLoadingSpinner.classList.remove("flex");
                 });
 
                 // PDF Modal controls
@@ -1796,20 +2476,37 @@
                 // Admin Modal controls
                 document.querySelectorAll("[data-open-admin]").forEach(btn => {
                     btn.addEventListener("click", () => {
-                        updateGeneratedCode();
-                        adminModal.classList.remove("hidden");
-                        document.body.classList.add("overflow-hidden");
+                        const targetTab = btn.getAttribute("data-admin-tab") || "add";
+                        openAdminModal(targetTab);
                     });
                 });
-
-                const closeAdminModal = () => {
-                    adminModal.classList.add("hidden");
-                    document.body.classList.remove("overflow-hidden");
-                };
 
                 closeAdminModalBtn.addEventListener("click", closeAdminModal);
                 adminModal.addEventListener("click", (e) => {
                     if (e.target === adminModal) closeAdminModal();
+                });
+
+                adminTabAdd.addEventListener("click", () => switchAdminTab("add"));
+                adminTabManage.addEventListener("click", () => switchAdminTab("manage"));
+                adminManageSearch.addEventListener("input", renderAdminManageList);
+                deleteAllDemoBtn.addEventListener("click", () => openDeleteConfirmModal({ mode: "allDemo" }));
+                restoreSobListBtn.addEventListener("click", restoreOriginalSobList);
+                bannerRestoreBtn.addEventListener("click", restoreOriginalSobList);
+                bannerOpenManageBtn.addEventListener("click", () => openAdminModal("manage"));
+                copyUpdatedListBtn.addEventListener("click", copyUpdatedSobList);
+
+                // Delete Confirmation Modal controls
+                deletePasswordForm.addEventListener("submit", handleConfirmDelete);
+                closeDeleteModalBtn.addEventListener("click", closeDeleteConfirmModal);
+                cancelDeleteBtn.addEventListener("click", closeDeleteConfirmModal);
+                deleteConfirmModal.addEventListener("click", (e) => {
+                    if (e.target === deleteConfirmModal) closeDeleteConfirmModal();
+                });
+                toggleDeletePassBtn.addEventListener("click", () => {
+                    deletePasswordInput.type = deletePasswordInput.type === "password" ? "text" : "password";
+                });
+                deletePasswordInput.addEventListener("input", () => {
+                    deletePasswordError.classList.add("hidden");
                 });
 
                 genCategory.addEventListener("change", syncAdminSubCategories);
@@ -1830,11 +2527,16 @@
                     adminSecretFooter.addEventListener("click", handleSecretAdminTap);
                 }
 
-                // Escape key closes open modals
+                // Escape key closes the topmost open modal
                 document.addEventListener("keydown", (e) => {
                     if (e.key === "Escape") {
-                        if (!pdfModal.classList.contains("hidden")) closePdfModal();
-                        if (!adminModal.classList.contains("hidden")) closeAdminModal();
+                        if (!deleteConfirmModal.classList.contains("hidden")) {
+                            closeDeleteConfirmModal();
+                        } else if (!pdfModal.classList.contains("hidden")) {
+                            closePdfModal();
+                        } else if (!adminModal.classList.contains("hidden")) {
+                            closeAdminModal();
+                        }
                     }
                 });
             } catch (error) {
