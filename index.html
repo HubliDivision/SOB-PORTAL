@@ -10,35 +10,41 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Load Tailwind CSS via CDN (No installation or build tools needed!) -->
+    <!-- Load Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Configure Tailwind to use Inter as the default font -->
+    <!-- Configure Tailwind defaults -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            800: '#1e3a5f',
+                        }
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-slate-900">
+<body class="bg-[#f1f5f9] text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-slate-900">
 
     <!-- =================================================================== -->
-    <!-- TOP HEADER & LIVE STATS BAR                                         -->
+    <!-- TOP HEADER & SUMMARY STATS BAR                                      -->
     <!-- =================================================================== -->
-    <header class="bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <header class="bg-gradient-to-r from-[#0f172a] via-[#152845] to-[#1e3a5f] text-white shadow-lg border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <!-- Brand / Title Row -->
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-4">
                     <!-- Railway / Document Emblem -->
-                    <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center shrink-0">
-                        <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                     </div>
@@ -46,22 +52,31 @@
                         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                             SOB &amp; Instruction Portal
                         </h1>
-                        <p class="text-sm sm:text-base text-slate-300 mt-0.5">
-                            Official Operational Bulletins &amp; Standing Orders
+                        <p class="text-xs sm:text-sm text-blue-100/80 mt-0.5">
+                            Standing Order Books, Safety Circulars &amp; Technical Instructions
                         </p>
                     </div>
                 </div>
 
-                <!-- Quick Status Pill -->
-                <div class="flex items-center gap-2 self-start md:self-center bg-slate-800/80 border border-slate-700 rounded-full px-4 py-1.5 text-xs font-medium text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Live Digital Repository</span>
+                <!-- Subtle Top-Right Admin Button -->
+                <div class="flex items-center gap-3 self-start sm:self-center">
+                    <button
+                        type="button"
+                        data-open-admin
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer backdrop-blur-sm"
+                        title="Generate code for a new SOB entry"
+                    >
+                        <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span>+ Admin: Add Entry</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Live Stats Bar (Automatically calculated by JavaScript) -->
-            <div id="statsBar" class="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-                <!-- Populated dynamically on page load -->
+            <!-- Compact Summary Stats Bar (4 cards: Total, SAFETY, TECHNICAL, OTHER) -->
+            <div id="statsBar" class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Populated dynamically by JavaScript -->
             </div>
         </div>
     </header>
@@ -71,8 +86,9 @@
     <!-- =================================================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-        <!-- Search, Filter & Sort Toolbar -->
+        <!-- Search, Controls & Two-Level Category Filter Toolbar -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6" aria-label="Search and filter instructions">
+            <!-- Row 1: Search Input, Sort Dropdown, Grid/List Toggle -->
             <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
                 <!-- Prominent Search Input -->
                 <div class="relative flex-1">
@@ -84,34 +100,52 @@
                     <input
                         type="text"
                         id="searchInput"
-                        placeholder="Search by SOB number, title, or keywords (e.g. monsoon, brake, SOB-2026)..."
+                        placeholder="Search by title, SOB no., category, sub-category, year, date, or remarks..."
                         class="block w-full rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition"
                     >
-                    <!-- Clear Search Button (Hidden when empty) -->
                     <button
                         id="clearSearchBtn"
                         type="button"
                         aria-label="Clear search"
-                        class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition"
+                        class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 transition cursor-pointer"
                     >
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                 </div>
 
-                <!-- Right Controls: Sort Dropdown & View Toggle -->
-                <div class="flex items-center gap-2.5 shrink-0">
+                <!-- Year Filter, Sort Dropdown & Grid/List Toggle -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                    <!-- Dynamic Year Filter Dropdown -->
+                    <div class="relative flex-1 sm:flex-initial">
+                        <label for="yearFilter" class="sr-only">Filter by year</label>
+                        <select
+                            id="yearFilter"
+                            class="w-full sm:w-auto appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-3.5 pr-9 text-sm font-semibold text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition cursor-pointer"
+                        >
+                            <option value="ALL">All Years</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+
                     <!-- Sort Dropdown -->
                     <div class="relative flex-1 sm:flex-initial">
                         <label for="sortSelect" class="sr-only">Sort instructions</label>
                         <select
                             id="sortSelect"
-                            class="w-full sm:w-auto appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-3.5 pr-9 text-sm font-medium text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition cursor-pointer"
+                            class="w-full sm:w-auto appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-3.5 pr-9 text-sm font-semibold text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition cursor-pointer"
                         >
-                            <option value="newest">Sort: Newest First</option>
-                            <option value="oldest">Sort: Oldest First</option>
-                            <option value="number">Sort: SOB Number</option>
+                            <option value="yearDesc">Sort: Year-wise (Newest First)</option>
+                            <option value="yearAsc">Sort: Year-wise (Oldest First)</option>
+                            <option value="newest">Sort: Newest First (Date)</option>
+                            <option value="oldest">Sort: Oldest First (Date)</option>
+                            <option value="sobNo">Sort: SOB Number</option>
+                            <option value="title">Sort: Title (A–Z)</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -121,13 +155,13 @@
                     </div>
 
                     <!-- Grid / List View Toggle -->
-                    <div class="inline-flex rounded-xl border border-slate-300 bg-slate-50 p-1" role="group" aria-label="Layout view toggle">
+                    <div class="inline-flex rounded-xl border border-slate-300 bg-slate-100 p-1" role="group" aria-label="Layout view toggle">
                         <button
                             id="gridViewBtn"
                             type="button"
                             title="Grid View"
                             aria-label="Grid View"
-                            class="rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm"
+                            class="rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
@@ -138,7 +172,7 @@
                             type="button"
                             title="List View"
                             aria-label="List View"
-                            class="rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900"
+                            class="rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -148,64 +182,84 @@
                 </div>
             </div>
 
-            <!-- Category Filter Pills -->
-            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2" id="categoryFilters" role="tablist" aria-label="Filter by category">
-                <!-- Populated dynamically by JavaScript -->
+            <!-- Row 2: Primary Category Filter Buttons -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-2.5" id="primaryCategoryBar" role="tablist" aria-label="Primary categories">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Row 3: Dynamic Sub-Category Filter Pills (Hidden unless SAFETY or TECHNICAL is active) -->
+            <div
+                id="subCategoryWrapper"
+                class="hidden mt-4 pt-4 border-t border-dashed border-slate-200 transition-all duration-200"
+            >
+                <div class="flex flex-col gap-3">
+                    <span id="subCategoryLabel" class="text-base sm:text-lg font-extrabold uppercase tracking-wider text-slate-800 shrink-0">
+                        Sub-Category:
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2.5" id="subCategoryBar" role="tablist" aria-label="Subcategories">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Results Count Bar -->
-        <div class="flex items-center justify-between mb-4 px-1">
-            <p id="resultsCount" class="text-sm font-medium text-slate-600">Loading documents...</p>
+        <!-- Active Results Count & Clear Filters Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+            <p id="resultsCount" class="text-sm font-medium text-slate-600">Loading instructions...</p>
             <button
-                id="resetFiltersBtn"
+                id="clearFiltersBtn"
                 type="button"
-                class="hidden text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline transition"
+                class="hidden inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline transition cursor-pointer"
             >
-                Reset all filters
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                <span>Clear Filters</span>
             </button>
         </div>
 
-        <!-- Document Cards Container (Switches between Grid and List) -->
-        <section id="documentContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="List of SOB documents">
-            <!-- Populated dynamically by JavaScript -->
+        <!-- Document Cards / List Container -->
+        <section id="documentContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="List of SOB instructions">
+            <!-- Populated dynamically -->
         </section>
 
-        <!-- Empty State (Shown when search/filter matches nothing) -->
+        <!-- Friendly Empty State -->
         <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center my-6">
             <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-4">
-                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
             </div>
             <h3 class="text-lg font-bold text-slate-800">No matching instructions found</h3>
             <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Try searching with a different keyword, SOB number, or switch the category filter back to "All".
+                No documents match your current search or category selection. Try a different keyword or reset the filters.
             </p>
             <button
-                id="emptyResetBtn"
+                id="emptyClearBtn"
                 type="button"
-                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
+                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
             >
-                Show All Instructions
+                Clear Filters
             </button>
         </div>
     </main>
 
     <!-- =================================================================== -->
-    <!-- FOOTER (Includes Subtle Admin Code Generator Button)                -->
+    <!-- FOOTER                                                              -->
     <!-- =================================================================== -->
     <footer class="bg-white border-t border-slate-200 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <p>
-                &copy; <span id="currentYear">2026</span> SOB &amp; Instruction Portal. For official operational reference.
+                &copy; <span id="currentYear">2026</span> SOB &amp; Instruction Portal &bull; Official Operational Reference
             </p>
             <button
-                id="openAdminBtn"
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300 transition"
+                data-open-admin
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer"
             >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                 </svg>
                 <span>+ Admin: Generate Entry Code</span>
@@ -218,20 +272,23 @@
     <!-- =================================================================== -->
     <div
         id="pdfModal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 backdrop-blur-sm p-2 sm:p-5"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pdfModalTitle"
     >
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <!-- Modal Header -->
-            <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span id="pdfModalNumber" class="text-xs font-bold tracking-wider uppercase text-blue-300">SOB-2026-000</span>
-                        <span id="pdfModalBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">Category</span>
+            <div class="bg-[#0f172a] text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span id="pdfModalNumber" class="font-bold font-mono text-blue-300 tracking-wide">SOB-2026-00</span>
+                        <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border">CATEGORY</span>
+                        <span id="pdfModalSubBadge" class="hidden inline-flex items-center rounded-md bg-white/10 border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-200">SUB</span>
+                        <span class="text-slate-400 hidden sm:inline">&bull;</span>
+                        <span id="pdfModalDate" class="text-slate-300 text-[11px]">29 Dec 2026</span>
                     </div>
-                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate mt-0.5">
+                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate mt-1">
                         Document Title
                     </h2>
                 </div>
@@ -241,9 +298,9 @@
                         href="#"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition"
                     >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                         </svg>
                         <span class="hidden sm:inline">Open in New Tab</span>
@@ -252,7 +309,7 @@
                         id="closePdfModalBtn"
                         type="button"
                         aria-label="Close document viewer"
-                        class="rounded-lg bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 hover:text-white transition"
+                        class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 hover:text-white transition cursor-pointer"
                     >
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -261,9 +318,15 @@
                 </div>
             </div>
 
-            <!-- Modal Body: Embedded Iframe OR Demo Preview Notice -->
+            <!-- Modal Body -->
             <div class="flex-1 bg-slate-200 relative overflow-hidden">
-                <!-- Real PDF / Google Drive Preview Iframe -->
+                <!-- Loading Spinner Overlay -->
+                <div id="pdfLoadingSpinner" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-100/95">
+                    <div class="w-10 h-10 border-4 border-slate-300 border-t-blue-600 rounded-full animate-spin"></div>
+                    <p class="text-xs font-semibold text-slate-600 mt-3">Loading PDF preview...</p>
+                </div>
+
+                <!-- Real PDF / Google Drive Iframe -->
                 <iframe
                     id="pdfIframe"
                     title="PDF Document Viewer"
@@ -271,11 +334,11 @@
                     allow="autoplay"
                 ></iframe>
 
-                <!-- Clean Demo Preview Notice (Shown for sample placeholder entries) -->
+                <!-- Sample Placeholder Notice (Shown for DEMO: entries) -->
                 <div id="pdfDemoNotice" class="hidden w-full h-full flex items-center justify-center p-6 overflow-y-auto">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-300 max-w-lg w-full p-6 sm:p-8 text-center">
                         <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
                         </div>
@@ -283,23 +346,23 @@
                             Sample Demo Entry
                         </span>
                         <h3 class="text-xl font-extrabold text-slate-900 mt-3">
-                            Your Real PDF Will Appear Here
+                            Your Real PDF Will Load Here
                         </h3>
                         <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                            This is a sample placeholder entry so you can test the dashboard. Once you upload a real PDF file to your <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono text-xs">pdfs/</code> folder on GitHub—or paste a public <strong>Google Drive</strong> share link—the full document will load right inside this viewer!
+                            This is a sample railway entry so you can test the filters and viewer. Paste a public <strong>Google Drive</strong> link or upload a file to your <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs text-slate-800">pdfs/</code> folder on GitHub to view the real document right inside this window.
                         </p>
-                        <div class="mt-5 bg-slate-50 rounded-xl border border-slate-200 p-3.5 text-left text-xs text-slate-600 space-y-1.5">
-                            <p class="font-semibold text-slate-800">Selected Sample Details:</p>
-                            <p><strong>SOB Number:</strong> <span id="demoSobNum"></span></p>
-                            <p><strong>Issue Date:</strong> <span id="demoSobDate"></span></p>
-                            <p><strong>Summary:</strong> <span id="demoSobSummary"></span></p>
+                        <div class="mt-5 bg-slate-50 rounded-xl border border-slate-200 p-4 text-left text-xs text-slate-600 space-y-1.5">
+                            <p><strong class="text-slate-800">SOB Number:</strong> <span id="demoSobNum"></span></p>
+                            <p><strong class="text-slate-800">Category:</strong> <span id="demoSobCat"></span></p>
+                            <p><strong class="text-slate-800">Issue Date:</strong> <span id="demoSobDate"></span></p>
+                            <p><strong class="text-slate-800">Remarks:</strong> <span id="demoSobDesc"></span></p>
                         </div>
                         <button
                             id="closeDemoBtn"
                             type="button"
-                            class="mt-6 w-full sm:w-auto rounded-xl bg-slate-900 hover:bg-slate-800 px-6 py-2.5 text-sm font-semibold text-white transition"
+                            class="mt-6 w-full sm:w-auto rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-6 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
                         >
-                            Got It, Close Preview
+                            Close Preview
                         </button>
                     </div>
                 </div>
@@ -308,27 +371,27 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- ADMIN: GENERATE ENTRY CODE MODAL (BEGINNER HELPER)                  -->
+    <!-- ADMIN: GENERATE ENTRY CODE MODAL                                    -->
     <!-- =================================================================== -->
     <div
         id="adminModal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="adminModalTitle"
     >
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 my-auto">
             <!-- Header -->
-            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+            <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between gap-3">
                 <div>
-                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">Add New SOB Helper</h2>
-                    <p class="text-xs text-slate-300 mt-0.5">Fill out the form below to generate ready-to-paste code for <code class="font-mono text-blue-300">index.html</code>.</p>
+                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">+ Admin: Generate Entry Code</h2>
+                    <p class="text-xs text-blue-200/80 mt-0.5">Create a ready-to-paste entry for <code class="font-mono text-blue-300">index.html</code> without coding errors.</p>
                 </div>
                 <button
                     id="closeAdminModalBtn"
                     type="button"
-                    aria-label="Close helper modal"
-                    class="rounded-lg bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 hover:text-white transition"
+                    aria-label="Close admin modal"
+                    class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-300 hover:text-white transition cursor-pointer"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -337,79 +400,162 @@
             </div>
 
             <!-- Form Body -->
-            <div class="p-5 sm:p-6 max-h-[80vh] overflow-y-auto space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-4">
+                <form id="adminForm" class="space-y-4" onsubmit="return false;">
+                    <!-- Title & SOB Number -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="genTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                                1. Instruction Title <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="genTitle"
+                                required
+                                placeholder="e.g. Revised Fog Safety & Speed Guidelines"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            >
+                        </div>
+                        <div>
+                            <label for="genNumber" class="block text-xs font-semibold text-slate-700 mb-1">
+                                2. SOB / Circular No. <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="genNumber"
+                                required
+                                placeholder="e.g. SOB-2026-12"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Category, Dynamic Sub Category & Issue Date -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="genCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                                3. Category <span class="text-red-500">*</span>
+                            </label>
+                            <select
+                                id="genCategory"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                            >
+                                <option value="SAFETY">SAFETY</option>
+                                <option value="TECHNICAL">TECHNICAL</option>
+                                <option value="OTHER">OTHER</option>
+                            </select>
+                        </div>
+
+                        <div id="genSubCategoryGroup">
+                            <label for="genSubCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                                4. Sub Category
+                            </label>
+                            <select
+                                id="genSubCategory"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                            >
+                                <!-- Populated dynamically based on Category -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="genDate" class="block text-xs font-semibold text-slate-700 mb-1">
+                                5. Issue Date <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                id="genDate"
+                                required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- PDF Link -->
                     <div>
-                        <label for="genNumber" class="block text-xs font-semibold text-slate-700 mb-1">SOB Number *</label>
-                        <input type="text" id="genNumber" placeholder="e.g. SOB-2026-015" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                        <label for="genUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                            6. PDF Link (Google Drive or <code class="font-mono text-[11px]">pdfs/filename.pdf</code>) <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="genUrl"
+                            required
+                            placeholder="https://drive.google.com/file/d/.../view?usp=sharing  OR  pdfs/SOB-2026-12.pdf"
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                        >
+                        <p class="text-[11px] text-slate-500 mt-1">Make sure Google Drive files are set to <strong>Anyone with the link (Viewer)</strong>. They auto-convert to preview mode.</p>
                     </div>
+
+                    <!-- Description -->
                     <div>
-                        <label for="genCategory" class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-                        <select id="genCategory" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-                            <option value="Safety">Safety</option>
-                            <option value="Loco">Loco</option>
-                            <option value="Speed">Speed</option>
-                            <option value="Signaling">Signaling</option>
-                            <option value="General">General</option>
-                        </select>
+                        <label for="genDescription" class="block text-xs font-semibold text-slate-700 mb-1">
+                            7. Short Description / Remarks (Optional)
+                        </label>
+                        <textarea
+                            id="genDescription"
+                            rows="2"
+                            placeholder="Brief 1-line summary of the instruction or affected section..."
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-y"
+                        ></textarea>
                     </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="sm:col-span-2">
-                        <label for="genTitle" class="block text-xs font-semibold text-slate-700 mb-1">Document Title *</label>
-                        <input type="text" id="genTitle" placeholder="e.g. Revised Fog Safety Instructions" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                    <!-- NEW Badge Checkbox -->
+                    <div class="flex items-center justify-between flex-wrap gap-3 pt-1">
+                        <label for="genIsNew" class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input
+                                type="checkbox"
+                                id="genIsNew"
+                                checked
+                                class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer"
+                            >
+                            <span class="text-sm font-medium text-slate-700">8. Highlight with <strong>NEW</strong> badge</span>
+                        </label>
+                        <button
+                            id="resetAdminFormBtn"
+                            type="button"
+                            class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                        >
+                            Reset Form
+                        </button>
                     </div>
-                    <div>
-                        <label for="genDate" class="block text-xs font-semibold text-slate-700 mb-1">Issue Date *</label>
-                        <input type="date" id="genDate" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-                    </div>
-                </div>
+                </form>
 
-                <div>
-                    <label for="genSummary" class="block text-xs font-semibold text-slate-700 mb-1">Short 1-Line Note (Optional)</label>
-                    <input type="text" id="genSummary" placeholder="e.g. Updated speed limits during dense fog conditions." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-                </div>
-
-                <div>
-                    <label for="genUrl" class="block text-xs font-semibold text-slate-700 mb-1">PDF Filename or Google Drive Share Link *</label>
-                    <input type="text" id="genUrl" placeholder="e.g. pdfs/SOB-2026-015.pdf  OR  https://drive.google.com/file/d/..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-                    <p class="text-[11px] text-slate-500 mt-1">Google Drive links are automatically converted so they open smoothly inside this dashboard.</p>
-                </div>
-
-                <div class="flex items-center gap-2 pt-1">
-                    <input type="checkbox" id="genIsNew" checked class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
-                    <label for="genIsNew" class="text-sm font-medium text-slate-700 cursor-pointer">Mark as "NEW" (shows a highlighted badge)</label>
-                </div>
-
-                <!-- Generated Code Output -->
-                <div class="pt-3 border-t border-slate-200">
-                    <div class="flex items-center justify-between mb-2">
+                <!-- Live Generated Code Output -->
+                <div class="pt-4 border-t border-slate-200">
+                    <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Generated Code Snippet</span>
                         <button
                             id="copyCodeBtn"
                             type="button"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white transition"
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer shadow-sm"
                         >
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                             </svg>
                             <span id="copyCodeBtnText">Copy Code</span>
                         </button>
                     </div>
                     <pre id="generatedCodeBox" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800 select-all"></pre>
-                    <p class="text-[11px] text-slate-500 mt-2">
-                        <strong>Where to paste:</strong> Open <code class="bg-slate-100 px-1 rounded">index.html</code> on GitHub, find <code class="bg-slate-100 px-1 rounded">const sobList = [</code>, and paste this code right underneath the first bracket <code class="bg-slate-100 px-1 rounded">[</code>.
-                    </p>
+
+                    <!-- Brief 3-Step Hint -->
+                    <div class="mt-3 bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 space-y-1">
+                        <p class="font-bold">How to add this to GitHub (3 Quick Steps):</p>
+                        <ol class="list-decimal list-inside space-y-0.5 text-blue-800">
+                            <li>Open <code class="bg-white/80 px-1 rounded font-mono">index.html</code> in your GitHub repository and click the <strong>pencil (Edit)</strong> icon.</li>
+                            <li>Press <strong>Ctrl + F</strong> to find <code class="bg-white/80 px-1 rounded font-mono">const sobList = [</code>, then paste this code right below the <code class="bg-white/80 px-1 rounded font-mono">[</code> bracket.</li>
+                            <li>Click the green <strong>Commit changes</strong> button to publish (updates live in 1–2 minutes).</li>
+                        </ol>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- TOAST NOTIFICATION (Replaces browser alert() popups)                -->
+    <!-- TOAST NOTIFICATION                                                  -->
     <!-- =================================================================== -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5 transition">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5">
         <span id="toastIcon" class="text-emerald-400 shrink-0"></span>
         <span id="toastMessage">Notification</span>
     </div>
@@ -419,174 +565,196 @@
     <!-- =================================================================== -->
     <script>
         /* =====================================================================
-           BEGINNER-FRIENDLY DATA SECTION — ADD YOUR NEW SOBs HERE!
            =====================================================================
-           HOW TO ADD A NEW PDF:
-           1. Upload your PDF to the "pdfs" folder in GitHub (e.g. pdfs/SOB-15.pdf)
-              OR upload it to Google Drive, set sharing to "Anyone with the link"
-              (Viewer), and copy the link.
-           2. Scroll to the bottom of the live website, click "+ Admin: Generate
-              Entry Code", fill in the details, and click "Copy Code".
-           3. Paste the copied block right below the opening bracket [ of sobList!
+           BEGINNER-FRIENDLY DATA SECTION — PASTE NEW SOB ENTRIES BELOW!
+           =====================================================================
+           INSTRUCTIONS:
+           1. Click "+ Admin: Generate Entry Code" at the bottom of your website.
+           2. Fill in the form and click "Copy Code".
+           3. Paste the copied snippet right underneath the line: const sobList = [
+           4. Save (Commit changes) on GitHub!
 
-           AVAILABLE CATEGORIES:
-           "Safety" | "Loco" | "Speed" | "Signaling" | "General"
+           VALID CATEGORIES & SUBCATEGORIES:
+           - SAFETY    -> "SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"
+           - TECHNICAL -> "G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"
+           - OTHER     -> "" (leave empty)
 
            NOTE: Entries starting with "DEMO:" are sample placeholders.
-                 Delete them whenever you are ready to add your real PDFs!
+                 You can replace or delete them once you add your real PDFs!
+           =====================================================================
         ===================================================================== */
         const sobList = [
             {
-                number: "SOB-2026-014",
-                title: "Winter Fog Safety Guidelines & Speed Ceilings",
-                category: "Safety",
-                date: "2026-12-18",
-                summary: "Mandatory precautions, fog signal device usage, and maximum permissible speeds during restricted visibility.",
-                pdfUrl: "DEMO:fog-safety-2026.pdf",
-                isNew: true
+                sobNo: "SOB/2026/018",
+                title: "Revised Speed Restriction Guidelines During Dense Fog",
+                category: "SAFETY",
+                subCategory: "SPEED",
+                issueDate: "2026-12-24",
+                pdfUrl: "DEMO:sob-2026-018-speed-fog.pdf",
+                description: "Maximum permissible speed ceilings and caution order compliance during restricted visibility."
             },
             {
-                number: "SOB-2026-013",
-                title: "Revised Braking Power Check for WAG-9 Locomotives",
-                category: "Loco",
-                date: "2026-12-10",
-                summary: "Updated pre-departure brake feel test procedure and air pressure drop verification checklist.",
-                pdfUrl: "DEMO:wag9-braking-check.pdf",
-                isNew: true
+                sobNo: "SOB/2026/017",
+                title: "KAVACH On-Board System Pre-Departure Self-Test Protocol",
+                category: "SAFETY",
+                subCategory: "KAVACH",
+                issueDate: "2026-12-19",
+                pdfUrl: "DEMO:sob-2026-017-kavach-test.pdf",
+                description: "Mandatory verification steps for Loco Pilots before entering KAVACH-fitted automatic sections."
             },
             {
-                number: "SOB-2026-012",
-                title: "Temporary Speed Restrictions: Bridge No. 42 & 45",
-                category: "Speed",
-                date: "2026-11-24",
-                summary: "Caution order enforcement of 30 km/h on UP and DN lines pending girder rehabilitation works.",
-                pdfUrl: "DEMO:tsr-bridge-42-45.pdf",
-                isNew: false
+                sobNo: "SOB/2026/015",
+                title: "WAG-9 / WAP-7 Regenerative Braking & Troubleshooting Guide",
+                category: "TECHNICAL",
+                subCategory: "LOCO",
+                issueDate: "2026-11-10",
+                pdfUrl: "DEMO:sob-2026-015-loco-brake.pdf",
+                description: "Quick fault-isolation steps for traction converter alerts and brake feel test parameters."
             },
             {
-                number: "SOB-2026-011",
-                title: "Revised Automatic Signaling Aspect Procedures",
-                category: "Signaling",
-                date: "2026-11-05",
-                summary: "Protocol for passing an automatic stop signal in the 'ON' position and maintaining safe headway.",
-                pdfUrl: "DEMO:automatic-signaling.pdf",
-                isNew: false
+                sobNo: "SOB/2025/042",
+                title: "Safety Precautions During OHE Power Block & Permit-to-Work",
+                category: "SAFETY",
+                subCategory: "OHE",
+                issueDate: "2025-09-18",
+                pdfUrl: "DEMO:sob-2025-042-ohe-safety.pdf",
+                description: "Updated isolation, earthing, and crew clearance procedures near 25kV AC overhead equipment."
             },
             {
-                number: "SOB-2026-010",
-                title: "Post-Monsoon Track Patrolling & Drainage Inspection",
-                category: "Safety",
-                date: "2026-10-14",
-                summary: "Transition schedule from monsoon patrolling to normal beat inspection with embankment checks.",
-                pdfUrl: "DEMO:post-monsoon-patrol.pdf",
-                isNew: false
+                sobNo: "SOB/2025/029",
+                title: "Correction Memo No. 04 to Working Time Table (WTT)",
+                category: "TECHNICAL",
+                subCategory: "CORRECTION MEMO",
+                issueDate: "2025-06-05",
+                pdfUrl: "DEMO:sob-2025-029-correction-memo.pdf",
+                description: "Revised sectional running times and updated temporary halt schedule effective immediately."
             },
             {
-                number: "SOB-2026-009",
-                title: "Crew Lobby Sign-On & Breathalyzer Compliance",
-                category: "General",
-                date: "2026-09-28",
-                summary: "Updated guidelines for digital crew management system login, rest hours, and mandatory testing.",
-                pdfUrl: "DEMO:crew-lobby-compliance.pdf",
-                isNew: false
+                sobNo: "SOB/2025/011",
+                title: "Crew Lobby Sign-On & Breathalyzer Testing Compliance",
+                category: "OTHER",
+                subCategory: "",
+                issueDate: "2025-02-14",
+                pdfUrl: "DEMO:sob-2025-011-crew-lobby.pdf",
+                description: "General administrative instructions regarding CMS sign-on, rest hours, and running room allocation."
+            },
+            {
+                sobNo: "SOB/2024/064",
+                title: "Securing of Stabled Loads & Handbrake Verification Checklist",
+                category: "SAFETY",
+                subCategory: "SECURING",
+                issueDate: "2024-08-22",
+                pdfUrl: "DEMO:sob-2024-064-securing-loads.pdf",
+                description: "Standardized procedures for securing stabled trains on gradients using wooden wedges and safety chains."
             }
         ];
 
         /* =====================================================================
-           CONFIGURATION & CATEGORY COLOR STYLES
-           (You do not need to edit anything below this line!)
+           CATEGORY CONFIGURATION & APPLICATION LOGIC
+           (No need to edit anything below this line!)
         ===================================================================== */
-        const CATEGORIES = ["All", "Safety", "Loco", "Speed", "Signaling", "General"];
+        const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER"];
+
+        const SUB_CATEGORIES = {
+            SAFETY: ["SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"],
+            TECHNICAL: ["G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"],
+            OTHER: []
+        };
 
         const CATEGORY_STYLES = {
-            Safety: {
-                badge: "bg-red-100 text-red-800 border-red-200",
-                dot: "bg-red-500",
-                statBorder: "border-red-500/40",
-                statText: "text-red-300",
-                pillActive: "bg-red-600 text-white border-red-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
+            SAFETY: {
+                badge: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
+                dot: "bg-rose-500",
+                statBorder: "border-rose-400/40",
+                statActive: "ring-2 ring-rose-400 bg-rose-500/20",
+                statLabel: "text-rose-200",
+                pillActive: "bg-rose-600 text-white border-rose-600 shadow-sm",
+                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200",
+                subActive: "bg-rose-600 text-white border-rose-700 shadow-md",
+                subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-rose-50 hover:text-rose-800 hover:border-rose-400"
             },
-            Loco: {
-                badge: "bg-blue-100 text-blue-800 border-blue-200",
+            TECHNICAL: {
+                badge: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
                 dot: "bg-blue-500",
-                statBorder: "border-blue-500/40",
-                statText: "text-blue-300",
+                statBorder: "border-blue-400/40",
+                statActive: "ring-2 ring-blue-400 bg-blue-500/20",
+                statLabel: "text-blue-200",
                 pillActive: "bg-blue-600 text-white border-blue-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200"
+                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200",
+                subActive: "bg-blue-600 text-white border-blue-700 shadow-md",
+                subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-blue-50 hover:text-blue-800 hover:border-blue-400"
             },
-            Speed: {
-                badge: "bg-amber-100 text-amber-800 border-amber-200",
-                dot: "bg-amber-500",
-                statBorder: "border-amber-500/40",
-                statText: "text-amber-300",
-                pillActive: "bg-amber-600 text-white border-amber-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200"
-            },
-            Signaling: {
-                badge: "bg-purple-100 text-purple-800 border-purple-200",
-                dot: "bg-purple-500",
-                statBorder: "border-purple-500/40",
-                statText: "text-purple-300",
-                pillActive: "bg-purple-600 text-white border-purple-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200"
-            },
-            General: {
-                badge: "bg-slate-200 text-slate-800 border-slate-300",
+            OTHER: {
+                badge: "bg-slate-200 text-slate-800 border-slate-300 hover:bg-slate-300",
                 dot: "bg-slate-500",
-                statBorder: "border-slate-500/40",
-                statText: "text-slate-300",
+                statBorder: "border-slate-400/40",
+                statActive: "ring-2 ring-slate-300 bg-white/15",
+                statLabel: "text-slate-200",
                 pillActive: "bg-slate-800 text-white border-slate-800 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300"
+                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300",
+                subActive: "bg-slate-800 text-white border-slate-900 shadow-md",
+                subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-slate-100"
             }
         };
 
         // Application State
-        let activeCategory = "All";
+        let activeCategory = "ALL";
+        let activeSubCategory = "ALL";
+        let activeYear = "ALL";
         let searchQuery = "";
-        let sortBy = "newest";
+        let sortBy = "yearDesc";
         let viewMode = "grid"; // "grid" or "list"
         let toastTimer = null;
 
-        // DOM Elements
+        // DOM References
         const statsBar = document.getElementById("statsBar");
-        const categoryFilters = document.getElementById("categoryFilters");
+        const primaryCategoryBar = document.getElementById("primaryCategoryBar");
+        const subCategoryWrapper = document.getElementById("subCategoryWrapper");
+        const subCategoryLabel = document.getElementById("subCategoryLabel");
+        const subCategoryBar = document.getElementById("subCategoryBar");
         const documentContainer = document.getElementById("documentContainer");
         const resultsCount = document.getElementById("resultsCount");
+        const clearFiltersBtn = document.getElementById("clearFiltersBtn");
         const emptyState = document.getElementById("emptyState");
+        const emptyClearBtn = document.getElementById("emptyClearBtn");
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const yearFilter = document.getElementById("yearFilter");
         const sortSelect = document.getElementById("sortSelect");
         const gridViewBtn = document.getElementById("gridViewBtn");
         const listViewBtn = document.getElementById("listViewBtn");
-        const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-        const emptyResetBtn = document.getElementById("emptyResetBtn");
 
         // PDF Modal Elements
         const pdfModal = document.getElementById("pdfModal");
         const pdfModalNumber = document.getElementById("pdfModalNumber");
-        const pdfModalBadge = document.getElementById("pdfModalBadge");
+        const pdfModalCatBadge = document.getElementById("pdfModalCatBadge");
+        const pdfModalSubBadge = document.getElementById("pdfModalSubBadge");
+        const pdfModalDate = document.getElementById("pdfModalDate");
         const pdfModalTitle = document.getElementById("pdfModalTitle");
         const pdfModalNewTab = document.getElementById("pdfModalNewTab");
+        const pdfLoadingSpinner = document.getElementById("pdfLoadingSpinner");
         const pdfIframe = document.getElementById("pdfIframe");
         const pdfDemoNotice = document.getElementById("pdfDemoNotice");
         const demoSobNum = document.getElementById("demoSobNum");
+        const demoSobCat = document.getElementById("demoSobCat");
         const demoSobDate = document.getElementById("demoSobDate");
-        const demoSobSummary = document.getElementById("demoSobSummary");
+        const demoSobDesc = document.getElementById("demoSobDesc");
         const closePdfModalBtn = document.getElementById("closePdfModalBtn");
         const closeDemoBtn = document.getElementById("closeDemoBtn");
 
         // Admin Modal Elements
         const adminModal = document.getElementById("adminModal");
-        const openAdminBtn = document.getElementById("openAdminBtn");
         const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
+        const genTitle = document.getElementById("genTitle");
         const genNumber = document.getElementById("genNumber");
         const genCategory = document.getElementById("genCategory");
-        const genTitle = document.getElementById("genTitle");
+        const genSubCategoryGroup = document.getElementById("genSubCategoryGroup");
+        const genSubCategory = document.getElementById("genSubCategory");
         const genDate = document.getElementById("genDate");
-        const genSummary = document.getElementById("genSummary");
         const genUrl = document.getElementById("genUrl");
+        const genDescription = document.getElementById("genDescription");
         const genIsNew = document.getElementById("genIsNew");
+        const resetAdminFormBtn = document.getElementById("resetAdminFormBtn");
         const generatedCodeBox = document.getElementById("generatedCodeBox");
         const copyCodeBtn = document.getElementById("copyCodeBtn");
         const copyCodeBtnText = document.getElementById("copyCodeBtnText");
@@ -597,25 +765,85 @@
         const toastMessage = document.getElementById("toastMessage");
 
         /**
-         * Escapes HTML characters to prevent accidental broken markup or XSS.
+         * Safely escapes HTML special characters to prevent markup injection.
          */
-        function escapeHtml(text) {
-            if (!text) return "";
-            const div = document.createElement("div");
-            div.textContent = String(text);
-            return div.innerHTML;
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
         /**
-         * Formats an ISO date string (YYYY-MM-DD) into a readable format (e.g., 18 Dec 2026).
+         * Normalizes a text label to trimmed uppercase for reliable comparison.
+         */
+        function norm(val) {
+            return String(val || "").trim().toUpperCase();
+        }
+
+        /**
+         * Returns today's local date formatted as YYYY-MM-DD.
+         */
+        function getTodayIso() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        /**
+         * Returns the SOB / circular number (supports both sobNo and legacy number keys).
+         */
+        function getSobNumber(item) {
+            return String((item && (item.sobNo || item.number)) || "").trim();
+        }
+
+        /**
+         * Extracts the 4-digit year from a YYYY-MM-DD issueDate string.
+         */
+        function getYearFromDate(dateStr) {
+            const match = String(dateStr || "").match(/^(\d{4})/);
+            return match ? match[1] : "Unknown";
+        }
+
+        /**
+         * Populates the Year filter dropdown dynamically from sobList issueDates (newest first).
+         */
+        function renderYearFilter() {
+            const yearCounts = {};
+            sobList.forEach(item => {
+                const yr = getYearFromDate(item.issueDate);
+                yearCounts[yr] = (yearCounts[yr] || 0) + 1;
+            });
+
+            const sortedYears = Object.keys(yearCounts).sort((a, b) => {
+                if (a === "Unknown") return 1;
+                if (b === "Unknown") return -1;
+                return b.localeCompare(a);
+            });
+
+            const options = [`<option value="ALL">All Years (${sobList.length})</option>`];
+            sortedYears.forEach(yr => {
+                options.push(`<option value="${escapeHtml(yr)}">${escapeHtml(yr)} (${yearCounts[yr]})</option>`);
+            });
+
+            yearFilter.innerHTML = options.join("");
+            yearFilter.value = activeYear;
+        }
+
+        /**
+         * Formats YYYY-MM-DD into a readable date like "29 Dec 2026".
          */
         function formatDate(dateStr) {
             if (!dateStr) return "No date";
             const parts = dateStr.split("-");
             if (parts.length !== 3) return dateStr;
-            const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            if (isNaN(dateObj.getTime())) return dateStr;
-            return dateObj.toLocaleDateString("en-GB", {
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (isNaN(d.getTime())) return dateStr;
+            return d.toLocaleDateString("en-GB", {
                 day: "2-digit",
                 month: "short",
                 year: "numeric"
@@ -623,10 +851,24 @@
         }
 
         /**
-         * Smart URL Helper:
-         * - Detects "DEMO:" placeholder links.
-         * - Automatically converts Google Drive share links into embeddable /preview links.
-         * - Leaves local relative paths (e.g. "pdfs/example.pdf") untouched.
+         * Checks if an instruction should display the "NEW" badge:
+         * either explicitly marked isNew: true OR issued within the last 14 days.
+         */
+        function shouldShowNewBadge(item) {
+            if (item.isNew) return true;
+            if (!item.issueDate) return false;
+            const parts = item.issueDate.split("-");
+            if (parts.length !== 3) return false;
+            const issued = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (isNaN(issued.getTime())) return false;
+            const now = new Date();
+            const diffDays = (now.getTime() - issued.getTime()) / (1000 * 60 * 60 * 24);
+            return diffDays >= 0 && diffDays <= 14;
+        }
+
+        /**
+         * Converts Google Drive share links into embeddable /preview URLs.
+         * Leaves relative paths (pdfs/file.pdf) and direct PDF URLs unchanged.
          */
         function resolvePdfUrl(rawUrl) {
             const url = (rawUrl || "").trim();
@@ -634,126 +876,143 @@
                 return { isDemo: true, embedUrl: "", directUrl: "" };
             }
 
-            // Match Google Drive pattern: /file/d/FILE_ID/view...
-            const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if (driveFileMatch && driveFileMatch[1]) {
-                const fileId = driveFileMatch[1];
+            // Match https://drive.google.com/file/d/FILE_ID/...
+            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                const id = fileMatch[1];
                 return {
                     isDemo: false,
-                    embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
-                    directUrl: `https://drive.google.com/file/d/${fileId}/view`
+                    embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+                    directUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`
                 };
             }
 
-            // Match Google Drive pattern: open?id=FILE_ID or uc?id=FILE_ID
-            const driveIdMatch = url.match(/drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/);
-            if (driveIdMatch && driveIdMatch[1]) {
-                const fileId = driveIdMatch[1];
+            // Match https://drive.google.com/open?id=FILE_ID or uc?id=FILE_ID
+            const idMatch = url.match(/drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1]) {
+                const id = idMatch[1];
                 return {
                     isDemo: false,
-                    embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
-                    directUrl: `https://drive.google.com/file/d/${fileId}/view`
+                    embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+                    directUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`
                 };
             }
 
-            // Standard direct URL or local GitHub relative path
-            return {
-                isDemo: false,
-                embedUrl: url,
-                directUrl: url
-            };
+            return { isDemo: false, embedUrl: url, directUrl: url };
         }
 
         /**
-         * Shows a brief, non-intrusive toast message at the bottom right.
+         * Displays a brief toast notification.
          */
         function showToast(message, type = "success") {
             clearTimeout(toastTimer);
             toastMessage.textContent = message;
-            if (type === "info") {
-                toastIcon.className = "text-blue-400 shrink-0";
-                toastIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
-            } else {
-                toastIcon.className = "text-emerald-400 shrink-0";
-                toastIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
-            }
+            toastIcon.className = type === "info" ? "text-blue-400 shrink-0" : "text-emerald-400 shrink-0";
+            toastIcon.innerHTML = type === "info"
+                ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
             toast.classList.remove("hidden");
-            toastTimer = setTimeout(() => {
-                toast.classList.add("hidden");
-            }, 3000);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
         }
 
         /**
-         * Renders the live summary statistics bar in the header.
+         * Renders the 4 compact summary stat cards in the header.
          */
         function renderStats() {
             const total = sobList.length;
-            const newCount = sobList.filter(item => item.isNew).length;
+            const safetyCount = sobList.filter(i => norm(i.category) === "SAFETY").length;
+            const techCount = sobList.filter(i => norm(i.category) === "TECHNICAL").length;
+            const otherCount = sobList.filter(i => norm(i.category) === "OTHER").length;
 
-            const counts = {};
-            CATEGORIES.slice(1).forEach(cat => {
-                counts[cat] = sobList.filter(item => item.category === cat).length;
-            });
+            const cards = [
+                {
+                    key: "ALL",
+                    label: "Total Instructions",
+                    count: total,
+                    border: "border-white/15",
+                    activeRing: activeCategory === "ALL" ? "ring-2 ring-blue-400 bg-white/15" : "bg-white/5 hover:bg-white/10",
+                    labelClass: "text-blue-200"
+                },
+                {
+                    key: "SAFETY",
+                    label: "SAFETY",
+                    count: safetyCount,
+                    border: CATEGORY_STYLES.SAFETY.statBorder,
+                    activeRing: activeCategory === "SAFETY" ? CATEGORY_STYLES.SAFETY.statActive : "bg-white/5 hover:bg-white/10",
+                    labelClass: CATEGORY_STYLES.SAFETY.statLabel
+                },
+                {
+                    key: "TECHNICAL",
+                    label: "TECHNICAL",
+                    count: techCount,
+                    border: CATEGORY_STYLES.TECHNICAL.statBorder,
+                    activeRing: activeCategory === "TECHNICAL" ? CATEGORY_STYLES.TECHNICAL.statActive : "bg-white/5 hover:bg-white/10",
+                    labelClass: CATEGORY_STYLES.TECHNICAL.statLabel
+                },
+                {
+                    key: "OTHER",
+                    label: "OTHER",
+                    count: otherCount,
+                    border: CATEGORY_STYLES.OTHER.statBorder,
+                    activeRing: activeCategory === "OTHER" ? CATEGORY_STYLES.OTHER.statActive : "bg-white/5 hover:bg-white/10",
+                    labelClass: CATEGORY_STYLES.OTHER.statLabel
+                }
+            ];
 
-            let html = `
-                <div class="bg-slate-800/70 border border-slate-700 rounded-xl px-3.5 py-2.5">
-                    <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total SOBs</p>
-                    <p class="text-xl font-extrabold text-white mt-0.5">${total}</p>
-                </div>
-                <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-xl px-3.5 py-2.5">
-                    <p class="text-[11px] font-medium uppercase tracking-wider text-emerald-300">New / Recent</p>
-                    <p class="text-xl font-extrabold text-emerald-400 mt-0.5">${newCount}</p>
-                </div>
-            `;
+            statsBar.innerHTML = cards.map(c => `
+                <button
+                    type="button"
+                    data-stat-filter="${c.key}"
+                    class="text-left rounded-xl border ${c.border} ${c.activeRing} px-4 py-3 transition cursor-pointer"
+                >
+                    <p class="text-[11px] font-bold uppercase tracking-wider ${c.labelClass}">${c.label}</p>
+                    <p class="text-2xl font-extrabold text-white mt-0.5">${c.count}</p>
+                </button>
+            `).join("");
 
-            CATEGORIES.slice(1).forEach(cat => {
-                const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.General;
-                html += `
-                    <button
-                        type="button"
-                        data-stat-category="${cat}"
-                        class="text-left bg-slate-800/50 hover:bg-slate-800 border ${style.statBorder} rounded-xl px-3.5 py-2.5 transition cursor-pointer"
-                        title="Filter by ${cat}"
-                    >
-                        <p class="text-[11px] font-medium uppercase tracking-wider ${style.statText} truncate">${cat}</p>
-                        <p class="text-xl font-bold text-white mt-0.5">${counts[cat]}</p>
-                    </button>
-                `;
-            });
-
-            statsBar.innerHTML = html;
-
-            // Allow clicking a stat card to quickly filter by that category
-            statsBar.querySelectorAll("[data-stat-category]").forEach(btn => {
+            statsBar.querySelectorAll("[data-stat-filter]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    activeCategory = btn.getAttribute("data-stat-category");
-                    renderCategoryPills();
-                    renderDocuments();
+                    selectFilter(btn.getAttribute("data-stat-filter"), "ALL");
                 });
             });
         }
 
         /**
-         * Renders clickable category filter pills with item counts.
+         * Updates the active primary category and sub-category and refreshes all UI panels.
          */
-        function renderCategoryPills() {
-            const html = CATEGORIES.map(cat => {
-                const count = cat === "All"
-                    ? sobList.length
-                    : sobList.filter(item => item.category === cat).length;
+        function selectFilter(category, subCategory = "ALL") {
+            activeCategory = norm(category) || "ALL";
+            const allowedSubs = SUB_CATEGORIES[activeCategory] || [];
+            const normalizedSub = norm(subCategory) || "ALL";
+            activeSubCategory = (normalizedSub !== "ALL" && allowedSubs.includes(normalizedSub)) ? normalizedSub : "ALL";
 
+            renderStats();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+        }
+
+        /**
+         * Renders Primary Category filter buttons (All, SAFETY, TECHNICAL, OTHER).
+         */
+        function renderPrimaryCategories() {
+            primaryCategoryBar.innerHTML = PRIMARY_CATEGORIES.map(cat => {
+                const count = cat === "ALL"
+                    ? sobList.length
+                    : sobList.filter(i => norm(i.category) === cat).length;
                 const isActive = activeCategory === cat;
+                const label = cat === "ALL" ? "All Categories" : cat;
+
                 let pillClass = "";
                 let dotHtml = "";
-
-                if (cat === "All") {
+                if (cat === "ALL") {
                     pillClass = isActive
-                        ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                        ? "bg-[#0f172a] text-white border-[#0f172a] shadow-sm"
                         : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100";
                 } else {
-                    const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.General;
+                    const style = CATEGORY_STYLES[cat];
                     pillClass = isActive ? style.pillActive : style.pillIdle;
-                    dotHtml = `<span class="w-2 h-2 rounded-full ${isActive ? "bg-white/90" : style.dot}"></span>`;
+                    dotHtml = `<span class="w-2.5 h-2.5 rounded-full ${isActive ? "bg-white" : style.dot}"></span>`;
                 }
 
                 return `
@@ -761,61 +1020,242 @@
                         type="button"
                         role="tab"
                         aria-selected="${isActive}"
-                        data-category="${cat}"
-                        class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${pillClass}"
+                        data-primary-cat="${cat}"
+                        class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold uppercase tracking-wide transition cursor-pointer ${pillClass}"
                     >
                         ${dotHtml}
-                        <span>${cat}</span>
-                        <span class="rounded-full px-1.5 py-0.5 text-[11px] font-bold ${isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}">${count}</span>
+                        <span>${escapeHtml(label)}</span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"}">${count}</span>
                     </button>
                 `;
             }).join("");
 
-            categoryFilters.innerHTML = html;
-
-            categoryFilters.querySelectorAll("[data-category]").forEach(btn => {
+            primaryCategoryBar.querySelectorAll("[data-primary-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    activeCategory = btn.getAttribute("data-category");
-                    renderCategoryPills();
-                    renderDocuments();
+                    selectFilter(btn.getAttribute("data-primary-cat"), "ALL");
                 });
             });
         }
 
         /**
-         * Filters, sorts, and renders the SOB document cards in Grid or List mode.
+         * Renders large, high-visibility Sub-Category filter pills for SAFETY or TECHNICAL.
+         */
+        function renderSubCategories() {
+            const subs = SUB_CATEGORIES[activeCategory] || [];
+            if (subs.length === 0) {
+                subCategoryWrapper.classList.add("hidden");
+                subCategoryBar.innerHTML = "";
+                return;
+            }
+
+            subCategoryWrapper.classList.remove("hidden");
+            subCategoryLabel.textContent = `${activeCategory} Sub-Category:`;
+
+            const style = CATEGORY_STYLES[activeCategory] || CATEGORY_STYLES.OTHER;
+            const catItems = sobList.filter(i => norm(i.category) === activeCategory);
+            const allPills = ["ALL", ...subs];
+
+            subCategoryBar.innerHTML = allPills.map(sub => {
+                const count = sub === "ALL"
+                    ? catItems.length
+                    : catItems.filter(i => norm(i.subCategory) === sub).length;
+                const isActive = activeSubCategory === sub;
+                const label = sub === "ALL" ? `All ${activeCategory}` : sub;
+                const pillClass = isActive ? style.subActive : style.subIdle;
+
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${isActive}"
+                        data-sub-cat="${escapeHtml(sub)}"
+                        class="inline-flex items-center gap-2.5 rounded-xl border-2 px-5 py-2.5 text-base sm:text-lg font-extrabold uppercase tracking-wide transition cursor-pointer ${pillClass}"
+                    >
+                        <span>${escapeHtml(label)}</span>
+                        <span class="text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full ${isActive ? "bg-white/25 text-white" : "bg-slate-200 text-slate-700"}">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectFilter(activeCategory, btn.getAttribute("data-sub-cat"));
+                });
+            });
+        }
+
+        /**
+         * Builds the HTML markup for a single SOB card (Grid or List view).
+         */
+        function buildDocumentCardHtml(item) {
+            const cat = norm(item.category) || "OTHER";
+            const sub = norm(item.subCategory);
+            const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
+            const resolved = resolvePdfUrl(item.pdfUrl);
+            const isNew = shouldShowNewBadge(item);
+            const originalIndex = sobList.indexOf(item);
+
+            const safeNo = escapeHtml(getSobNumber(item));
+            const safeTitle = escapeHtml(item.title);
+            const safeDesc = escapeHtml(item.description);
+            const safeDate = escapeHtml(formatDate(item.issueDate));
+            const safeCat = escapeHtml(cat);
+            const safeSub = escapeHtml(sub);
+
+            const newBadge = isNew
+                ? `<span class="inline-flex items-center rounded-md bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>`
+                : "";
+
+            const subBadge = sub
+                ? `<button type="button" data-filter-cat="${safeCat}" data-filter-sub="${safeSub}" title="Filter by ${safeCat} &rarr; ${safeSub}" class="inline-flex items-center rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 transition cursor-pointer">${safeSub}</button>`
+                : "";
+
+            const catBadge = `<button type="button" data-filter-cat="${safeCat}" data-filter-sub="ALL" title="Filter by ${safeCat}" class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition cursor-pointer ${style.badge}"><span class="w-2 h-2 rounded-full ${style.dot}"></span>${safeCat}</button>`;
+
+            const directLinkAttrs = resolved.isDemo
+                ? `href="#" data-demo-open="${originalIndex}"`
+                : `href="${escapeHtml(resolved.directUrl)}" target="_blank" rel="noopener noreferrer"`;
+
+            if (viewMode === "list") {
+                return `
+                    <article data-card-index="${originalIndex}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 cursor-pointer">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                ${catBadge}
+                                ${subBadge}
+                                ${newBadge}
+                                <span class="text-xs sm:text-sm font-bold text-slate-700 font-mono">${safeNo}</span>
+                                <span class="text-slate-300">&bull;</span>
+                                <span class="text-xs sm:text-sm text-slate-500 inline-flex items-center gap-1 font-medium">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    ${safeDate}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition leading-snug">${safeTitle}</h3>
+                            ${safeDesc ? `<p class="text-sm text-slate-600 mt-1 line-clamp-1">${safeDesc}</p>` : ""}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button
+                                type="button"
+                                data-view-index="${originalIndex}"
+                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                <span>View PDF</span>
+                            </button>
+                            <a
+                                ${directLinkAttrs}
+                                title="Open in new tab"
+                                aria-label="Open in new tab"
+                                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                <span>Open</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }
+
+            // Grid Card View
+            return `
+                <article data-card-index="${originalIndex}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition flex flex-col justify-between p-5 cursor-pointer">
+                    <div>
+                        <!-- Badges Row -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${catBadge}
+                                ${subBadge}
+                            </div>
+                            ${newBadge}
+                        </div>
+
+                        <!-- SOB Number & Issue Date -->
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                            <span class="font-bold font-mono text-slate-700">${safeNo}</span>
+                            <span class="inline-flex items-center gap-1 font-medium">
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                ${safeDate}
+                            </span>
+                        </div>
+
+                        <!-- Document Title -->
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition leading-snug mb-2">
+                            ${safeTitle}
+                        </h3>
+
+                        <!-- Optional Description -->
+                        ${safeDesc ? `<p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${safeDesc}</p>` : ""}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+                        <button
+                            type="button"
+                            data-view-index="${originalIndex}"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                        >
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            <span>View PDF</span>
+                        </button>
+                        <a
+                            ${directLinkAttrs}
+                            title="Open in new tab"
+                            aria-label="Open in new tab"
+                            class="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition shrink-0"
+                        >
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            <span>Open</span>
+                        </a>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * Filters, sorts (including Year-wise grouping), and renders the SOB document cards.
          */
         function renderDocuments() {
             const query = searchQuery.trim().toLowerCase();
 
             // 1. Filter
             const filtered = sobList.filter(item => {
-                const matchesCategory = activeCategory === "All" || item.category === activeCategory;
-                if (!matchesCategory) return false;
+                const cat = norm(item.category);
+                const sub = norm(item.subCategory);
+                const yr = getYearFromDate(item.issueDate);
+
+                if (activeCategory !== "ALL" && cat !== activeCategory) return false;
+                if (activeSubCategory !== "ALL" && sub !== activeSubCategory) return false;
+                if (activeYear !== "ALL" && yr !== activeYear) return false;
+
                 if (!query) return true;
 
-                const haystack = `${item.number} ${item.title} ${item.summary || ""} ${item.category}`.toLowerCase();
+                const formattedDate = formatDate(item.issueDate).toLowerCase();
+                const haystack = `${getSobNumber(item)} ${item.title} ${item.category} ${item.subCategory || ""} ${item.description || ""} ${item.issueDate || ""} ${yr} ${formattedDate}`.toLowerCase();
                 return haystack.includes(query);
             });
 
             // 2. Sort
             filtered.sort((a, b) => {
-                if (sortBy === "oldest") {
-                    return (a.date || "").localeCompare(b.date || "");
+                if (sortBy === "oldest" || sortBy === "yearAsc") {
+                    return (a.issueDate || "").localeCompare(b.issueDate || "");
                 }
-                if (sortBy === "number") {
-                    return (a.number || "").localeCompare(b.number || "", undefined, { numeric: true, sensitivity: "base" });
+                if (sortBy === "sobNo") {
+                    return getSobNumber(a).localeCompare(getSobNumber(b), undefined, { numeric: true, sensitivity: "base" });
                 }
-                // Default: newest first
-                return (b.date || "").localeCompare(a.date || "");
+                if (sortBy === "title") {
+                    return (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" });
+                }
+                // Default / newest / yearDesc: newest first
+                return (b.issueDate || "").localeCompare(a.issueDate || "");
             });
 
-            // 3. Update results counter & reset button
-            const isFiltered = activeCategory !== "All" || query.length > 0;
-            resetFiltersBtn.classList.toggle("hidden", !isFiltered);
+            // 3. Update results counter & Clear Filters button
+            const isFiltered = activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
+            clearFiltersBtn.classList.toggle("hidden", !isFiltered);
             resultsCount.textContent = `Showing ${filtered.length} of ${sobList.length} instruction${sobList.length === 1 ? "" : "s"}`;
 
-            // 4. Handle empty state
+            // 4. Empty state
             if (filtered.length === 0) {
                 documentContainer.classList.add("hidden");
                 emptyState.classList.remove("hidden");
@@ -824,171 +1264,129 @@
             documentContainer.classList.remove("hidden");
             emptyState.classList.add("hidden");
 
-            // 5. Switch container layout classes
-            if (viewMode === "list") {
-                documentContainer.className = "flex flex-col gap-3";
+            const gridOrListClass = viewMode === "list"
+                ? "flex flex-col gap-3"
+                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+
+            // 5. Render Grouped Year-wise OR Flat View
+            if (sortBy === "yearDesc" || sortBy === "yearAsc") {
+                const groups = {};
+                filtered.forEach(item => {
+                    const yr = getYearFromDate(item.issueDate);
+                    if (!groups[yr]) groups[yr] = [];
+                    groups[yr].push(item);
+                });
+
+                const sortedYears = Object.keys(groups).sort((a, b) => {
+                    if (a === "Unknown") return 1;
+                    if (b === "Unknown") return -1;
+                    return sortBy === "yearAsc" ? a.localeCompare(b) : b.localeCompare(a);
+                });
+
+                documentContainer.className = "flex flex-col gap-8";
+                documentContainer.innerHTML = sortedYears.map(yr => {
+                    const items = groups[yr];
+                    const countLabel = `${items.length} Instruction${items.length === 1 ? "" : "s"}`;
+                    return `
+                        <div class="space-y-4">
+                            <!-- Year Section Divider Header -->
+                            <div class="flex items-center justify-between gap-3 bg-slate-900 text-white rounded-xl px-5 py-3 shadow-sm border-l-4 border-blue-500">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(yr)}</h2>
+                                </div>
+                                <span class="inline-flex items-center rounded-full bg-blue-600/30 border border-blue-400/40 px-3 py-1 text-xs sm:text-sm font-bold text-blue-100">
+                                    ${countLabel}
+                                </span>
+                            </div>
+                            <div class="${gridOrListClass}">
+                                ${items.map(buildDocumentCardHtml).join("")}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
             } else {
-                documentContainer.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+                documentContainer.className = gridOrListClass;
+                documentContainer.innerHTML = filtered.map(buildDocumentCardHtml).join("");
             }
 
-            // 6. Build HTML cards
-            documentContainer.innerHTML = filtered.map((item, idx) => {
-                const style = CATEGORY_STYLES[item.category] || CATEGORY_STYLES.General;
-                const resolved = resolvePdfUrl(item.pdfUrl);
-                const newBadge = item.isNew
-                    ? `<span class="inline-flex items-center rounded-md bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>`
-                    : "";
-
-                const safeNum = escapeHtml(item.number);
-                const safeTitle = escapeHtml(item.title);
-                const safeSummary = escapeHtml(item.summary);
-                const safeDate = escapeHtml(formatDate(item.date));
-                const safeCat = escapeHtml(item.category);
-
-                // Find original index in sobList so clicking opens the exact right item
-                const originalIndex = sobList.indexOf(item);
-
-                const directLinkAttrs = resolved.isDemo
-                    ? `href="#" data-demo-download="${originalIndex}"`
-                    : `href="${escapeHtml(resolved.directUrl)}" target="_blank" rel="noopener noreferrer"`;
-
-                if (viewMode === "list") {
-                    return `
-                        <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                    <span class="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${style.badge}">
-                                        <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
-                                        ${safeCat}
-                                    </span>
-                                    ${newBadge}
-                                    <span class="text-xs font-bold text-slate-500 font-mono">${safeNum}</span>
-                                    <span class="text-slate-300">&bull;</span>
-                                    <span class="text-xs text-slate-500 flex items-center gap-1">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                        ${safeDate}
-                                    </span>
-                                </div>
-                                <h3 class="text-base font-bold text-slate-900 leading-snug">${safeTitle}</h3>
-                                ${safeSummary ? `<p class="text-sm text-slate-600 mt-1 line-clamp-1">${safeSummary}</p>` : ""}
-                            </div>
-                            <div class="flex items-center gap-2.5 shrink-0">
-                                <button
-                                    type="button"
-                                    data-view-index="${originalIndex}"
-                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
-                                >
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                                    <span>View Online</span>
-                                </button>
-                                <a
-                                    ${directLinkAttrs}
-                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition"
-                                >
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                    <span>Open / Download</span>
-                                </a>
-                            </div>
-                        </article>
-                    `;
-                }
-
-                // Grid Card View
-                return `
-                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition flex flex-col justify-between p-5">
-                        <div>
-                            <!-- Badges Row -->
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${style.badge}">
-                                    <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
-                                    ${safeCat}
-                                </span>
-                                ${newBadge}
-                            </div>
-
-                            <!-- SOB Number & Date -->
-                            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-                                <span class="font-bold font-mono text-slate-700">${safeNum}</span>
-                                <span class="inline-flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                    ${safeDate}
-                                </span>
-                            </div>
-
-                            <!-- Title -->
-                            <h3 class="text-base font-bold text-slate-900 leading-snug mb-2">
-                                ${safeTitle}
-                            </h3>
-
-                            <!-- Optional 1-Line Summary -->
-                            ${safeSummary ? `<p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${safeSummary}</p>` : ""}
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-                            <button
-                                type="button"
-                                data-view-index="${originalIndex}"
-                                class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-3 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
-                            >
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                                <span>View Online</span>
-                            </button>
-                            <a
-                                ${directLinkAttrs}
-                                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition text-center"
-                            >
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                <span>Open / PDF</span>
-                            </a>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-
-            // Attach click listeners to "View Online" buttons
-            documentContainer.querySelectorAll("[data-view-index]").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const index = Number(btn.getAttribute("data-view-index"));
-                    openPdfModal(sobList[index]);
+            // Attach listeners for clicking Category/Sub-Category badges on cards
+            documentContainer.querySelectorAll("[data-filter-cat]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const cat = btn.getAttribute("data-filter-cat");
+                    const sub = btn.getAttribute("data-filter-sub") || "ALL";
+                    selectFilter(cat, sub);
                 });
             });
 
-            // Intercept demo "Open / Download" links so they don't open broken tabs
-            documentContainer.querySelectorAll("[data-demo-download]").forEach(link => {
+            // Attach listeners for "View PDF" buttons
+            documentContainer.querySelectorAll("[data-view-index]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    openPdfModal(sobList[Number(btn.getAttribute("data-view-index"))]);
+                });
+            });
+
+            // Attach listeners for "Open" links (prevent card click bubbling)
+            documentContainer.querySelectorAll("a[href]").forEach(link => {
                 link.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    const index = Number(link.getAttribute("data-demo-download"));
-                    openPdfModal(sobList[index]);
-                    showToast("This is a sample entry. Upload a real PDF to download it.", "info");
+                    e.stopPropagation();
+                    if (link.hasAttribute("data-demo-open")) {
+                        e.preventDefault();
+                        openPdfModal(sobList[Number(link.getAttribute("data-demo-open"))]);
+                        showToast("Sample demo entry — add a real PDF link to open it.", "info");
+                    }
+                });
+            });
+
+            // Clicking anywhere else on the card opens the PDF viewer
+            documentContainer.querySelectorAll("[data-card-index]").forEach(card => {
+                card.addEventListener("click", () => {
+                    openPdfModal(sobList[Number(card.getAttribute("data-card-index"))]);
                 });
             });
         }
 
         /**
-         * Opens the in-page PDF viewer modal for a given SOB entry.
+         * Opens the in-page PDF Viewer Modal.
          */
         function openPdfModal(item) {
             if (!item) return;
-            const style = CATEGORY_STYLES[item.category] || CATEGORY_STYLES.General;
+            const cat = norm(item.category) || "OTHER";
+            const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
             const resolved = resolvePdfUrl(item.pdfUrl);
+            const sobNum = getSobNumber(item) || "SOB";
 
-            pdfModalNumber.textContent = item.number || "SOB";
+            pdfModalNumber.textContent = sobNum;
             pdfModalTitle.textContent = item.title || "Untitled Document";
-            pdfModalBadge.textContent = item.category || "General";
-            pdfModalBadge.className = `inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${style.badge}`;
+            pdfModalDate.textContent = formatDate(item.issueDate);
+            pdfModalCatBadge.textContent = cat;
+            pdfModalCatBadge.className = `inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${style.badge}`;
+
+            if (item.subCategory) {
+                pdfModalSubBadge.textContent = norm(item.subCategory);
+                pdfModalSubBadge.classList.remove("hidden");
+            } else {
+                pdfModalSubBadge.classList.add("hidden");
+            }
 
             if (resolved.isDemo) {
+                pdfLoadingSpinner.classList.add("hidden");
                 pdfIframe.classList.add("hidden");
                 pdfIframe.src = "about:blank";
                 pdfDemoNotice.classList.remove("hidden");
                 pdfModalNewTab.classList.add("hidden");
 
-                demoSobNum.textContent = item.number;
-                demoSobDate.textContent = formatDate(item.date);
-                demoSobSummary.textContent = item.summary || "No summary provided.";
+                demoSobNum.textContent = sobNum;
+                demoSobCat.textContent = item.subCategory ? `${cat} / ${norm(item.subCategory)}` : cat;
+                demoSobDate.textContent = formatDate(item.issueDate);
+                demoSobDesc.textContent = item.description || "No remarks provided.";
             } else {
                 pdfDemoNotice.classList.add("hidden");
+                pdfLoadingSpinner.classList.remove("hidden");
                 pdfIframe.classList.remove("hidden");
                 pdfIframe.src = resolved.embedUrl;
                 pdfModalNewTab.classList.remove("hidden");
@@ -1000,44 +1398,70 @@
         }
 
         /**
-         * Closes the PDF viewer modal and clears the iframe.
+         * Closes the PDF Viewer Modal.
          */
         function closePdfModal() {
             pdfModal.classList.add("hidden");
+            pdfLoadingSpinner.classList.add("hidden");
             pdfIframe.src = "about:blank";
             document.body.classList.remove("overflow-hidden");
         }
 
         /**
-         * Updates the generated JavaScript snippet inside the Admin Helper modal.
+         * Updates the dynamic Sub Category dropdown inside the Admin Code Generator.
+         */
+        function syncAdminSubCategories() {
+            const cat = genCategory.value;
+            const subs = SUB_CATEGORIES[cat] || [];
+
+            if (subs.length === 0) {
+                genSubCategory.innerHTML = `<option value="">None</option>`;
+                genSubCategory.value = "";
+                genSubCategory.disabled = true;
+                genSubCategoryGroup.classList.add("opacity-50");
+            } else {
+                genSubCategory.disabled = false;
+                genSubCategoryGroup.classList.remove("opacity-50");
+                genSubCategory.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+            }
+            updateGeneratedCode();
+        }
+
+        /**
+         * Live-generates the safely escaped JavaScript object snippet.
          */
         function updateGeneratedCode() {
+            const cat = genCategory.value || "SAFETY";
+            const sub = (SUB_CATEGORIES[cat] && SUB_CATEGORIES[cat].length > 0) ? (genSubCategory.value || "") : "";
+
             const entry = {
-                number: genNumber.value.trim() || "SOB-2026-015",
-                title: genTitle.value.trim() || "Enter Document Title Here",
-                category: genCategory.value || "Safety",
-                date: genDate.value || new Date().toISOString().split("T")[0],
-                summary: genSummary.value.trim(),
-                pdfUrl: genUrl.value.trim() || "pdfs/SOB-2026-015.pdf",
+                sobNo: genNumber.value.trim() || "SOB/2026/019",
+                title: genTitle.value.trim() || "Enter Instruction Title Here",
+                category: cat,
+                subCategory: sub,
+                issueDate: genDate.value || getTodayIso(),
+                pdfUrl: genUrl.value.trim() || "pdfs/SOB-2026-019.pdf",
+                description: genDescription.value.trim(),
                 isNew: genIsNew.checked
             };
 
             const snippet =
-`    {
-        number: ${JSON.stringify(entry.number)},
-        title: ${JSON.stringify(entry.title)},
-        category: ${JSON.stringify(entry.category)},
-        date: ${JSON.stringify(entry.date)},
-        summary: ${JSON.stringify(entry.summary)},
-        pdfUrl: ${JSON.stringify(entry.pdfUrl)},
-        isNew: ${entry.isNew}
-    },`;
+`            {
+                sobNo: ${JSON.stringify(entry.sobNo)},
+                title: ${JSON.stringify(entry.title)},
+                category: ${JSON.stringify(entry.category)},
+                subCategory: ${JSON.stringify(entry.subCategory)},
+                issueDate: ${JSON.stringify(entry.issueDate)},
+                pdfUrl: ${JSON.stringify(entry.pdfUrl)},
+                description: ${JSON.stringify(entry.description)},
+                isNew: ${entry.isNew}
+            },`;
 
             generatedCodeBox.textContent = snippet;
         }
 
         /**
-         * Copies the generated code snippet to the clipboard using a compatible method.
+         * Copies the generated code snippet to the clipboard.
          */
         function copyGeneratedCode() {
             try {
@@ -1062,21 +1486,41 @@
                     copyCodeBtn.classList.replace("hover:bg-emerald-700", "hover:bg-blue-700");
                 }, 2000);
             } catch (err) {
-                showToast("Could not copy automatically. Please select and copy the text.", "info");
+                showToast("Please select and copy the code manually.", "info");
             }
         }
 
         /**
-         * Resets search and category filters back to default.
+         * Resets the Admin Code Generator form fields back to their defaults.
+         */
+        function resetAdminForm() {
+            genTitle.value = "";
+            genNumber.value = "";
+            genCategory.value = "SAFETY";
+            genDate.value = getTodayIso();
+            genUrl.value = "";
+            genDescription.value = "";
+            genIsNew.checked = true;
+            syncAdminSubCategories();
+            showToast("Admin form reset.", "info");
+        }
+
+        /**
+         * Clears all active search, year, and category filters.
          */
         function resetAllFilters() {
-            activeCategory = "All";
+            activeCategory = "ALL";
+            activeSubCategory = "ALL";
+            activeYear = "ALL";
+            yearFilter.value = "ALL";
             searchQuery = "";
             searchInput.value = "";
             clearSearchBtn.classList.add("hidden");
-            sortBy = "newest";
-            sortSelect.value = "newest";
-            renderCategoryPills();
+            sortBy = "yearDesc";
+            sortSelect.value = "yearDesc";
+            renderStats();
+            renderPrimaryCategories();
+            renderSubCategories();
             renderDocuments();
         }
 
@@ -1086,31 +1530,32 @@
         function setViewMode(mode) {
             viewMode = mode;
             if (mode === "grid") {
-                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm";
-                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900";
+                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer";
+                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
             } else {
-                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm";
-                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900";
+                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer";
+                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
             }
             renderDocuments();
         }
 
         /**
-         * Initializes the dashboard and binds all event listeners.
+         * Initializes the portal and wires up all event listeners.
          */
         function init() {
             try {
-                // Set current year in footer & default date in Admin Helper
                 document.getElementById("currentYear").textContent = new Date().getFullYear();
-                genDate.value = new Date().toISOString().split("T")[0];
+                genDate.value = getTodayIso();
 
-                // Initial render
+                // Initial renders
                 renderStats();
-                renderCategoryPills();
+                renderYearFilter();
+                renderPrimaryCategories();
+                renderSubCategories();
                 renderDocuments();
-                updateGeneratedCode();
+                syncAdminSubCategories();
 
-                // Search input events
+                // Search events
                 searchInput.addEventListener("input", (e) => {
                     searchQuery = e.target.value;
                     clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
@@ -1121,11 +1566,15 @@
                     searchQuery = "";
                     searchInput.value = "";
                     clearSearchBtn.classList.add("hidden");
-                    searchInput.focus();
                     renderDocuments();
                 });
 
-                // Sort & view mode events
+                // Year filter, sort & view mode events
+                yearFilter.addEventListener("change", (e) => {
+                    activeYear = e.target.value;
+                    renderDocuments();
+                });
+
                 sortSelect.addEventListener("change", (e) => {
                     sortBy = e.target.value;
                     renderDocuments();
@@ -1133,21 +1582,28 @@
 
                 gridViewBtn.addEventListener("click", () => setViewMode("grid"));
                 listViewBtn.addEventListener("click", () => setViewMode("list"));
-                resetFiltersBtn.addEventListener("click", resetAllFilters);
-                emptyResetBtn.addEventListener("click", resetAllFilters);
+                clearFiltersBtn.addEventListener("click", resetAllFilters);
+                emptyClearBtn.addEventListener("click", resetAllFilters);
 
-                // PDF Modal events
+                // PDF iframe load hides spinner
+                pdfIframe.addEventListener("load", () => {
+                    pdfLoadingSpinner.classList.add("hidden");
+                });
+
+                // PDF Modal controls
                 closePdfModalBtn.addEventListener("click", closePdfModal);
                 closeDemoBtn.addEventListener("click", closePdfModal);
                 pdfModal.addEventListener("click", (e) => {
                     if (e.target === pdfModal) closePdfModal();
                 });
 
-                // Admin Modal events
-                openAdminBtn.addEventListener("click", () => {
-                    updateGeneratedCode();
-                    adminModal.classList.remove("hidden");
-                    document.body.classList.add("overflow-hidden");
+                // Admin Modal controls
+                document.querySelectorAll("[data-open-admin]").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        updateGeneratedCode();
+                        adminModal.classList.remove("hidden");
+                        document.body.classList.add("overflow-hidden");
+                    });
                 });
 
                 const closeAdminModal = () => {
@@ -1160,14 +1616,16 @@
                     if (e.target === adminModal) closeAdminModal();
                 });
 
-                [genNumber, genCategory, genTitle, genDate, genSummary, genUrl, genIsNew].forEach(el => {
+                genCategory.addEventListener("change", syncAdminSubCategories);
+                [genTitle, genNumber, genSubCategory, genDate, genUrl, genDescription, genIsNew].forEach(el => {
                     el.addEventListener("input", updateGeneratedCode);
                     el.addEventListener("change", updateGeneratedCode);
                 });
 
+                resetAdminFormBtn.addEventListener("click", resetAdminForm);
                 copyCodeBtn.addEventListener("click", copyGeneratedCode);
 
-                // Close open modals with the Escape key
+                // Escape key closes open modals
                 document.addEventListener("keydown", (e) => {
                     if (e.key === "Escape") {
                         if (!pdfModal.classList.contains("hidden")) closePdfModal();
@@ -1175,12 +1633,11 @@
                     }
                 });
             } catch (error) {
-                console.error("Dashboard initialization error:", error);
-                resultsCount.textContent = "Unable to load documents. Please check the sobList format in index.html.";
+                console.error("Portal initialization error:", error);
+                resultsCount.textContent = "Error loading instructions. Please check the sobList syntax in index.html.";
             }
         }
 
-        // Start the dashboard once the page is ready
         window.addEventListener("DOMContentLoaded", init);
     </script>
 </body>
