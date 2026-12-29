@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOB &amp; Instruction Portal</title>
 
-    <!-- Load the clean "Inter" font from Google Fonts -->
+    <!-- Load "Inter" font from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,37 +13,34 @@
     <!-- Load Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Configure Tailwind defaults -->
+    <!-- Tailwind Theme Configuration -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            900: '#0f172a',
-                            800: '#1e3a5f',
-                        }
                     }
                 }
             }
-        }
+        };
     </script>
 </head>
 <body class="bg-[#f1f5f9] text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-slate-900">
 
     <!-- =================================================================== -->
-    <!-- TOP HEADER & SUMMARY STATS BAR                                      -->
+    <!-- TOP HEADER & 5 SUMMARY STAT CARDS                                   -->
     <!-- =================================================================== -->
-    <header class="bg-gradient-to-r from-[#0f172a] via-[#152845] to-[#1e3a5f] text-white shadow-lg border-b border-slate-800">
+    <header class="bg-gradient-to-r from-[#0f172a] via-[#17253d] to-[#1e293b] text-white shadow-lg border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <!-- Brand / Title Row -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <!-- Railway / Document Emblem (Secret: click 5 times to toggle Admin Mode) -->
-                    <div id="adminSecretLogo" class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner select-none">
+                    <!-- Document Icon (Secret: click/tap 5 times within 2s to toggle Admin Mode) -->
+                    <div
+                        id="adminSecretLogo"
+                        class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner select-none"
+                    >
                         <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
@@ -52,22 +49,22 @@
                         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                             SOB &amp; Instruction Portal
                         </h1>
-                        <p class="text-xs sm:text-sm text-blue-200/80 mt-0.5 font-medium">
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 font-medium">
                             Standing Order Books, Safety Circulars &amp; Technical Instructions
                         </p>
                     </div>
                 </div>
 
-                <!-- Subtle Top-Right Admin Button (Hidden from regular visitors by default) -->
+                <!-- Hidden Admin Mode Controls (Only shown when Admin Mode is active) -->
                 <div id="headerAdminWrap" class="hidden flex-wrap items-center gap-2 self-start sm:self-center">
                     <button
                         type="button"
                         data-open-admin
                         data-admin-tab="add"
-                        class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer backdrop-blur-sm"
-                        title="Generate code for a new SOB entry"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600/90 hover:bg-blue-500 border border-blue-400/40 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer shadow-sm"
+                        title="Add a new SOB entry directly to the live portal"
                     >
-                        <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                         </svg>
                         <span>Admin: Add Entry</span>
@@ -76,8 +73,8 @@
                         type="button"
                         data-open-admin
                         data-admin-tab="manage"
-                        class="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 px-3.5 py-2 text-xs font-semibold text-rose-100 transition cursor-pointer backdrop-blur-sm"
-                        title="Manage or delete existing SOB entries"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 px-3.5 py-2 text-xs font-semibold text-rose-100 transition cursor-pointer"
+                        title="Manage or delete live SOB entries"
                     >
                         <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -87,16 +84,16 @@
                     <button
                         id="hideAdminBtn"
                         type="button"
-                        class="inline-flex items-center gap-1 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer"
-                        title="Hide Admin buttons"
+                        class="inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white transition cursor-pointer"
+                        title="Hide Admin Mode"
                     >
                         <span>Hide</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Compact Summary Stats Bar (4 cards: Total, SAFETY, TECHNICAL, OTHER) -->
-            <div id="statsBar" class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- 5 Clickable Summary Stat Cards -->
+            <div id="statsBar" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 <!-- Populated dynamically by JavaScript -->
             </div>
         </div>
@@ -107,11 +104,11 @@
     <!-- =================================================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-        <!-- Search, Controls & Two-Level Category Filter Toolbar -->
+        <!-- Search, Year Filter, Sort, View Toggle, Refresh & Category Toolbar -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6" aria-label="Search and filter instructions">
-            <!-- Row 1: Search Input, Sort Dropdown, Grid/List Toggle -->
+            <!-- Row 1: Search & Controls -->
             <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
-                <!-- Prominent Search Input -->
+                <!-- Live Search Input -->
                 <div class="relative flex-1">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
                         <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -121,14 +118,14 @@
                     <input
                         type="text"
                         id="searchInput"
-                        placeholder="Search by title, SOB no., category, sub-category, year, date, or remarks..."
+                        placeholder="Search by SOB no., title, category, sub-category, or description..."
                         class="block w-full rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition"
                     >
                     <button
                         id="clearSearchBtn"
                         type="button"
                         aria-label="Clear search"
-                        class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 transition cursor-pointer"
+                        class="hidden absolute inset-y-0 right-0 items-center pr-3 text-slate-400 hover:text-slate-700 transition cursor-pointer"
                     >
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -136,9 +133,9 @@
                     </button>
                 </div>
 
-                <!-- Year Filter, Sort Dropdown & Grid/List Toggle -->
+                <!-- Year Filter, Sort, View Toggle & Refresh -->
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-                    <!-- Dynamic Year Filter Dropdown -->
+                    <!-- Year Filter Dropdown -->
                     <div class="relative flex-1 sm:flex-initial">
                         <label for="yearFilter" class="sr-only">Filter by year</label>
                         <select
@@ -161,12 +158,12 @@
                             id="sortSelect"
                             class="w-full sm:w-auto appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-3.5 pr-9 text-sm font-semibold text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition cursor-pointer"
                         >
-                            <option value="yearDesc">Sort: Year-wise (Newest First)</option>
-                            <option value="yearAsc">Sort: Year-wise (Oldest First)</option>
-                            <option value="newest">Sort: Newest First (Date)</option>
-                            <option value="oldest">Sort: Oldest First (Date)</option>
-                            <option value="sobNo">Sort: SOB Number</option>
-                            <option value="title">Sort: Title (A–Z)</option>
+                            <option value="yearDesc">Year-Wise (Newest First)</option>
+                            <option value="yearAsc">Year-Wise (Oldest First)</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="sobNo">SOB Number</option>
+                            <option value="title">Title (A–Z)</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -200,6 +197,20 @@
                             </svg>
                         </button>
                     </div>
+
+                    <!-- Refresh Button -->
+                    <button
+                        id="refreshBtn"
+                        type="button"
+                        title="Refresh live data"
+                        aria-label="Refresh live data"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer disabled:opacity-60"
+                    >
+                        <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
                 </div>
             </div>
 
@@ -210,53 +221,22 @@
                 </div>
             </div>
 
-            <!-- Row 3: Dynamic Sub-Category Filter Pills (Shown for SAFETY & TECHNICAL) -->
+            <!-- Row 3: Dynamic Sub-Category Filter Pills (Big & Bold) -->
             <div id="subCategoryWrapper" class="hidden mt-4 pt-4 border-t border-slate-200">
-                <p id="subCategoryLabel" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-slate-700 mb-3"></p>
+                <p id="subCategoryLabel" class="text-[1.05rem] font-extrabold uppercase tracking-wider text-slate-700 mb-3"></p>
                 <div id="subCategoryBar" class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Sub-categories">
                     <!-- Populated dynamically -->
                 </div>
             </div>
         </section>
 
-        <!-- Admin Unsaved Changes Banner (Shown only in Admin Mode after deleting entries) -->
-        <div
-            id="unsavedChangesBanner"
-            class="hidden mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm"
-        >
-            <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-amber-900">
-                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
-                </svg>
-                <p>
-                    <strong id="unsavedBannerCount">1 entry</strong> removed in this preview. Copy the updated <code class="font-mono bg-amber-100 px-1 rounded text-xs">sobList</code> and paste it into GitHub to save for everyone.
-                </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button
-                    id="bannerOpenManageBtn"
-                    type="button"
-                    class="rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
-                >
-                    Copy Updated Code
-                </button>
-                <button
-                    id="bannerRestoreBtn"
-                    type="button"
-                    class="rounded-xl border border-amber-300 bg-white hover:bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-900 transition cursor-pointer"
-                >
-                    Restore
-                </button>
-            </div>
-        </div>
-
         <!-- Active Results Count & Clear Filters Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
-            <p id="resultsCount" class="text-sm font-medium text-slate-600">Loading instructions...</p>
+            <p id="resultsCount" class="text-sm font-medium text-slate-600">Initializing portal...</p>
             <button
                 id="clearFiltersBtn"
                 type="button"
-                class="hidden inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline transition cursor-pointer"
+                class="hidden items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline transition cursor-pointer"
             >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -265,30 +245,80 @@
             </button>
         </div>
 
+        <!-- Setup Required State (Shown when SCRIPT_URL is still the placeholder) -->
+        <section id="setupBanner" class="hidden bg-white rounded-2xl border-2 border-dashed border-blue-300 p-8 sm:p-10 text-center my-6 shadow-sm">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-4">
+                <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Connect Your Google Apps Script Backend</h2>
+            <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto leading-relaxed">
+                This portal is ready to go! To load live instructions and enable 1-click Add &amp; Delete, open
+                <code class="font-mono text-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded text-slate-800">index.html</code>
+                and paste your deployed Google Apps Script Web App URL into
+                <code class="font-mono text-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded text-slate-800">SCRIPT_URL</code>
+                at the very top of the script.
+            </p>
+            <div class="mt-5 inline-block text-left bg-slate-900 text-emerald-300 rounded-xl px-4 py-3 text-xs font-mono max-w-full overflow-x-auto">
+                const SCRIPT_URL = "https://script.google.com/macros/s/.../exec";
+            </div>
+        </section>
+
+        <!-- Loading Spinner State -->
+        <section id="loadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+            <div class="w-11 h-11 mx-auto rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin mb-4"></div>
+            <p class="text-sm font-semibold text-slate-700">Loading live instructions...</p>
+            <p class="text-xs text-slate-400 mt-1">Fetching latest SOB records from Google Sheets</p>
+        </section>
+
+        <!-- Fetch Error State -->
+        <section id="errorState" class="hidden bg-white rounded-2xl border border-rose-200 p-10 text-center my-6">
+            <div class="w-14 h-14 mx-auto rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Unable to load instructions</h3>
+            <p id="errorStateMessage" class="text-sm text-slate-600 mt-1 max-w-md mx-auto">
+                Could not connect to the backend. Please check your internet connection or Apps Script deployment.
+            </p>
+            <button
+                id="retryFetchBtn"
+                type="button"
+                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0f172a] hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Retry</span>
+            </button>
+        </section>
+
         <!-- Document Cards / List Container -->
-        <section id="documentContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="List of SOB instructions">
+        <section id="documentContainer" class="hidden" aria-label="List of SOB instructions">
             <!-- Populated dynamically -->
         </section>
 
-        <!-- Friendly Empty State -->
-        <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center my-6">
+        <!-- Empty State -->
+        <section id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center my-6">
             <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-4">
                 <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
             </div>
-            <h3 class="text-lg font-bold text-slate-800">No matching instructions found</h3>
-            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                No documents match your current search or category selection. Try a different keyword or reset the filters.
+            <h3 id="emptyStateTitle" class="text-lg font-bold text-slate-800">No instructions available yet</h3>
+            <p id="emptyStateDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                New Standing Order Books, Safety Circulars, and Technical Instructions will appear here automatically once added.
             </p>
             <button
                 id="emptyClearBtn"
                 type="button"
-                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+                class="hidden mt-5 items-center gap-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
             >
                 Clear Filters
             </button>
-        </div>
+        </section>
     </main>
 
     <!-- =================================================================== -->
@@ -303,12 +333,13 @@
                 id="footerAdminBtn"
                 type="button"
                 data-open-admin
+                data-admin-tab="add"
                 class="hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer"
             >
                 <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                 </svg>
-                <span>Admin: Add / Delete Entries</span>
+                <span>Admin: Add / Manage SOBs</span>
             </button>
         </div>
     </footer>
@@ -330,7 +361,7 @@
                     <div class="flex flex-wrap items-center gap-2 mb-1">
                         <span id="pdfModalNumber" class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold font-mono text-blue-200"></span>
                         <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border"></span>
-                        <span id="pdfModalSubBadge" class="hidden items-center rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"></span>
+                        <span id="pdfModalSubBadge" class="hidden items-center rounded-md bg-white/15 border border-white/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white"></span>
                         <span id="pdfModalDate" class="text-xs text-slate-300"></span>
                     </div>
                     <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
@@ -341,7 +372,7 @@
                         href="#"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="hidden items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition"
                     >
                         <span>Open in New Tab</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -371,48 +402,18 @@
                     </div>
                 </div>
 
-                <!-- Embedded PDF Frame -->
+                <!-- Embedded PDF Iframe -->
                 <iframe id="pdfIframe" title="PDF Document Viewer" class="w-full h-full border-0" allow="autoplay"></iframe>
-
-                <!-- Demo Entry Notice -->
-                <div id="pdfDemoNotice" class="hidden absolute inset-0 items-center justify-center p-6 overflow-y-auto bg-slate-50">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm max-w-lg w-full p-6 text-center space-y-4">
-                        <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Sample Demo Entry</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                This is a placeholder entry for testing. Replace its <code class="font-mono bg-slate-100 px-1 rounded">DEMO:</code> link with a real Google Drive PDF link or delete it in Admin Mode.
-                            </p>
-                        </div>
-                        <div class="text-left rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700 space-y-1.5">
-                            <p><strong class="text-slate-900">SOB No.:</strong> <span id="demoSobNum"></span></p>
-                            <p><strong class="text-slate-900">Category:</strong> <span id="demoSobCat"></span></p>
-                            <p><strong class="text-slate-900">Issue Date:</strong> <span id="demoSobDate"></span></p>
-                            <p><strong class="text-slate-900">Remarks:</strong> <span id="demoSobDesc"></span></p>
-                        </div>
-                        <button
-                            id="closeDemoBtn"
-                            type="button"
-                            class="inline-flex items-center justify-center rounded-xl bg-[#0f172a] hover:bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
-                        >
-                            Close Preview
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- ADMIN PANEL MODAL (ADD NEW ENTRY & MANAGE / DELETE)                 -->
+    <!-- ADMIN MODAL (ADD NEW ENTRY & MANAGE / DELETE)                       -->
     <!-- =================================================================== -->
     <div
         id="adminModal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="adminModalTitle"
@@ -421,8 +422,8 @@
             <!-- Header -->
             <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between gap-3">
                 <div>
-                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">Admin Panel &mdash; SOB Manager</h2>
-                    <p class="text-xs text-blue-200/80 mt-0.5">Add new entries or delete existing ones (password required to delete).</p>
+                    <h2 id="adminModalTitle" class="text-base sm:text-lg font-bold">Admin Panel &mdash; Live SOB Manager</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Changes save directly to your live portal via Google Apps Script.</p>
                 </div>
                 <button
                     id="closeAdminModalBtn"
@@ -436,7 +437,7 @@
                 </button>
             </div>
 
-            <!-- Admin Modal Tabs -->
+            <!-- Tabs -->
             <div class="bg-slate-100 border-b border-slate-200 px-5 pt-3 flex items-center gap-2" role="tablist">
                 <button
                     id="adminTabAdd"
@@ -468,224 +469,186 @@
             <!-- Modal Body -->
             <div class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto">
                 <!-- TAB 1: ADD NEW ENTRY -->
-                <div id="adminPanelAdd" class="space-y-4">
-                <form id="adminForm" class="space-y-4" onsubmit="return false;">
-                    <!-- Title & SOB Number -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="sm:col-span-2">
-                            <label for="genTitle" class="block text-xs font-semibold text-slate-700 mb-1">
-                                1. Instruction Title <span class="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                id="genTitle"
-                                required
-                                placeholder="e.g. Revised Fog Safety & Speed Guidelines"
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                            >
-                        </div>
-                        <div>
-                            <label for="genNumber" class="block text-xs font-semibold text-slate-700 mb-1">
-                                2. SOB / Circular No. <span class="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                id="genNumber"
-                                required
-                                placeholder="e.g. SOB-2026-12"
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- Category, Dynamic Sub Category & Issue Date -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label for="genCategory" class="block text-xs font-semibold text-slate-700 mb-1">
-                                3. Category <span class="text-red-500">*</span>
-                            </label>
-                            <select
-                                id="genCategory"
-                                required
-                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
-                            >
-                                <option value="SAFETY">SAFETY</option>
-                                <option value="TECHNICAL">TECHNICAL</option>
-                                <option value="OTHER">OTHER</option>
-                            </select>
-                        </div>
-
-                        <div id="genSubCategoryGroup">
-                            <label for="genSubCategory" class="block text-xs font-semibold text-slate-700 mb-1">
-                                4. Sub Category
-                            </label>
-                            <select
-                                id="genSubCategory"
-                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
-                            >
-                                <!-- Populated dynamically based on Category -->
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="genDate" class="block text-xs font-semibold text-slate-700 mb-1">
-                                5. Issue Date <span class="text-red-500">*</span>
-                            </label>
-                            <input
-                                type="date"
-                                id="genDate"
-                                required
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- PDF Link -->
-                    <div>
-                        <label for="genUrl" class="block text-xs font-semibold text-slate-700 mb-1">
-                            6. PDF Link (Google Drive or <code class="font-mono text-[11px]">pdfs/filename.pdf</code>) <span class="text-red-500">*</span>
-                        </label>
-                        <input
-                            type="text"
-                            id="genUrl"
-                            required
-                            placeholder="https://drive.google.com/file/d/.../view?usp=sharing  OR  pdfs/SOB-2026-12.pdf"
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                        >
-                        <p class="text-[11px] text-slate-500 mt-1">Make sure Google Drive files are set to <strong>Anyone with the link (Viewer)</strong>. They auto-convert to preview mode.</p>
-                    </div>
-
-                    <!-- Description -->
-                    <div>
-                        <label for="genDescription" class="block text-xs font-semibold text-slate-700 mb-1">
-                            7. Short Description / Remarks (Optional)
-                        </label>
-                        <textarea
-                            id="genDescription"
-                            rows="2"
-                            placeholder="Brief 1-line summary of the instruction or affected section..."
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-y"
-                        ></textarea>
-                    </div>
-
-                    <!-- NEW Badge Checkbox -->
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-1">
-                        <label for="genIsNew" class="inline-flex items-center gap-2 cursor-pointer select-none">
-                            <input
-                                type="checkbox"
-                                id="genIsNew"
-                                checked
-                                class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer"
-                            >
-                            <span class="text-sm font-medium text-slate-700">8. Highlight with <strong>NEW</strong> badge</span>
-                        </label>
-                        <button
-                            id="resetAdminFormBtn"
-                            type="button"
-                            class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
-                        >
-                            Reset Form
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Live Generated Code Output -->
-                <div class="pt-4 border-t border-slate-200">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Generated Code Snippet</span>
-                        <button
-                            id="copyCodeBtn"
-                            type="button"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer shadow-sm"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                            </svg>
-                            <span id="copyCodeBtnText">Copy Code</span>
-                        </button>
-                    </div>
-                    <pre id="generatedCodeBox" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800 select-all"></pre>
-
-                    <!-- Brief 3-Step Hint -->
-                    <div class="mt-3 bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 space-y-1">
-                        <p class="font-bold">How to add this to GitHub (3 Quick Steps):</p>
-                        <ol class="list-decimal list-inside space-y-0.5 text-blue-800">
-                            <li>Open <code class="bg-white/80 px-1 rounded font-mono">index.html</code> in your GitHub repository and click the <strong>pencil (Edit)</strong> icon.</li>
-                            <li>Press <strong>Ctrl + F</strong> to find <code class="bg-white/80 px-1 rounded font-mono">const sobList = [</code>, then paste this code right below the <code class="bg-white/80 px-1 rounded font-mono">[</code> bracket.</li>
-                            <li>Click the green <strong>Commit changes</strong> button to publish (updates live in 1&ndash;2 minutes).</li>
-                        </ol>
-                    </div>
-                </div>
-                </div>
-
-                <!-- TAB 2: MANAGE / DELETE EXISTING ENTRIES -->
-                <div id="adminPanelManage" class="hidden space-y-4">
-                    <!-- Quick Note -->
-                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600 leading-relaxed">
-                        <strong class="text-slate-800">How deletion works:</strong> Deleting an entry requires your Admin Delete Password. Because this portal is hosted on static GitHub Pages, deletions update the live view here immediately&mdash;then click <strong>Copy Updated sobList</strong> below and replace <code class="bg-white px-1 rounded border border-slate-200 font-mono text-slate-800">const sobList = [ ... ];</code> inside <code class="bg-white px-1 rounded border border-slate-200 font-mono text-slate-800">index.html</code> on GitHub to save permanently for everyone.
-                    </div>
-
-                    <!-- Search & Bulk Actions -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <input
-                            type="text"
-                            id="adminManageSearch"
-                            placeholder="Filter entries by SOB no., title, or category..."
-                            class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                        >
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button
-                                id="deleteAllDemoBtn"
-                                type="button"
-                                class="hidden inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2 text-xs font-semibold text-white transition cursor-pointer"
-                            >
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                </svg>
-                                <span id="deleteAllDemoBtnText">Delete All Demo</span>
-                            </button>
-                            <button
-                                id="restoreSobListBtn"
-                                type="button"
-                                class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition cursor-pointer"
-                            >
-                                <span>Restore Original</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Entries List -->
-                    <div id="adminManageList" class="max-h-64 overflow-y-auto space-y-2 pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
-
-                    <!-- Updated sobList Export Section -->
-                    <div class="pt-4 border-t border-slate-200 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Updated Full sobList Code</span>
-                                <span id="unsavedCodeBadge" class="hidden rounded-full bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">Unsaved Changes</span>
+                <div id="adminPanelAdd">
+                    <form id="addEntryForm" class="space-y-4">
+                        <!-- SOB Number & Title -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="addSobNo" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    SOB Number <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="addSobNo"
+                                    required
+                                    placeholder="e.g. SOB/2026/019"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                                >
                             </div>
-                            <button
-                                id="copyUpdatedListBtn"
-                                type="button"
-                                class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer shadow-sm"
+                            <div class="sm:col-span-2">
+                                <label for="addTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Title <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="addTitle"
+                                    required
+                                    placeholder="e.g. Revised Speed Restriction During Dense Fog"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Category, Sub-Category & Issue Date -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="addCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Category <span class="text-rose-500">*</span>
+                                </label>
+                                <select
+                                    id="addCategory"
+                                    required
+                                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                                >
+                                    <option value="SAFETY">SAFETY</option>
+                                    <option value="TECHNICAL">TECHNICAL</option>
+                                    <option value="OTHER">OTHER</option>
+                                </select>
+                            </div>
+
+                            <div id="addSubCategoryGroup">
+                                <label for="addSubCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Sub-Category
+                                </label>
+                                <select
+                                    id="addSubCategory"
+                                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer disabled:bg-slate-100 disabled:cursor-not-allowed"
+                                >
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="addIssueDate" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Issue Date <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    type="date"
+                                    id="addIssueDate"
+                                    required
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- PDF Link -->
+                        <div>
+                            <label for="addPdfUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                                PDF Link <span class="text-rose-500">*</span>
+                            </label>
+                            <input
+                                type="url"
+                                id="addPdfUrl"
+                                required
+                                placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                             >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                For Google Drive PDFs, set sharing to <strong>Anyone with the link &rarr; Viewer</strong>. Links are automatically converted for in-page viewing.
+                            </p>
+                        </div>
+
+                        <!-- Short Description / Remarks -->
+                        <div>
+                            <label for="addDescription" class="block text-xs font-semibold text-slate-700 mb-1">
+                                Short Description / Remarks (Optional)
+                            </label>
+                            <textarea
+                                id="addDescription"
+                                rows="2"
+                                placeholder="Brief summary of the instruction or affected section..."
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-y"
+                            ></textarea>
+                        </div>
+
+                        <!-- NEW Badge Checkbox -->
+                        <div class="pt-1">
+                            <label for="addIsNew" class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    id="addIsNew"
+                                    checked
+                                    class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-700">Highlight with <strong>NEW</strong> badge</span>
+                            </label>
+                        </div>
+
+                        <!-- Admin Password (Verified server-side by Google Apps Script) -->
+                        <div class="pt-2 border-t border-slate-200">
+                            <label for="addPassword" class="block text-xs font-semibold text-slate-700 mb-1">
+                                Admin Password <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <input
+                                    type="password"
+                                    id="addPassword"
+                                    required
+                                    autocomplete="current-password"
+                                    placeholder="Enter your Admin password"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                                >
+                                <button
+                                    id="toggleAddPassBtn"
+                                    type="button"
+                                    aria-label="Toggle password visibility"
+                                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Inline Error Message -->
+                        <div id="addFormError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+                            <button
+                                id="cancelAddBtn"
+                                type="button"
+                                class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                id="saveEntryBtn"
+                                type="submit"
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer shadow-sm"
+                            >
+                                <svg id="saveEntrySpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                                 </svg>
-                                <span id="copyUpdatedListBtnText">Copy Updated sobList</span>
+                                <span id="saveEntryBtnText">Save to Live Portal</span>
                             </button>
                         </div>
-                        <pre id="updatedSobListBox" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs font-mono max-h-52 overflow-auto leading-relaxed border border-slate-800 select-all"></pre>
-                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
-                            <p class="font-bold">How to save deletions permanently on GitHub (3 Steps):</p>
-                            <ol class="list-decimal list-inside space-y-0.5 text-amber-800">
-                                <li>Click <strong>Copy Updated sobList</strong> above, then open <code class="bg-white/80 px-1 rounded font-mono">index.html</code> on GitHub and click the <strong>pencil (Edit)</strong> icon.</li>
-                                <li>Find <code class="bg-white/80 px-1 rounded font-mono">const sobList = [</code> and select everything down to its closing <code class="bg-white/80 px-1 rounded font-mono">];</code>.</li>
-                                <li>Press <strong>Ctrl + V</strong> to replace it, then click <strong>Commit changes</strong> twice (updates live in 1&ndash;2 minutes).</li>
-                            </ol>
-                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: MANAGE / DELETE -->
+                <div id="adminPanelManage" class="hidden space-y-4">
+                    <input
+                        type="text"
+                        id="adminManageSearch"
+                        placeholder="Search entries by SOB no., title, category, or sub-category..."
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    >
+                    <div id="adminManageList" class="max-h-96 overflow-y-auto space-y-2 pr-1">
+                        <!-- Populated dynamically -->
                     </div>
                 </div>
             </div>
@@ -693,11 +656,11 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- PASSWORD-PROTECTED DELETE CONFIRMATION MODAL                        -->
+    <!-- PASSWORD CONFIRMATION MODAL FOR DELETING                            -->
     <!-- =================================================================== -->
     <div
         id="deleteConfirmModal"
-        class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5"
+        class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5"
         role="dialog"
         aria-modal="true"
         aria-labelledby="deleteModalTitle"
@@ -707,12 +670,12 @@
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                         </svg>
                     </div>
                     <div>
                         <h3 id="deleteModalTitle" class="text-base font-bold">Confirm Delete SOB</h3>
-                        <p class="text-[11px] text-rose-100">Admin password verification required</p>
+                        <p class="text-[11px] text-rose-100">This permanently removes the entry from the live portal</p>
                     </div>
                 </div>
                 <button
@@ -728,17 +691,18 @@
             </div>
 
             <form id="deletePasswordForm" class="p-5 space-y-4">
-                <p id="deleteModalMessage" class="text-sm text-slate-600">
-                    Are you sure you want to delete this instruction?
+                <p class="text-sm text-slate-600">
+                    Are you sure you want to permanently delete this instruction?
                 </p>
 
-                <div id="deleteModalTargetBox" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1">
-                    <!-- Populated dynamically -->
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1">
+                    <p><strong class="text-slate-900">SOB No.:</strong> <span id="deleteTargetSobNo"></span></p>
+                    <p><strong class="text-slate-900">Title:</strong> <span id="deleteTargetTitle"></span></p>
                 </div>
 
                 <div>
                     <label for="deletePasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">
-                        Enter Admin Password <span class="text-rose-500">*</span>
+                        Admin Password <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -746,7 +710,7 @@
                             id="deletePasswordInput"
                             autocomplete="off"
                             required
-                            placeholder="Enter password to confirm delete"
+                            placeholder="Enter Admin password"
                             class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20"
                         >
                         <button
@@ -761,9 +725,7 @@
                             </svg>
                         </button>
                     </div>
-                    <p id="deletePasswordError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
-                        Incorrect password. Please try again.
-                    </p>
+                    <p id="deletePasswordError" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
@@ -777,9 +739,13 @@
                     <button
                         id="confirmDeleteBtn"
                         type="submit"
-                        class="rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer shadow-sm"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer shadow-sm"
                     >
-                        Confirm Delete
+                        <svg id="confirmDeleteSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <span id="confirmDeleteBtnText">Confirm Delete</span>
                     </button>
                 </div>
             </form>
@@ -789,45 +755,24 @@
     <!-- =================================================================== -->
     <!-- TOAST NOTIFICATION                                                  -->
     <!-- =================================================================== -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 items-center gap-2.5">
         <span id="toastIcon" class="text-emerald-400 shrink-0"></span>
         <span id="toastMessage">Notification</span>
     </div>
 
     <!-- =================================================================== -->
-    <!-- JAVASCRIPT SECTION                                                  -->
+    <!-- JAVASCRIPT APPLICATION                                              -->
     <!-- =================================================================== -->
     <script>
         /* =====================================================================
-           =====================================================================
-           BEGINNER-FRIENDLY DATA SECTION — PASTE NEW SOB ENTRIES BELOW!
-           =====================================================================
-           INSTRUCTIONS:
-           1. Open your site with ?admin=true at the end of the URL (or click the
-              top-left icon / copyright text 5 times quickly) to reveal the Admin buttons.
-           2. Click "Admin: Add Entry", fill in the form, and click "Copy Code".
-           3. Paste the copied snippet right underneath the line: const sobList = [
-           4. Save (Commit changes) on GitHub!
-
-           VALID CATEGORIES & SUBCATEGORIES:
-           - SAFETY    -> "SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"
-           - TECHNICAL -> "G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"
-           - OTHER     -> "" (leave empty)
-           =====================================================================
-        ===================================================================== */
-        const sobList = [
-            // Paste your first SOB entry here (generated from Admin: Add Entry)
-        ];
+           GOOGLE APPS SCRIPT BACKEND URL — PASTE YOUR DEPLOYED WEB APP URL HERE
+           ===================================================================== */
+        const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+        const PLACEHOLDER_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 
         /* =====================================================================
-           CATEGORY CONFIGURATION & APPLICATION LOGIC
-           (No need to edit anything below this line!)
-        ===================================================================== */
-        // Password required to delete SOB entries when Admin Mode is enabled.
-        // Note: Because this file is hosted on a public GitHub Pages site, anyone can
-        // view the page source. Only your GitHub login can permanently edit the live site.
-        const ADMIN_DELETE_PASSWORD = "Abhi9415@";
-
+           CATEGORY & THEME CONFIGURATION
+           ===================================================================== */
         const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER"];
 
         const SUB_CATEGORIES = {
@@ -860,11 +805,11 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-blue-50 hover:text-blue-800 hover:border-blue-400"
             },
             OTHER: {
-                badge: "bg-slate-200 text-slate-800 border-slate-300 hover:bg-slate-300",
-                dot: "bg-slate-500",
-                statBorder: "border-slate-400/40",
-                statActive: "ring-2 ring-slate-300 bg-white/15",
-                statLabel: "text-slate-200",
+                badge: "bg-amber-100 text-amber-900 border-amber-200 hover:bg-amber-200",
+                dot: "bg-amber-500",
+                statBorder: "border-amber-400/40",
+                statActive: "ring-2 ring-amber-300 bg-amber-500/20",
+                statLabel: "text-amber-200",
                 pillActive: "bg-slate-800 text-white border-slate-800 shadow-sm",
                 pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300",
                 subActive: "bg-slate-800 text-white border-slate-900 shadow-md",
@@ -872,42 +817,63 @@
             }
         };
 
-        // Application State
+        /* =====================================================================
+           APPLICATION STATE
+           ===================================================================== */
+        let sobList = [];
         let activeCategory = "ALL";
         let activeSubCategory = "ALL";
+        let onlyNew = false;
         let activeYear = "ALL";
         let searchQuery = "";
         let sortBy = "yearDesc";
         let viewMode = "grid"; // "grid" or "list"
         let isAdminMode = false;
+        let isLoading = false;
+        let hasError = false;
+        let pendingDeleteDoc = null;
         let secretClickCount = 0;
         let secretClickTimer = null;
         let toastTimer = null;
-        let initialSobListBackup = [];
-        let hasUnsavedChanges = false;
-        let deletedCount = 0;
-        let activeAdminTab = "add"; // "add" or "manage"
-        let pendingDeleteAction = null; // { mode: "single", index } or { mode: "allDemo" }
 
-        // Core DOM Elements
+        /* =====================================================================
+           DOM REFERENCES
+           ===================================================================== */
         const statsBar = document.getElementById("statsBar");
         const primaryCategoryBar = document.getElementById("primaryCategoryBar");
         const subCategoryWrapper = document.getElementById("subCategoryWrapper");
         const subCategoryLabel = document.getElementById("subCategoryLabel");
         const subCategoryBar = document.getElementById("subCategoryBar");
-        const documentContainer = document.getElementById("documentContainer");
-        const resultsCount = document.getElementById("resultsCount");
-        const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-        const emptyState = document.getElementById("emptyState");
-        const emptyClearBtn = document.getElementById("emptyClearBtn");
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
         const yearFilter = document.getElementById("yearFilter");
         const sortSelect = document.getElementById("sortSelect");
         const gridViewBtn = document.getElementById("gridViewBtn");
         const listViewBtn = document.getElementById("listViewBtn");
+        const refreshBtn = document.getElementById("refreshBtn");
+        const refreshIcon = document.getElementById("refreshIcon");
+        const resultsCount = document.getElementById("resultsCount");
+        const clearFiltersBtn = document.getElementById("clearFiltersBtn");
 
-        // PDF Modal Elements
+        const setupBanner = document.getElementById("setupBanner");
+        const loadingState = document.getElementById("loadingState");
+        const errorState = document.getElementById("errorState");
+        const errorStateMessage = document.getElementById("errorStateMessage");
+        const retryFetchBtn = document.getElementById("retryFetchBtn");
+        const documentContainer = document.getElementById("documentContainer");
+        const emptyState = document.getElementById("emptyState");
+        const emptyStateTitle = document.getElementById("emptyStateTitle");
+        const emptyStateDesc = document.getElementById("emptyStateDesc");
+        const emptyClearBtn = document.getElementById("emptyClearBtn");
+
+        // Header / Footer Admin
+        const adminSecretLogo = document.getElementById("adminSecretLogo");
+        const adminSecretFooter = document.getElementById("adminSecretFooter");
+        const headerAdminWrap = document.getElementById("headerAdminWrap");
+        const footerAdminBtn = document.getElementById("footerAdminBtn");
+        const hideAdminBtn = document.getElementById("hideAdminBtn");
+
+        // PDF Modal
         const pdfModal = document.getElementById("pdfModal");
         const pdfModalNumber = document.getElementById("pdfModalNumber");
         const pdfModalCatBadge = document.getElementById("pdfModalCatBadge");
@@ -917,176 +883,67 @@
         const pdfModalNewTab = document.getElementById("pdfModalNewTab");
         const pdfLoadingSpinner = document.getElementById("pdfLoadingSpinner");
         const pdfIframe = document.getElementById("pdfIframe");
-        const pdfDemoNotice = document.getElementById("pdfDemoNotice");
-        const demoSobNum = document.getElementById("demoSobNum");
-        const demoSobCat = document.getElementById("demoSobCat");
-        const demoSobDate = document.getElementById("demoSobDate");
-        const demoSobDesc = document.getElementById("demoSobDesc");
         const closePdfModalBtn = document.getElementById("closePdfModalBtn");
-        const closeDemoBtn = document.getElementById("closeDemoBtn");
 
-        // Admin Modal Elements
-        const headerAdminWrap = document.getElementById("headerAdminWrap");
-        const footerAdminBtn = document.getElementById("footerAdminBtn");
-        const hideAdminBtn = document.getElementById("hideAdminBtn");
-        const adminSecretLogo = document.getElementById("adminSecretLogo");
-        const adminSecretFooter = document.getElementById("adminSecretFooter");
+        // Admin Modal
         const adminModal = document.getElementById("adminModal");
         const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
-        const genTitle = document.getElementById("genTitle");
-        const genNumber = document.getElementById("genNumber");
-        const genCategory = document.getElementById("genCategory");
-        const genSubCategoryGroup = document.getElementById("genSubCategoryGroup");
-        const genSubCategory = document.getElementById("genSubCategory");
-        const genDate = document.getElementById("genDate");
-        const genUrl = document.getElementById("genUrl");
-        const genDescription = document.getElementById("genDescription");
-        const genIsNew = document.getElementById("genIsNew");
-        const resetAdminFormBtn = document.getElementById("resetAdminFormBtn");
-        const generatedCodeBox = document.getElementById("generatedCodeBox");
-        const copyCodeBtn = document.getElementById("copyCodeBtn");
-        const copyCodeBtnText = document.getElementById("copyCodeBtnText");
-
-        // Admin Tabs, Manage / Delete & Unsaved Banner Elements
         const adminTabAdd = document.getElementById("adminTabAdd");
         const adminTabManage = document.getElementById("adminTabManage");
+        const adminManageCountBadge = document.getElementById("adminManageCountBadge");
         const adminPanelAdd = document.getElementById("adminPanelAdd");
         const adminPanelManage = document.getElementById("adminPanelManage");
-        const adminManageCountBadge = document.getElementById("adminManageCountBadge");
+
+        // Add Entry Form
+        const addEntryForm = document.getElementById("addEntryForm");
+        const addSobNo = document.getElementById("addSobNo");
+        const addTitle = document.getElementById("addTitle");
+        const addCategory = document.getElementById("addCategory");
+        const addSubCategoryGroup = document.getElementById("addSubCategoryGroup");
+        const addSubCategory = document.getElementById("addSubCategory");
+        const addIssueDate = document.getElementById("addIssueDate");
+        const addPdfUrl = document.getElementById("addPdfUrl");
+        const addDescription = document.getElementById("addDescription");
+        const addIsNew = document.getElementById("addIsNew");
+        const addPassword = document.getElementById("addPassword");
+        const toggleAddPassBtn = document.getElementById("toggleAddPassBtn");
+        const addFormError = document.getElementById("addFormError");
+        const cancelAddBtn = document.getElementById("cancelAddBtn");
+        const saveEntryBtn = document.getElementById("saveEntryBtn");
+        const saveEntrySpinner = document.getElementById("saveEntrySpinner");
+        const saveEntryBtnText = document.getElementById("saveEntryBtnText");
+
+        // Manage / Delete Tab
         const adminManageSearch = document.getElementById("adminManageSearch");
         const adminManageList = document.getElementById("adminManageList");
-        const deleteAllDemoBtn = document.getElementById("deleteAllDemoBtn");
-        const deleteAllDemoBtnText = document.getElementById("deleteAllDemoBtnText");
-        const restoreSobListBtn = document.getElementById("restoreSobListBtn");
-        const unsavedCodeBadge = document.getElementById("unsavedCodeBadge");
-        const updatedSobListBox = document.getElementById("updatedSobListBox");
-        const copyUpdatedListBtn = document.getElementById("copyUpdatedListBtn");
-        const copyUpdatedListBtnText = document.getElementById("copyUpdatedListBtnText");
-        const unsavedChangesBanner = document.getElementById("unsavedChangesBanner");
-        const unsavedBannerCount = document.getElementById("unsavedBannerCount");
-        const bannerOpenManageBtn = document.getElementById("bannerOpenManageBtn");
-        const bannerRestoreBtn = document.getElementById("bannerRestoreBtn");
 
-        // Delete Confirmation Modal Elements
+        // Delete Confirmation Modal
         const deleteConfirmModal = document.getElementById("deleteConfirmModal");
-        const deleteModalTitle = document.getElementById("deleteModalTitle");
-        const deleteModalMessage = document.getElementById("deleteModalMessage");
-        const deleteModalTargetBox = document.getElementById("deleteModalTargetBox");
+        const closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn");
         const deletePasswordForm = document.getElementById("deletePasswordForm");
+        const deleteTargetSobNo = document.getElementById("deleteTargetSobNo");
+        const deleteTargetTitle = document.getElementById("deleteTargetTitle");
         const deletePasswordInput = document.getElementById("deletePasswordInput");
         const toggleDeletePassBtn = document.getElementById("toggleDeletePassBtn");
         const deletePasswordError = document.getElementById("deletePasswordError");
-        const closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn");
         const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+        const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+        const confirmDeleteSpinner = document.getElementById("confirmDeleteSpinner");
+        const confirmDeleteBtnText = document.getElementById("confirmDeleteBtnText");
 
-        // Toast Elements
+        // Toast
         const toast = document.getElementById("toast");
         const toastIcon = document.getElementById("toastIcon");
         const toastMessage = document.getElementById("toastMessage");
 
-        /**
-         * Locks or unlocks page scrolling based on whether any modal is currently open.
-         */
-        function syncBodyScrollLock() {
-            const anyOpen = [pdfModal, adminModal, deleteConfirmModal].some(
-                modal => modal && !modal.classList.contains("hidden")
-            );
-            document.body.classList.toggle("overflow-hidden", anyOpen);
+        /* =====================================================================
+           UTILITY HELPERS
+           ===================================================================== */
+        function isScriptConfigured() {
+            const trimmed = String(SCRIPT_URL || "").trim();
+            return trimmed.length > 0 && trimmed !== PLACEHOLDER_URL;
         }
 
-        /**
-         * Shows or hides the Admin buttons and card Delete icons (hidden for regular visitors by default).
-         */
-        function setAdminMode(enabled, notify = false, shouldRender = true) {
-            isAdminMode = Boolean(enabled);
-
-            if (headerAdminWrap) {
-                headerAdminWrap.classList.toggle("hidden", !isAdminMode);
-                headerAdminWrap.classList.toggle("flex", isAdminMode);
-            }
-            if (footerAdminBtn) {
-                footerAdminBtn.classList.toggle("hidden", !isAdminMode);
-                footerAdminBtn.classList.toggle("inline-flex", isAdminMode);
-            }
-
-            if (!isAdminMode) {
-                if (deleteConfirmModal && !deleteConfirmModal.classList.contains("hidden")) {
-                    deleteConfirmModal.classList.add("hidden");
-                    deleteConfirmModal.classList.remove("flex");
-                    pendingDeleteAction = null;
-                }
-                if (adminModal && !adminModal.classList.contains("hidden")) {
-                    adminModal.classList.add("hidden");
-                }
-                syncBodyScrollLock();
-
-                // Remove ?admin=... or #admin from the address bar when hiding
-                try {
-                    const url = new URL(window.location.href);
-                    let changed = false;
-                    if (url.searchParams.has("admin")) {
-                        url.searchParams.delete("admin");
-                        changed = true;
-                    }
-                    if (url.hash.toLowerCase() === "#admin") {
-                        url.hash = "";
-                        changed = true;
-                    }
-                    if (changed) {
-                        window.history.replaceState({}, "", url.toString());
-                    }
-                } catch (err) {
-                    // Ignore history API errors inside restricted/sandboxed frames
-                }
-            }
-
-            if (typeof updateUnsavedBanner === "function") {
-                updateUnsavedBanner();
-            }
-            if (shouldRender && typeof renderDocuments === "function") {
-                renderDocuments();
-            }
-
-            if (notify) {
-                showToast(
-                    isAdminMode ? "Admin mode enabled. Add & Delete options are now visible." : "Admin mode hidden.",
-                    "info"
-                );
-            }
-        }
-
-        /**
-         * Tracks 5 rapid clicks/taps on a secret element to toggle Admin Mode.
-         */
-        function handleSecretAdminTap() {
-            secretClickCount += 1;
-            clearTimeout(secretClickTimer);
-
-            if (secretClickCount >= 5) {
-                secretClickCount = 0;
-                setAdminMode(!isAdminMode, true);
-                return;
-            }
-
-            secretClickTimer = setTimeout(() => {
-                secretClickCount = 0;
-            }, 2500);
-        }
-
-        /**
-         * Returns today's local date formatted as YYYY-MM-DD.
-         */
-        function getTodayIso() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, "0");
-            const day = String(now.getDate()).padStart(2, "0");
-            return `${year}-${month}-${day}`;
-        }
-
-        /**
-         * Escapes HTML special characters to safely render dynamic strings.
-         */
         function escapeHtml(value) {
             return String(value ?? "")
                 .replace(/&/g, "&amp;")
@@ -1096,54 +953,38 @@
                 .replace(/'/g, "&#39;");
         }
 
-        /**
-         * Field accessor helpers (also support older property names for safety).
-         */
-        function getSobNumber(doc) {
-            return String(doc.sobNo || doc.number || "—").trim();
+        function getTodayIso() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
         }
 
-        function getIssueDate(doc) {
-            return String(doc.issueDate || doc.date || "").trim();
-        }
-
-        function getPdfUrl(doc) {
-            return String(doc.pdfUrl || doc.url || "").trim();
-        }
-
-        function getCategory(doc) {
-            const cat = String(doc.category || "OTHER").trim().toUpperCase();
+        function normalizeCategory(value) {
+            const cat = String(value || "OTHER").trim().toUpperCase();
             return CATEGORY_STYLES[cat] ? cat : "OTHER";
         }
 
-        function getSubCategory(doc) {
-            return String(doc.subCategory || "").trim().toUpperCase();
+        function normalizeSubCategory(value) {
+            return String(value || "").trim().toUpperCase();
         }
 
-        /**
-         * Extracts the 4-digit year from a YYYY-MM-DD issue date string.
-         */
         function getYearFromDate(dateStr) {
             const match = String(dateStr || "").match(/^(\d{4})/);
             return match ? match[1] : "";
         }
 
-        /**
-         * Parses a YYYY-MM-DD string as a local Date without timezone shifting.
-         */
         function parseIsoDate(dateStr) {
             if (!dateStr) return null;
-            const parts = String(dateStr).split("-").map(Number);
-            if (parts.length === 3 && !parts.some(Number.isNaN)) {
-                return new Date(parts[0], parts[1] - 1, parts[2]);
+            const match = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (match) {
+                return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
             }
             const parsed = new Date(dateStr);
             return Number.isNaN(parsed.getTime()) ? null : parsed;
         }
 
-        /**
-         * Formats an ISO date into a readable string like "24 Dec 2026".
-         */
         function formatDate(dateStr) {
             const d = parseIsoDate(dateStr);
             if (!d) return dateStr || "—";
@@ -1155,12 +996,13 @@
         }
 
         /**
-         * Determines whether a document should display the NEW badge.
-         * Uses explicit doc.isNew when set; otherwise highlights entries from the last 15 days.
+         * Returns true if issued within the last 15 days OR if isNew is truthy.
          */
         function isDocumentNew(doc) {
-            if (typeof doc.isNew === "boolean") return doc.isNew;
-            const d = parseIsoDate(getIssueDate(doc));
+            if (doc.isNew === true || String(doc.isNew).trim().toLowerCase() === "true") {
+                return true;
+            }
+            const d = parseIsoDate(doc.issueDate);
             if (!d) return false;
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -1168,44 +1010,35 @@
             return diffDays >= 0 && diffDays <= 15;
         }
 
-        /**
-         * Extracts a Google Drive file ID if the URL is a Google Drive link.
-         */
         function extractGoogleDriveId(url) {
-            if (!url) return null;
-            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const str = String(url || "").trim();
+            const fileMatch = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
             if (fileMatch) return fileMatch[1];
-            const idMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+            const idMatch = str.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
             if (idMatch) return idMatch[1];
             return null;
         }
 
-        /**
-         * Converts Google Drive share links into embeddable /preview URLs.
-         */
         function getEmbedUrl(rawUrl) {
-            const url = String(rawUrl || "").trim();
-            const driveId = extractGoogleDriveId(url);
+            const driveId = extractGoogleDriveId(rawUrl);
             if (driveId) return `https://drive.google.com/file/d/${driveId}/preview`;
-            return url;
+            return String(rawUrl || "").trim();
         }
 
-        /**
-         * Returns the best URL for opening the PDF in a separate browser tab.
-         */
         function getDirectOpenUrl(rawUrl) {
-            const url = String(rawUrl || "").trim();
-            const driveId = extractGoogleDriveId(url);
+            const driveId = extractGoogleDriveId(rawUrl);
             if (driveId) return `https://drive.google.com/file/d/${driveId}/view`;
-            return url;
+            return String(rawUrl || "").trim();
         }
 
-        /**
-         * Displays a brief toast notification in the bottom-right corner.
-         */
-        function showToast(message, type = "success") {
-            if (!toast || !toastMessage || !toastIcon) return;
+        function syncBodyScrollLock() {
+            const anyOpen = [pdfModal, adminModal, deleteConfirmModal].some(
+                el => el && !el.classList.contains("hidden")
+            );
+            document.body.classList.toggle("overflow-hidden", anyOpen);
+        }
 
+        function showToast(message, type = "success") {
             if (type === "error") {
                 toastIcon.className = "text-rose-400 shrink-0";
                 toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path></svg>`;
@@ -1225,63 +1058,227 @@
             toastTimer = setTimeout(() => {
                 toast.classList.add("hidden");
                 toast.classList.remove("flex");
-            }, 3000);
+            }, 3200);
         }
 
-        /**
-         * Renders the 4 clickable summary stat cards in the header.
-         */
+        /* =====================================================================
+           BACKEND API (GOOGLE APPS SCRIPT)
+           ===================================================================== */
+        function hideAllViewStates() {
+            setupBanner.classList.add("hidden");
+            loadingState.classList.add("hidden");
+            errorState.classList.add("hidden");
+            documentContainer.classList.add("hidden");
+            emptyState.classList.add("hidden");
+        }
+
+        async function fetchInstructions(showRefreshedToast = false) {
+            if (!isScriptConfigured()) {
+                sobList = [];
+                hasError = false;
+                isLoading = false;
+                renderAll();
+                hideAllViewStates();
+                setupBanner.classList.remove("hidden");
+                resultsCount.textContent = "Backend not connected yet";
+                return;
+            }
+
+            isLoading = true;
+            hasError = false;
+            refreshBtn.disabled = true;
+            refreshIcon.classList.add("animate-spin");
+            hideAllViewStates();
+            loadingState.classList.remove("hidden");
+            resultsCount.textContent = "Loading live instructions...";
+
+            try {
+                const response = await fetch(SCRIPT_URL, { method: "GET" });
+                if (!response.ok) {
+                    throw new Error(`Server returned HTTP ${response.status}`);
+                }
+
+                const payload = await response.json();
+                if (payload && payload.status === "error") {
+                    throw new Error(payload.message || "Backend reported an error.");
+                }
+
+                const rows = Array.isArray(payload)
+                    ? payload
+                    : (Array.isArray(payload?.data) ? payload.data : []);
+
+                sobList = rows.map(item => ({
+                    id: String(item.id ?? ""),
+                    sobNo: String(item.sobNo ?? "").trim(),
+                    title: String(item.title ?? "").trim(),
+                    category: normalizeCategory(item.category),
+                    subCategory: normalizeSubCategory(item.subCategory),
+                    issueDate: String(item.issueDate ?? "").trim(),
+                    pdfUrl: String(item.pdfUrl ?? "").trim(),
+                    description: String(item.description ?? "").trim(),
+                    isNew: item.isNew === true || String(item.isNew).trim().toLowerCase() === "true"
+                }));
+
+                isLoading = false;
+                renderAll();
+                if (showRefreshedToast) {
+                    showToast("Instructions refreshed from live server.", "success");
+                }
+            } catch (err) {
+                console.error("Failed to fetch SOB list:", err);
+                isLoading = false;
+                hasError = true;
+                sobList = [];
+                renderStats();
+                renderYearFilter();
+                renderPrimaryCategories();
+                renderSubCategories();
+                hideAllViewStates();
+                errorStateMessage.textContent = err.message || "Unable to reach Google Apps Script. Please try again.";
+                errorState.classList.remove("hidden");
+                resultsCount.textContent = "Failed to load instructions";
+                if (showRefreshedToast) {
+                    showToast("Refresh failed. Please try again.", "error");
+                }
+            } finally {
+                refreshBtn.disabled = false;
+                refreshIcon.classList.remove("animate-spin");
+            }
+        }
+
+        async function postToScript(bodyObj) {
+            if (!isScriptConfigured()) {
+                throw new Error("Please paste your Google Apps Script URL into SCRIPT_URL inside index.html first.");
+            }
+
+            const response = await fetch(SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(bodyObj)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server returned HTTP ${response.status}`);
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (parseErr) {
+                throw new Error("Unexpected response from server. Check your Apps Script deployment.");
+            }
+
+            if (result.status !== "success") {
+                throw new Error(result.message || "Operation failed. Please check your password and try again.");
+            }
+
+            return result;
+        }
+
+        /* =====================================================================
+           RENDERING FUNCTIONS
+           ===================================================================== */
+        function renderAll() {
+            renderStats();
+            renderYearFilter();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+            renderAdminManageList();
+        }
+
         function renderStats() {
             const counts = {
                 ALL: sobList.length,
                 SAFETY: 0,
                 TECHNICAL: 0,
-                OTHER: 0
+                OTHER: 0,
+                NEW: 0
             };
 
             sobList.forEach(doc => {
-                const cat = getCategory(doc);
-                if (counts[cat] !== undefined) counts[cat] += 1;
+                if (counts[doc.category] !== undefined) counts[doc.category] += 1;
+                if (isDocumentNew(doc)) counts.NEW += 1;
             });
 
             const cards = [
-                { key: "ALL", label: "TOTAL INSTRUCTIONS", border: "border-white/20", active: "ring-2 ring-blue-400 bg-white/15", labelColor: "text-blue-200" },
-                { key: "SAFETY", label: "SAFETY", border: CATEGORY_STYLES.SAFETY.statBorder, active: CATEGORY_STYLES.SAFETY.statActive, labelColor: CATEGORY_STYLES.SAFETY.statLabel },
-                { key: "TECHNICAL", label: "TECHNICAL", border: CATEGORY_STYLES.TECHNICAL.statBorder, active: CATEGORY_STYLES.TECHNICAL.statActive, labelColor: CATEGORY_STYLES.TECHNICAL.statLabel },
-                { key: "OTHER", label: "OTHER", border: CATEGORY_STYLES.OTHER.statBorder, active: CATEGORY_STYLES.OTHER.statActive, labelColor: CATEGORY_STYLES.OTHER.statLabel }
+                {
+                    key: "ALL",
+                    label: "TOTAL INSTRUCTIONS",
+                    border: "border-white/20",
+                    active: "ring-2 ring-blue-400 bg-white/15",
+                    labelColor: "text-slate-200",
+                    isActive: !onlyNew && activeCategory === "ALL"
+                },
+                {
+                    key: "SAFETY",
+                    label: "SAFETY",
+                    border: CATEGORY_STYLES.SAFETY.statBorder,
+                    active: CATEGORY_STYLES.SAFETY.statActive,
+                    labelColor: CATEGORY_STYLES.SAFETY.statLabel,
+                    isActive: !onlyNew && activeCategory === "SAFETY"
+                },
+                {
+                    key: "TECHNICAL",
+                    label: "TECHNICAL",
+                    border: CATEGORY_STYLES.TECHNICAL.statBorder,
+                    active: CATEGORY_STYLES.TECHNICAL.statActive,
+                    labelColor: CATEGORY_STYLES.TECHNICAL.statLabel,
+                    isActive: !onlyNew && activeCategory === "TECHNICAL"
+                },
+                {
+                    key: "OTHER",
+                    label: "OTHER",
+                    border: CATEGORY_STYLES.OTHER.statBorder,
+                    active: CATEGORY_STYLES.OTHER.statActive,
+                    labelColor: CATEGORY_STYLES.OTHER.statLabel,
+                    isActive: !onlyNew && activeCategory === "OTHER"
+                },
+                {
+                    key: "NEW",
+                    label: "NEW (LAST 15 DAYS)",
+                    border: "border-emerald-400/40",
+                    active: "ring-2 ring-emerald-400 bg-emerald-500/20",
+                    labelColor: "text-emerald-200",
+                    isActive: onlyNew
+                }
             ];
 
-            statsBar.innerHTML = cards.map(card => {
-                const isActive = activeCategory === card.key;
-                const stateClasses = isActive
-                    ? card.active
-                    : "bg-white/5 hover:bg-white/10";
-                return `
-                    <button
-                        type="button"
-                        data-stat-category="${card.key}"
-                        class="text-left rounded-xl border ${card.border} ${stateClasses} px-4 py-3 transition cursor-pointer backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                    >
-                        <p class="text-[11px] font-bold uppercase tracking-wider ${card.labelColor}">${card.label}</p>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tabular-nums">${counts[card.key]}</p>
-                    </button>
-                `;
-            }).join("");
+            statsBar.innerHTML = cards.map(card => `
+                <button
+                    type="button"
+                    data-stat-key="${card.key}"
+                    class="text-left rounded-xl border ${card.border} ${card.isActive ? card.active : "bg-white/5 hover:bg-white/10"} px-4 py-3 transition cursor-pointer backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                    <p class="text-[11px] font-bold uppercase tracking-wider ${card.labelColor}">${card.label}</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tabular-nums">${counts[card.key]}</p>
+                </button>
+            `).join("");
 
-            statsBar.querySelectorAll("[data-stat-category]").forEach(btn => {
+            statsBar.querySelectorAll("[data-stat-key]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectCategory(btn.getAttribute("data-stat-category"));
+                    const key = btn.getAttribute("data-stat-key");
+                    if (key === "NEW") {
+                        onlyNew = true;
+                        activeCategory = "ALL";
+                        activeSubCategory = "ALL";
+                    } else {
+                        onlyNew = false;
+                        activeCategory = key;
+                        activeSubCategory = "ALL";
+                    }
+                    renderStats();
+                    renderPrimaryCategories();
+                    renderSubCategories();
+                    renderDocuments();
                 });
             });
         }
 
-        /**
-         * Populates the Year Filter dropdown dynamically from sobList issue dates.
-         */
         function renderYearFilter() {
             const yearSet = new Set();
             sobList.forEach(doc => {
-                const yr = getYearFromDate(getIssueDate(doc));
+                const yr = getYearFromDate(doc.issueDate);
                 if (yr) yearSet.add(yr);
             });
 
@@ -1290,19 +1287,18 @@
                 .map(yr => `<option value="${escapeHtml(yr)}">Year: ${escapeHtml(yr)}</option>`)
                 .join("");
 
-            yearFilter.value = sortedYears.includes(activeYear) ? activeYear : "ALL";
-            activeYear = yearFilter.value;
+            if (!sortedYears.includes(activeYear)) {
+                activeYear = "ALL";
+            }
+            yearFilter.value = activeYear;
         }
 
-        /**
-         * Renders the primary category filter buttons (ALL, SAFETY, TECHNICAL, OTHER).
-         */
         function renderPrimaryCategories() {
             primaryCategoryBar.innerHTML = PRIMARY_CATEGORIES.map(cat => {
-                const isActive = activeCategory === cat;
+                const isActive = !onlyNew && activeCategory === cat;
                 const count = cat === "ALL"
                     ? sobList.length
-                    : sobList.filter(d => getCategory(d) === cat).length;
+                    : sobList.filter(d => d.category === cat).length;
 
                 let btnClasses = "";
                 let dotHtml = "";
@@ -1317,10 +1313,7 @@
                     dotHtml = `<span class="w-2 h-2 rounded-full ${isActive ? "bg-white" : style.dot}"></span>`;
                 }
 
-                const countClasses = isActive
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-600";
-
+                const countClasses = isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600";
                 const label = cat === "ALL" ? "ALL INSTRUCTIONS" : cat;
 
                 return `
@@ -1340,16 +1333,19 @@
 
             primaryCategoryBar.querySelectorAll("[data-primary-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectCategory(btn.getAttribute("data-primary-cat"));
+                    onlyNew = false;
+                    activeCategory = btn.getAttribute("data-primary-cat");
+                    activeSubCategory = "ALL";
+                    renderStats();
+                    renderPrimaryCategories();
+                    renderSubCategories();
+                    renderDocuments();
                 });
             });
         }
 
-        /**
-         * Renders large, bold sub-category filter pills when SAFETY or TECHNICAL is selected.
-         */
         function renderSubCategories() {
-            const subs = activeCategory !== "ALL" ? (SUB_CATEGORIES[activeCategory] || []) : [];
+            const subs = (!onlyNew && activeCategory !== "ALL") ? (SUB_CATEGORIES[activeCategory] || []) : [];
 
             if (subs.length === 0) {
                 subCategoryWrapper.classList.add("hidden");
@@ -1366,14 +1362,11 @@
             subCategoryBar.innerHTML = items.map(sub => {
                 const isActive = activeSubCategory === sub;
                 const count = sub === "ALL"
-                    ? sobList.filter(d => getCategory(d) === activeCategory).length
-                    : sobList.filter(d => getCategory(d) === activeCategory && getSubCategory(d) === sub).length;
+                    ? sobList.filter(d => d.category === activeCategory).length
+                    : sobList.filter(d => d.category === activeCategory && d.subCategory === sub).length;
 
                 const btnClasses = isActive ? style.subActive : style.subIdle;
-                const countClasses = isActive
-                    ? "bg-white/25 text-white"
-                    : "bg-slate-100 text-slate-700";
-
+                const countClasses = isActive ? "bg-white/25 text-white" : "bg-slate-100 text-slate-700";
                 const label = sub === "ALL" ? `ALL ${activeCategory}` : sub;
 
                 return `
@@ -1382,7 +1375,7 @@
                         role="tab"
                         aria-selected="${isActive}"
                         data-sub-cat="${escapeHtml(sub)}"
-                        class="inline-flex items-center gap-2.5 rounded-xl border-2 px-5 py-2.5 text-base sm:text-lg font-extrabold tracking-wide transition cursor-pointer ${btnClasses}"
+                        class="inline-flex items-center gap-2.5 rounded-xl border-2 px-5 py-2.5 text-[1.05rem] sm:text-[1.15rem] font-extrabold tracking-wide transition cursor-pointer ${btnClasses}"
                     >
                         <span>${escapeHtml(label)}</span>
                         <span class="rounded-lg px-2 py-0.5 text-xs sm:text-sm font-bold tabular-nums ${countClasses}">${count}</span>
@@ -1392,78 +1385,18 @@
 
             subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectSubCategory(btn.getAttribute("data-sub-cat"));
+                    activeSubCategory = btn.getAttribute("data-sub-cat");
+                    renderSubCategories();
+                    renderDocuments();
                 });
             });
         }
 
-        /**
-         * Updates the active primary category and resets the sub-category filter.
-         */
-        function selectCategory(category) {
-            activeCategory = category || "ALL";
-            activeSubCategory = "ALL";
-            renderStats();
-            renderPrimaryCategories();
-            renderSubCategories();
-            renderDocuments();
-        }
-
-        /**
-         * Updates the active sub-category filter.
-         */
-        function selectSubCategory(subCategory) {
-            activeSubCategory = subCategory || "ALL";
-            renderSubCategories();
-            renderDocuments();
-        }
-
-        /**
-         * Switches between grid and list layouts.
-         */
-        function setViewMode(mode) {
-            viewMode = mode === "list" ? "list" : "grid";
-            const isGrid = viewMode === "grid";
-
-            gridViewBtn.className = isGrid
-                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
-                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
-
-            listViewBtn.className = !isGrid
-                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
-                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
-
-            renderDocuments();
-        }
-
-        /**
-         * Resets search query, category, sub-category, and year filters.
-         */
-        function resetAllFilters() {
-            activeCategory = "ALL";
-            activeSubCategory = "ALL";
-            activeYear = "ALL";
-            searchQuery = "";
-            searchInput.value = "";
-            yearFilter.value = "ALL";
-            clearSearchBtn.classList.add("hidden");
-            renderStats();
-            renderPrimaryCategories();
-            renderSubCategories();
-            renderDocuments();
-        }
-
-        /**
-         * Builds the HTML for a single document card in Grid View.
-         */
         function createCardHtml(doc, index) {
-            const cat = getCategory(doc);
-            const sub = getSubCategory(doc);
-            const style = CATEGORY_STYLES[cat];
-            const sobNo = getSobNumber(doc);
-            const issueDate = formatDate(getIssueDate(doc));
+            const style = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
+            const sobNo = doc.sobNo || "—";
+            const issueDate = formatDate(doc.issueDate);
             const isNew = isDocumentNew(doc);
-            const isDemo = getPdfUrl(doc).startsWith("DEMO:");
 
             return `
                 <article
@@ -1471,46 +1404,39 @@
                     class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md p-5 flex flex-col justify-between transition cursor-pointer"
                 >
                     <div>
-                        <!-- Top Row: SOB Number & NEW Badge -->
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold font-mono text-slate-700 tracking-wide">
                                 ${escapeHtml(sobNo)}
                             </span>
-                            <div class="flex items-center gap-1.5">
-                                ${isDemo ? `<span class="rounded-md bg-amber-100 border border-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">Demo</span>` : ""}
-                                ${isNew ? `<span class="rounded-md bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>` : ""}
-                            </div>
+                            ${isNew ? `<span class="rounded-md bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>` : ""}
                         </div>
 
-                        <!-- Category & Big Sub-Category Badges -->
                         <div class="flex flex-wrap items-center gap-2 mb-3">
                             <button
                                 type="button"
-                                data-filter-cat="${escapeHtml(cat)}"
+                                data-filter-cat="${escapeHtml(doc.category)}"
                                 class="inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${style.badge}"
-                                title="Filter by ${escapeHtml(cat)}"
+                                title="Filter by ${escapeHtml(doc.category)}"
                             >
-                                ${escapeHtml(cat)}
+                                ${escapeHtml(doc.category)}
                             </button>
-                            ${sub ? `
+                            ${doc.subCategory ? `
                                 <button
                                     type="button"
-                                    data-filter-cat="${escapeHtml(cat)}"
-                                    data-filter-sub="${escapeHtml(sub)}"
-                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-1 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
-                                    title="Filter by ${escapeHtml(sub)}"
+                                    data-filter-cat="${escapeHtml(doc.category)}"
+                                    data-filter-sub="${escapeHtml(doc.subCategory)}"
+                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-1 text-[0.9rem] sm:text-[0.95rem] font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
+                                    title="Filter by ${escapeHtml(doc.subCategory)}"
                                 >
-                                    ${escapeHtml(sub)}
+                                    ${escapeHtml(doc.subCategory)}
                                 </button>
                             ` : ""}
                         </div>
 
-                        <!-- Title -->
                         <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug transition">
                             ${escapeHtml(doc.title || "Untitled Instruction")}
                         </h3>
 
-                        <!-- Description -->
                         ${doc.description ? `
                             <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
                                 ${escapeHtml(doc.description)}
@@ -1518,7 +1444,6 @@
                         ` : ""}
                     </div>
 
-                    <!-- Footer: Date & View PDF Action -->
                     <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
                         <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
                             <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1531,7 +1456,7 @@
                                 <button
                                     type="button"
                                     data-delete-doc="${index}"
-                                    title="Delete ${escapeHtml(sobNo)} (Admin)"
+                                    title="Delete ${escapeHtml(sobNo)}"
                                     aria-label="Delete ${escapeHtml(sobNo)}"
                                     class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white p-2 transition cursor-pointer"
                                 >
@@ -1556,17 +1481,11 @@
             `;
         }
 
-        /**
-         * Builds the HTML for a single document row in List View.
-         */
         function createListRowHtml(doc, index) {
-            const cat = getCategory(doc);
-            const sub = getSubCategory(doc);
-            const style = CATEGORY_STYLES[cat];
-            const sobNo = getSobNumber(doc);
-            const issueDate = formatDate(getIssueDate(doc));
+            const style = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
+            const sobNo = doc.sobNo || "—";
+            const issueDate = formatDate(doc.issueDate);
             const isNew = isDocumentNew(doc);
-            const isDemo = getPdfUrl(doc).startsWith("DEMO:");
 
             return `
                 <article
@@ -1580,22 +1499,21 @@
                             </span>
                             <button
                                 type="button"
-                                data-filter-cat="${escapeHtml(cat)}"
-                                class="inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${style.badge}"
+                                data-filter-cat="${escapeHtml(doc.category)}"
+                                class="inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${style.badge}"
                             >
-                                ${escapeHtml(cat)}
+                                ${escapeHtml(doc.category)}
                             </button>
-                            ${sub ? `
+                            ${doc.subCategory ? `
                                 <button
                                     type="button"
-                                    data-filter-cat="${escapeHtml(cat)}"
-                                    data-filter-sub="${escapeHtml(sub)}"
-                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-0.5 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
+                                    data-filter-cat="${escapeHtml(doc.category)}"
+                                    data-filter-sub="${escapeHtml(doc.subCategory)}"
+                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-1 text-[0.9rem] sm:text-[0.95rem] font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
                                 >
-                                    ${escapeHtml(sub)}
+                                    ${escapeHtml(doc.subCategory)}
                                 </button>
                             ` : ""}
-                            ${isDemo ? `<span class="rounded-md bg-amber-100 border border-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">Demo</span>` : ""}
                             ${isNew ? `<span class="rounded-md bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>` : ""}
                         </div>
                         <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition">
@@ -1620,7 +1538,7 @@
                                 <button
                                     type="button"
                                     data-delete-doc="${index}"
-                                    title="Delete ${escapeHtml(sobNo)} (Admin)"
+                                    title="Delete ${escapeHtml(sobNo)}"
                                     aria-label="Delete ${escapeHtml(sobNo)}"
                                     class="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white px-3 py-2 text-xs font-semibold transition cursor-pointer"
                                 >
@@ -1646,33 +1564,27 @@
             `;
         }
 
-        /**
-         * Filters, sorts (with optional year-wise grouping), and renders the SOB list.
-         */
         function renderDocuments() {
+            if (!isScriptConfigured() || isLoading || hasError) return;
+
             const query = searchQuery.trim().toLowerCase();
 
             const filtered = sobList
                 .map((doc, index) => ({ doc, index }))
                 .filter(({ doc }) => {
-                    const cat = getCategory(doc);
-                    const sub = getSubCategory(doc);
-                    const dateStr = getIssueDate(doc);
-                    const year = getYearFromDate(dateStr);
+                    if (onlyNew && !isDocumentNew(doc)) return false;
+                    if (!onlyNew && activeCategory !== "ALL" && doc.category !== activeCategory) return false;
+                    if (!onlyNew && activeSubCategory !== "ALL" && doc.subCategory !== activeSubCategory) return false;
 
-                    if (activeCategory !== "ALL" && cat !== activeCategory) return false;
-                    if (activeSubCategory !== "ALL" && sub !== activeSubCategory) return false;
+                    const year = getYearFromDate(doc.issueDate);
                     if (activeYear !== "ALL" && year !== activeYear) return false;
 
                     if (query) {
                         const haystack = [
+                            doc.sobNo,
                             doc.title,
-                            getSobNumber(doc),
-                            cat,
-                            sub,
-                            dateStr,
-                            year,
-                            formatDate(dateStr),
+                            doc.category,
+                            doc.subCategory,
                             doc.description
                         ].join(" ").toLowerCase();
                         if (!haystack.includes(query)) return false;
@@ -1681,49 +1593,43 @@
                     return true;
                 });
 
-            // Show/hide Clear Filters button
-            const hasActiveFilters = activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
+            const hasActiveFilters = onlyNew || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
             clearFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
             clearFiltersBtn.classList.toggle("inline-flex", hasActiveFilters);
 
-            // Update results counter
             const total = sobList.length;
             const shown = filtered.length;
+
             if (total === 0) {
-                resultsCount.textContent = "No instructions published yet";
+                resultsCount.textContent = "No instructions available yet";
             } else {
                 resultsCount.textContent = shown === total
                     ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
                     : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
             }
 
-            // Handle empty state
+            hideAllViewStates();
+
             if (shown === 0) {
-                const emptyTitle = emptyState.querySelector("h3");
-                const emptyDesc = emptyState.querySelector("p");
-
                 if (total === 0) {
-                    if (emptyTitle) emptyTitle.textContent = "No instructions available yet";
-                    if (emptyDesc) emptyDesc.textContent = "This portal is ready for your first document. Open Admin Mode to generate an SOB entry and paste it into index.html on GitHub.";
+                    emptyStateTitle.textContent = "No instructions available yet";
+                    emptyStateDesc.textContent = "New Standing Order Books, Safety Circulars, and Technical Instructions will appear here automatically once added.";
+                    emptyClearBtn.classList.add("hidden");
+                    emptyClearBtn.classList.remove("inline-flex");
                 } else {
-                    if (emptyTitle) emptyTitle.textContent = "No matching instructions found";
-                    if (emptyDesc) emptyDesc.textContent = "No documents match your current search or category selection. Try a different keyword or reset the filters.";
+                    emptyStateTitle.textContent = "No matching instructions found";
+                    emptyStateDesc.textContent = "No documents match your current search or filter selection. Try another keyword or reset the filters.";
+                    emptyClearBtn.classList.remove("hidden");
+                    emptyClearBtn.classList.add("inline-flex");
                 }
-
-                emptyClearBtn.classList.toggle("hidden", total === 0);
-                emptyClearBtn.classList.toggle("inline-flex", total !== 0);
-
-                documentContainer.innerHTML = "";
-                documentContainer.classList.add("hidden");
                 emptyState.classList.remove("hidden");
                 return;
             }
 
             documentContainer.classList.remove("hidden");
-            emptyState.classList.add("hidden");
 
             const getTime = (doc) => {
-                const d = parseIsoDate(getIssueDate(doc));
+                const d = parseIsoDate(doc.issueDate);
                 return d ? d.getTime() : 0;
             };
 
@@ -1739,7 +1645,7 @@
                 const groups = new Map();
 
                 filtered.forEach(entry => {
-                    const yr = getYearFromDate(getIssueDate(entry.doc)) || "Undated";
+                    const yr = getYearFromDate(entry.doc.issueDate) || "Undated";
                     if (!groups.has(yr)) groups.set(yr, []);
                     groups.get(yr).push(entry);
                 });
@@ -1766,7 +1672,7 @@
                                     </svg>
                                     <span>${escapeHtml(yr)}</span>
                                 </span>
-                                <span class="text-xs sm:text-sm font-semibold text-slate-500">${countLabel}</span>
+                                <span class="text-sm font-bold text-slate-600">&mdash; ${countLabel}</span>
                             </div>
                             <div class="${layoutClass}">
                                 ${entries.map(renderItem).join("")}
@@ -1779,13 +1685,13 @@
                     if (sortBy === "newest") return getTime(b.doc) - getTime(a.doc);
                     if (sortBy === "oldest") return getTime(a.doc) - getTime(b.doc);
                     if (sortBy === "sobNo") {
-                        return getSobNumber(a.doc).localeCompare(getSobNumber(b.doc), undefined, {
+                        return (a.doc.sobNo || "").localeCompare(b.doc.sobNo || "", undefined, {
                             numeric: true,
                             sensitivity: "base"
                         });
                     }
                     if (sortBy === "title") {
-                        return String(a.doc.title || "").localeCompare(String(b.doc.title || ""), undefined, {
+                        return (a.doc.title || "").localeCompare(b.doc.title || "", undefined, {
                             sensitivity: "base"
                         });
                     }
@@ -1799,17 +1705,13 @@
             attachDocumentEvents();
         }
 
-        /**
-         * Wires up click listeners on rendered document cards and category badges.
-         */
         function attachDocumentEvents() {
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    const cat = btn.getAttribute("data-filter-cat") || "ALL";
-                    const sub = btn.getAttribute("data-filter-sub") || "ALL";
-                    activeCategory = cat;
-                    activeSubCategory = sub;
+                    onlyNew = false;
+                    activeCategory = btn.getAttribute("data-filter-cat") || "ALL";
+                    activeSubCategory = btn.getAttribute("data-filter-sub") || "ALL";
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
@@ -1822,7 +1724,7 @@
                     e.stopPropagation();
                     const idx = Number(btn.getAttribute("data-delete-doc"));
                     if (!Number.isNaN(idx) && sobList[idx]) {
-                        openDeleteConfirmModal({ mode: "single", index: idx });
+                        openDeleteModal(sobList[idx]);
                     }
                 });
             });
@@ -1837,26 +1739,50 @@
             });
         }
 
-        /**
-         * Opens the in-page PDF viewer modal for a given document.
-         */
-        function openPdfModal(doc) {
-            const cat = getCategory(doc);
-            const sub = getSubCategory(doc);
-            const style = CATEGORY_STYLES[cat];
-            const sobNo = getSobNumber(doc);
-            const formattedDate = formatDate(getIssueDate(doc));
-            const rawUrl = getPdfUrl(doc);
-            const isDemo = !rawUrl || rawUrl.startsWith("DEMO:");
+        function setViewMode(mode) {
+            viewMode = mode === "list" ? "list" : "grid";
+            const isGrid = viewMode === "grid";
 
-            pdfModalNumber.textContent = sobNo;
+            gridViewBtn.className = isGrid
+                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
+                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
+
+            listViewBtn.className = !isGrid
+                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
+                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
+
+            renderDocuments();
+        }
+
+        function resetAllFilters() {
+            onlyNew = false;
+            activeCategory = "ALL";
+            activeSubCategory = "ALL";
+            activeYear = "ALL";
+            searchQuery = "";
+            searchInput.value = "";
+            yearFilter.value = "ALL";
+            clearSearchBtn.classList.add("hidden");
+            clearSearchBtn.classList.remove("flex");
+            renderStats();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+        }
+
+        /* =====================================================================
+           PDF VIEWER MODAL
+           ===================================================================== */
+        function openPdfModal(doc) {
+            const style = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
+            pdfModalNumber.textContent = doc.sobNo || "—";
             pdfModalTitle.textContent = doc.title || "Untitled Instruction";
-            pdfModalDate.textContent = formattedDate;
-            pdfModalCatBadge.textContent = cat;
+            pdfModalDate.textContent = formatDate(doc.issueDate);
+            pdfModalCatBadge.textContent = doc.category;
             pdfModalCatBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border ${style.badge}`;
 
-            if (sub) {
-                pdfModalSubBadge.textContent = sub;
+            if (doc.subCategory) {
+                pdfModalSubBadge.textContent = doc.subCategory;
                 pdfModalSubBadge.classList.remove("hidden");
                 pdfModalSubBadge.classList.add("inline-flex");
             } else {
@@ -1864,168 +1790,94 @@
                 pdfModalSubBadge.classList.remove("inline-flex");
             }
 
-            if (isDemo) {
-                pdfIframe.src = "";
-                pdfIframe.classList.add("hidden");
-                pdfLoadingSpinner.classList.add("hidden");
-                pdfLoadingSpinner.classList.remove("flex");
-                pdfDemoNotice.classList.remove("hidden");
-                pdfDemoNotice.classList.add("flex");
-                pdfModalNewTab.classList.add("hidden");
-                pdfModalNewTab.classList.remove("inline-flex");
-
-                demoSobNum.textContent = sobNo;
-                demoSobCat.textContent = sub ? `${cat} / ${sub}` : cat;
-                demoSobDate.textContent = formattedDate;
-                demoSobDesc.textContent = doc.description || "No remarks provided.";
-            } else {
-                pdfDemoNotice.classList.add("hidden");
-                pdfDemoNotice.classList.remove("flex");
-                pdfIframe.classList.remove("hidden");
-                pdfLoadingSpinner.classList.remove("hidden");
-                pdfLoadingSpinner.classList.add("flex");
-                pdfModalNewTab.classList.remove("hidden");
-                pdfModalNewTab.classList.add("inline-flex");
-
-                pdfIframe.src = getEmbedUrl(rawUrl);
-                pdfModalNewTab.href = getDirectOpenUrl(rawUrl);
-            }
+            pdfLoadingSpinner.classList.remove("hidden");
+            pdfLoadingSpinner.classList.add("flex");
+            pdfIframe.src = getEmbedUrl(doc.pdfUrl);
+            pdfModalNewTab.href = getDirectOpenUrl(doc.pdfUrl);
 
             pdfModal.classList.remove("hidden");
             pdfModal.classList.add("flex");
-            document.body.classList.add("overflow-hidden");
+            syncBodyScrollLock();
         }
 
-        /**
-         * Closes the PDF viewer modal and clears the iframe source.
-         */
         function closePdfModal() {
             pdfModal.classList.add("hidden");
             pdfModal.classList.remove("flex");
-            syncBodyScrollLock();
             pdfIframe.src = "";
             pdfLoadingSpinner.classList.add("hidden");
             pdfLoadingSpinner.classList.remove("flex");
+            syncBodyScrollLock();
         }
 
-        /**
-         * Updates the Admin modal Sub-Category dropdown whenever the Category changes.
-         */
-        function syncAdminSubCategories() {
-            const cat = genCategory.value;
+        /* =====================================================================
+           ADMIN MODE & MODALS
+           ===================================================================== */
+        function setAdminMode(enabled, notify = false) {
+            isAdminMode = Boolean(enabled);
+
+            headerAdminWrap.classList.toggle("hidden", !isAdminMode);
+            headerAdminWrap.classList.toggle("flex", isAdminMode);
+            footerAdminBtn.classList.toggle("hidden", !isAdminMode);
+            footerAdminBtn.classList.toggle("inline-flex", isAdminMode);
+
+            if (!isAdminMode) {
+                closeDeleteModal();
+                closeAdminModal();
+                try {
+                    const url = new URL(window.location.href);
+                    if (url.searchParams.has("admin")) {
+                        url.searchParams.delete("admin");
+                        window.history.replaceState({}, "", url.toString());
+                    }
+                } catch (err) {
+                    // Ignore history API errors inside sandboxed frames
+                }
+            }
+
+            renderDocuments();
+
+            if (notify) {
+                showToast(
+                    isAdminMode ? "Admin mode enabled." : "Admin mode hidden.",
+                    "info"
+                );
+            }
+        }
+
+        function handleSecretAdminTap() {
+            secretClickCount += 1;
+            clearTimeout(secretClickTimer);
+
+            if (secretClickCount >= 5) {
+                secretClickCount = 0;
+                setAdminMode(!isAdminMode, true);
+                return;
+            }
+
+            secretClickTimer = setTimeout(() => {
+                secretClickCount = 0;
+            }, 2000);
+        }
+
+        function syncAddSubCategories() {
+            const cat = addCategory.value;
             const subs = SUB_CATEGORIES[cat] || [];
 
             if (subs.length === 0) {
-                genSubCategory.innerHTML = `<option value="">None (N/A for OTHER)</option>`;
-                genSubCategory.disabled = true;
-                genSubCategoryGroup.classList.add("opacity-60");
+                addSubCategory.innerHTML = `<option value="">None (N/A)</option>`;
+                addSubCategory.disabled = true;
+                addSubCategoryGroup.classList.add("opacity-60");
             } else {
-                genSubCategory.disabled = false;
-                genSubCategoryGroup.classList.remove("opacity-60");
-                genSubCategory.innerHTML = subs
+                addSubCategory.disabled = false;
+                addSubCategoryGroup.classList.remove("opacity-60");
+                addSubCategory.innerHTML = subs
                     .map(sub => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
                     .join("");
             }
-
-            updateGeneratedCode();
         }
 
-        /**
-         * Builds the ready-to-paste JavaScript object snippet for sobList.
-         */
-        function updateGeneratedCode() {
-            const category = genCategory.value || "SAFETY";
-            const subCategory = genSubCategory.disabled ? "" : (genSubCategory.value || "");
-            const entry = {
-                sobNo: genNumber.value.trim() || "SOB/2026/001",
-                title: genTitle.value.trim() || "Instruction Title Here",
-                category,
-                subCategory,
-                issueDate: genDate.value || getTodayIso(),
-                pdfUrl: genUrl.value.trim() || "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing",
-                description: genDescription.value.trim(),
-                isNew: Boolean(genIsNew.checked)
-            };
-
-            const lines = [
-                "            {",
-                `                sobNo: ${JSON.stringify(entry.sobNo)},`,
-                `                title: ${JSON.stringify(entry.title)},`,
-                `                category: ${JSON.stringify(entry.category)},`,
-                `                subCategory: ${JSON.stringify(entry.subCategory)},`,
-                `                issueDate: ${JSON.stringify(entry.issueDate)},`,
-                `                pdfUrl: ${JSON.stringify(entry.pdfUrl)},`,
-                `                description: ${JSON.stringify(entry.description)},`,
-                `                isNew: ${entry.isNew}`,
-                "            },"
-            ];
-
-            generatedCodeBox.textContent = lines.join("\n");
-        }
-
-        /**
-         * Resets the Admin entry code generator form to default values.
-         */
-        function resetAdminForm() {
-            genTitle.value = "";
-            genNumber.value = "";
-            genCategory.value = "SAFETY";
-            genDate.value = getTodayIso();
-            genUrl.value = "";
-            genDescription.value = "";
-            genIsNew.checked = true;
-            syncAdminSubCategories();
-            showToast("Form reset.", "info");
-        }
-
-        /**
-         * Copies text to the clipboard using execCommand for iframe compatibility.
-         */
-        function copyTextToClipboard(text) {
-            const tempTextarea = document.createElement("textarea");
-            tempTextarea.value = text;
-            tempTextarea.setAttribute("readonly", "");
-            tempTextarea.style.position = "fixed";
-            tempTextarea.style.opacity = "0";
-            tempTextarea.style.pointerEvents = "none";
-            document.body.appendChild(tempTextarea);
-            tempTextarea.focus();
-            tempTextarea.select();
-            const copied = document.execCommand("copy");
-            document.body.removeChild(tempTextarea);
-            return copied;
-        }
-
-        /**
-         * Copies the generated single-entry code snippet to the clipboard.
-         */
-        function copyGeneratedCode() {
-            const text = generatedCodeBox.textContent || "";
-            if (!text) return;
-
-            try {
-                if (copyTextToClipboard(text)) {
-                    copyCodeBtnText.textContent = "Copied!";
-                    showToast("Entry code copied! Paste it into sobList on GitHub.", "success");
-                    setTimeout(() => {
-                        copyCodeBtnText.textContent = "Copy Code";
-                    }, 2000);
-                } else {
-                    showToast("Could not copy automatically. Please select and copy the code manually.", "error");
-                }
-            } catch (err) {
-                console.error("Copy failed:", err);
-                showToast("Copy failed. Please select and press Ctrl+C manually.", "error");
-            }
-        }
-
-        /**
-         * Switches between the "Add New Entry" and "Manage / Delete" tabs inside the Admin modal.
-         */
         function switchAdminTab(tabName) {
-            activeAdminTab = tabName === "manage" ? "manage" : "add";
-            const isAdd = activeAdminTab === "add";
-
+            const isAdd = tabName !== "manage";
             adminTabAdd.setAttribute("aria-selected", String(isAdd));
             adminTabManage.setAttribute("aria-selected", String(!isAdd));
 
@@ -2040,111 +1892,49 @@
             adminPanelAdd.classList.toggle("hidden", !isAdd);
             adminPanelManage.classList.toggle("hidden", isAdd);
 
-            if (isAdd) {
-                updateGeneratedCode();
-            } else {
+            if (!isAdd) {
                 renderAdminManageList();
             }
         }
 
-        /**
-         * Opens the Admin Panel modal on the requested tab.
-         */
         function openAdminModal(tabName = "add") {
+            addFormError.classList.add("hidden");
             switchAdminTab(tabName);
             adminModal.classList.remove("hidden");
+            adminModal.classList.add("flex");
             syncBodyScrollLock();
         }
 
-        /**
-         * Closes the Admin Panel modal.
-         */
         function closeAdminModal() {
             adminModal.classList.add("hidden");
+            adminModal.classList.remove("flex");
             syncBodyScrollLock();
         }
 
-        /**
-         * Shows or hides the top unsaved changes banner and Admin export badge.
-         */
-        function updateUnsavedBanner() {
-            const showBanner = isAdminMode && hasUnsavedChanges;
-            if (unsavedChangesBanner) {
-                unsavedChangesBanner.classList.toggle("hidden", !showBanner);
-                unsavedChangesBanner.classList.toggle("flex", showBanner);
-            }
-            if (unsavedBannerCount) {
-                unsavedBannerCount.textContent = `${deletedCount} entr${deletedCount === 1 ? "y" : "ies"}`;
-            }
-            if (unsavedCodeBadge) {
-                unsavedCodeBadge.classList.toggle("hidden", !hasUnsavedChanges);
-            }
-            if (restoreSobListBtn) {
-                restoreSobListBtn.classList.toggle("hidden", !hasUnsavedChanges);
-                restoreSobListBtn.classList.toggle("inline-flex", hasUnsavedChanges);
-            }
+        function resetAddForm() {
+            addEntryForm.reset();
+            addCategory.value = "SAFETY";
+            addIssueDate.value = getTodayIso();
+            addIsNew.checked = true;
+            addPassword.type = "password";
+            addFormError.classList.add("hidden");
+            syncAddSubCategories();
         }
 
-        /**
-         * Builds the full, cleanly formatted `const sobList = [ ... ];` code string for GitHub.
-         */
-        function buildFullSobListCode() {
-            if (sobList.length === 0) {
-                return "        const sobList = [\n\n        ];";
-            }
-
-            const blocks = sobList.map(doc => {
-                const lines = [
-                    "            {",
-                    `                sobNo: ${JSON.stringify(getSobNumber(doc))},`,
-                    `                title: ${JSON.stringify(String(doc.title || "").trim())},`,
-                    `                category: ${JSON.stringify(getCategory(doc))},`,
-                    `                subCategory: ${JSON.stringify(getSubCategory(doc))},`,
-                    `                issueDate: ${JSON.stringify(getIssueDate(doc))},`,
-                    `                pdfUrl: ${JSON.stringify(getPdfUrl(doc))},`,
-                    `                description: ${JSON.stringify(String(doc.description || "").trim())}${typeof doc.isNew === "boolean" ? "," : ""}`
-                ];
-                if (typeof doc.isNew === "boolean") {
-                    lines.push(`                isNew: ${doc.isNew}`);
-                }
-                lines.push("            }");
-                return lines.join("\n");
-            });
-
-            return `        const sobList = [\n${blocks.join(",\n")}\n        ];`;
-        }
-
-        /**
-         * Renders the Manage / Delete list and updates the full `sobList` export code box.
-         */
         function renderAdminManageList() {
-            if (!adminManageList) return;
-
-            const filterText = (adminManageSearch ? adminManageSearch.value : "").trim().toLowerCase();
-            const demoCount = sobList.filter(doc => getPdfUrl(doc).startsWith("DEMO:")).length;
-
-            if (adminManageCountBadge) {
-                adminManageCountBadge.textContent = String(sobList.length);
-            }
-
-            if (deleteAllDemoBtn) {
-                deleteAllDemoBtn.classList.toggle("hidden", demoCount === 0);
-                deleteAllDemoBtn.classList.toggle("inline-flex", demoCount === 0 ? false : true);
-                if (deleteAllDemoBtnText) {
-                    deleteAllDemoBtnText.textContent = `Delete All Demo (${demoCount})`;
-                }
-            }
+            adminManageCountBadge.textContent = String(sobList.length);
+            const filterText = (adminManageSearch.value || "").trim().toLowerCase();
 
             const filtered = sobList
                 .map((doc, index) => ({ doc, index }))
                 .filter(({ doc }) => {
                     if (!filterText) return true;
                     const haystack = [
-                        getSobNumber(doc),
+                        doc.sobNo,
                         doc.title,
-                        getCategory(doc),
-                        getSubCategory(doc),
-                        getIssueDate(doc)
+                        doc.category,
+                        doc.subCategory,
+                        doc.issueDate
                     ].join(" ").toLowerCase();
                     return haystack.includes(filterText);
                 });
@@ -2152,99 +1942,97 @@
             if (filtered.length === 0) {
                 adminManageList.innerHTML = `
                     <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
-                        ${sobList.length === 0 ? "No SOB entries remain in the list." : "No entries match your filter."}
+                        ${sobList.length === 0 ? "No instructions available yet." : "No entries match your search."}
                     </div>
                 `;
-            } else {
-                adminManageList.innerHTML = filtered.map(({ doc, index }) => {
-                    const sobNo = getSobNumber(doc);
-                    const cat = getCategory(doc);
-                    const sub = getSubCategory(doc);
-                    const style = CATEGORY_STYLES[cat];
-                    const dateStr = formatDate(getIssueDate(doc));
-                    const isDemo = getPdfUrl(doc).startsWith("DEMO:");
-
-                    return `
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 hover:border-slate-300 transition">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                    <span class="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(sobNo)}</span>
-                                    <span class="font-bold uppercase px-2 py-0.5 rounded border ${style.badge}">${escapeHtml(cat)}</span>
-                                    ${sub ? `<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(sub)}</span>` : ""}
-                                    ${isDemo ? `<span class="font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Demo</span>` : ""}
-                                    <span class="text-slate-400">${escapeHtml(dateStr)}</span>
-                                </div>
-                                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">
-                                    ${escapeHtml(doc.title || "Untitled Instruction")}
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                data-manage-delete="${index}"
-                                class="inline-flex items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-1.5 text-xs font-semibold transition cursor-pointer shrink-0"
-                            >
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                </svg>
-                                <span>Delete</span>
-                            </button>
-                        </div>
-                    `;
-                }).join("");
-
-                adminManageList.querySelectorAll("[data-manage-delete]").forEach(btn => {
-                    btn.addEventListener("click", () => {
-                        const idx = Number(btn.getAttribute("data-manage-delete"));
-                        if (!Number.isNaN(idx) && sobList[idx]) {
-                            openDeleteConfirmModal({ mode: "single", index: idx });
-                        }
-                    });
-                });
-            }
-
-            if (updatedSobListBox) {
-                updatedSobListBox.textContent = buildFullSobListCode();
-            }
-            updateUnsavedBanner();
-        }
-
-        /**
-         * Opens the password-protected delete confirmation modal.
-         */
-        function openDeleteConfirmModal(action) {
-            if (!isAdminMode) {
-                showToast("Enable Admin Mode first to delete entries.", "error");
                 return;
             }
 
-            pendingDeleteAction = action;
+            adminManageList.innerHTML = filtered.map(({ doc, index }) => {
+                const style = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 hover:border-slate-300 transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <span class="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(doc.sobNo || "—")}</span>
+                                <span class="font-bold uppercase px-2 py-0.5 rounded border ${style.badge}">${escapeHtml(doc.category)}</span>
+                                ${doc.subCategory ? `<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(doc.subCategory)}</span>` : ""}
+                                <span class="text-slate-400">${escapeHtml(formatDate(doc.issueDate))}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">
+                                ${escapeHtml(doc.title || "Untitled Instruction")}
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-manage-delete="${index}"
+                            class="inline-flex items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-1.5 text-xs font-semibold transition cursor-pointer shrink-0"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            <span>Delete</span>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            adminManageList.querySelectorAll("[data-manage-delete]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.getAttribute("data-manage-delete"));
+                    if (!Number.isNaN(idx) && sobList[idx]) {
+                        openDeleteModal(sobList[idx]);
+                    }
+                });
+            });
+        }
+
+        async function handleAddEntrySubmit(e) {
+            e.preventDefault();
+            addFormError.classList.add("hidden");
+
+            const payload = {
+                action: "add",
+                password: addPassword.value,
+                data: {
+                    sobNo: addSobNo.value.trim(),
+                    title: addTitle.value.trim(),
+                    category: addCategory.value,
+                    subCategory: addSubCategory.disabled ? "" : addSubCategory.value,
+                    issueDate: addIssueDate.value,
+                    pdfUrl: addPdfUrl.value.trim(),
+                    description: addDescription.value.trim(),
+                    isNew: Boolean(addIsNew.checked)
+                }
+            };
+
+            saveEntryBtn.disabled = true;
+            saveEntrySpinner.classList.remove("hidden");
+            saveEntryBtnText.textContent = "Saving...";
+
+            try {
+                await postToScript(payload);
+                closeAdminModal();
+                resetAddForm();
+                showToast("SOB entry saved to the live portal!", "success");
+                await fetchInstructions(false);
+            } catch (err) {
+                addFormError.textContent = err.message || "Failed to save entry.";
+                addFormError.classList.remove("hidden");
+            } finally {
+                saveEntryBtn.disabled = false;
+                saveEntrySpinner.classList.add("hidden");
+                saveEntryBtnText.textContent = "Save to Live Portal";
+            }
+        }
+
+        function openDeleteModal(doc) {
+            pendingDeleteDoc = doc;
+            deleteTargetSobNo.textContent = doc.sobNo || "—";
+            deleteTargetTitle.textContent = doc.title || "Untitled Instruction";
             deletePasswordInput.value = "";
             deletePasswordInput.type = "password";
             deletePasswordError.classList.add("hidden");
-
-            if (action.mode === "allDemo") {
-                const demoCount = sobList.filter(doc => getPdfUrl(doc).startsWith("DEMO:")).length;
-                if (demoCount === 0) {
-                    showToast("There are no demo entries left to delete.", "info");
-                    return;
-                }
-                deleteModalTitle.textContent = "Delete All Demo Entries";
-                deleteModalMessage.textContent = `Enter your Admin password to remove all ${demoCount} sample demo entr${demoCount === 1 ? "y" : "ies"} from the portal preview.`;
-                deleteModalTargetBox.innerHTML = `
-                    <p><strong class="text-slate-900">Action:</strong> Remove all entries whose PDF link starts with <code class="font-mono bg-slate-200 px-1 rounded">DEMO:</code></p>
-                    <p><strong class="text-slate-900">Entries affected:</strong> ${demoCount} demo entr${demoCount === 1 ? "y" : "ies"} (your real entries will stay safe)</p>
-                `;
-            } else {
-                const doc = sobList[action.index];
-                if (!doc) return;
-                deleteModalTitle.textContent = "Confirm Delete SOB";
-                deleteModalMessage.textContent = "Enter your Admin password to delete this instruction from the portal preview:";
-                deleteModalTargetBox.innerHTML = `
-                    <p><strong class="text-slate-900">SOB No.:</strong> ${escapeHtml(getSobNumber(doc))}</p>
-                    <p><strong class="text-slate-900">Title:</strong> ${escapeHtml(doc.title || "Untitled Instruction")}</p>
-                    <p><strong class="text-slate-900">Category:</strong> ${escapeHtml(getCategory(doc))}${getSubCategory(doc) ? " / " + escapeHtml(getSubCategory(doc)) : ""}</p>
-                `;
-            }
 
             deleteConfirmModal.classList.remove("hidden");
             deleteConfirmModal.classList.add("flex");
@@ -2252,250 +2040,165 @@
             setTimeout(() => deletePasswordInput.focus(), 50);
         }
 
-        /**
-         * Closes the delete confirmation modal and clears sensitive input.
-         */
-        function closeDeleteConfirmModal() {
+        function closeDeleteModal() {
             deleteConfirmModal.classList.add("hidden");
             deleteConfirmModal.classList.remove("flex");
             deletePasswordInput.value = "";
             deletePasswordInput.type = "password";
             deletePasswordError.classList.add("hidden");
-            pendingDeleteAction = null;
+            pendingDeleteDoc = null;
             syncBodyScrollLock();
         }
 
-        /**
-         * Validates the Admin password and performs the pending deletion.
-         */
-        function handleConfirmDelete(e) {
+        async function handleConfirmDeleteSubmit(e) {
             e.preventDefault();
-            if (!pendingDeleteAction) return;
+            if (!pendingDeleteDoc) return;
+            deletePasswordError.classList.add("hidden");
 
-            const entered = deletePasswordInput.value;
-            if (entered !== ADMIN_DELETE_PASSWORD) {
+            confirmDeleteBtn.disabled = true;
+            confirmDeleteSpinner.classList.remove("hidden");
+            confirmDeleteBtnText.textContent = "Deleting...";
+
+            try {
+                await postToScript({
+                    action: "delete",
+                    password: deletePasswordInput.value,
+                    id: pendingDeleteDoc.id
+                });
+                closeDeleteModal();
+                showToast("SOB entry permanently deleted.", "success");
+                await fetchInstructions(false);
+            } catch (err) {
+                deletePasswordError.textContent = err.message || "Failed to delete entry.";
                 deletePasswordError.classList.remove("hidden");
                 deletePasswordInput.focus();
                 deletePasswordInput.select();
-                return;
-            }
-
-            const action = pendingDeleteAction;
-            let removedNow = 0;
-
-            if (action.mode === "allDemo") {
-                for (let i = sobList.length - 1; i >= 0; i -= 1) {
-                    if (getPdfUrl(sobList[i]).startsWith("DEMO:")) {
-                        sobList.splice(i, 1);
-                        removedNow += 1;
-                    }
-                }
-            } else if (action.mode === "single" && sobList[action.index]) {
-                sobList.splice(action.index, 1);
-                removedNow = 1;
-            }
-
-            closeDeleteConfirmModal();
-
-            if (removedNow > 0) {
-                deletedCount += removedNow;
-                hasUnsavedChanges = true;
-                renderStats();
-                renderYearFilter();
-                renderPrimaryCategories();
-                renderSubCategories();
-                renderDocuments();
-                renderAdminManageList();
-                updateUnsavedBanner();
-                showToast(
-                    `${removedNow} entr${removedNow === 1 ? "y" : "ies"} deleted! Copy the updated sobList to save on GitHub.`,
-                    "success"
-                );
-                // Open the Admin Manage tab so the user can immediately copy the updated sobList
-                openAdminModal("manage");
+            } finally {
+                confirmDeleteBtn.disabled = false;
+                confirmDeleteSpinner.classList.add("hidden");
+                confirmDeleteBtnText.textContent = "Confirm Delete";
             }
         }
 
-        /**
-         * Restores sobList back to how it was when the page originally loaded.
-         */
-        function restoreOriginalSobList() {
-            sobList.length = 0;
-            initialSobListBackup.forEach(item => sobList.push({ ...item }));
-            hasUnsavedChanges = false;
-            deletedCount = 0;
-            renderStats();
-            renderYearFilter();
-            renderPrimaryCategories();
-            renderSubCategories();
-            renderDocuments();
-            renderAdminManageList();
-            updateUnsavedBanner();
-            showToast("Original SOB list restored.", "info");
-        }
+        /* =====================================================================
+           INITIALIZATION
+           ===================================================================== */
+        function init() {
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+            addIssueDate.value = getTodayIso();
+            syncAddSubCategories();
 
-        /**
-         * Copies the updated full `sobList` code to the clipboard.
-         */
-        function copyUpdatedSobList() {
-            const text = updatedSobListBox.textContent || "";
-            if (!text) return;
-
+            // Check ?admin=true on load
             try {
-                if (copyTextToClipboard(text)) {
-                    copyUpdatedListBtnText.textContent = "Copied!";
-                    showToast("Updated sobList copied! Replace const sobList = [...]; on GitHub.", "success");
-                    setTimeout(() => {
-                        copyUpdatedListBtnText.textContent = "Copy Updated sobList";
-                    }, 2000);
-                } else {
-                    showToast("Could not copy automatically. Please select and copy manually.", "error");
+                const params = new URLSearchParams(window.location.search);
+                if ((params.get("admin") || "").toLowerCase() === "true") {
+                    setAdminMode(true, false);
                 }
             } catch (err) {
-                console.error("Copy updated sobList failed:", err);
-                showToast("Copy failed. Please select and press Ctrl+C manually.", "error");
+                // Ignore URL parsing issues
             }
-        }
 
-        /**
-         * Initializes the portal and wires up all event listeners.
-         */
-        function init() {
-            try {
-                document.getElementById("currentYear").textContent = new Date().getFullYear();
-                genDate.value = getTodayIso();
-
-                // Save a snapshot for the Admin "Restore Original" button
-                initialSobListBackup = sobList.map(item => ({ ...item }));
-
-                // Enable Admin buttons only if opened with ?admin=true, ?admin=1, or #admin
-                const urlParams = new URLSearchParams(window.location.search);
-                const adminParam = (urlParams.get("admin") || "").toLowerCase();
-                const openInAdmin = adminParam === "true" || adminParam === "1" || window.location.hash.toLowerCase() === "#admin";
-                setAdminMode(openInAdmin, false, false);
-
-                // Initial renders
-                renderStats();
-                renderYearFilter();
-                renderPrimaryCategories();
-                renderSubCategories();
+            // Search & filter listeners
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                const hasText = searchQuery.length > 0;
+                clearSearchBtn.classList.toggle("hidden", !hasText);
+                clearSearchBtn.classList.toggle("flex", hasText);
                 renderDocuments();
-                syncAdminSubCategories();
-                renderAdminManageList();
+            });
 
-                // Search events
-                searchInput.addEventListener("input", (e) => {
-                    searchQuery = e.target.value;
-                    clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
-                    renderDocuments();
+            clearSearchBtn.addEventListener("click", () => {
+                searchQuery = "";
+                searchInput.value = "";
+                clearSearchBtn.classList.add("hidden");
+                clearSearchBtn.classList.remove("flex");
+                renderDocuments();
+            });
+
+            yearFilter.addEventListener("change", (e) => {
+                activeYear = e.target.value;
+                renderDocuments();
+            });
+
+            sortSelect.addEventListener("change", (e) => {
+                sortBy = e.target.value;
+                renderDocuments();
+            });
+
+            gridViewBtn.addEventListener("click", () => setViewMode("grid"));
+            listViewBtn.addEventListener("click", () => setViewMode("list"));
+            refreshBtn.addEventListener("click", () => fetchInstructions(true));
+            retryFetchBtn.addEventListener("click", () => fetchInstructions(false));
+            clearFiltersBtn.addEventListener("click", resetAllFilters);
+            emptyClearBtn.addEventListener("click", resetAllFilters);
+
+            // PDF Modal listeners
+            pdfIframe.addEventListener("load", () => {
+                pdfLoadingSpinner.classList.add("hidden");
+                pdfLoadingSpinner.classList.remove("flex");
+            });
+            closePdfModalBtn.addEventListener("click", closePdfModal);
+            pdfModal.addEventListener("click", (e) => {
+                if (e.target === pdfModal) closePdfModal();
+            });
+
+            // Admin unlock & toggle listeners
+            adminSecretLogo.addEventListener("click", handleSecretAdminTap);
+            adminSecretFooter.addEventListener("click", handleSecretAdminTap);
+            hideAdminBtn.addEventListener("click", () => setAdminMode(false, true));
+
+            document.querySelectorAll("[data-open-admin]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    openAdminModal(btn.getAttribute("data-admin-tab") || "add");
                 });
+            });
 
-                clearSearchBtn.addEventListener("click", () => {
-                    searchQuery = "";
-                    searchInput.value = "";
-                    clearSearchBtn.classList.add("hidden");
-                    renderDocuments();
-                });
+            // Admin Modal listeners
+            closeAdminModalBtn.addEventListener("click", closeAdminModal);
+            cancelAddBtn.addEventListener("click", closeAdminModal);
+            adminModal.addEventListener("click", (e) => {
+                if (e.target === adminModal) closeAdminModal();
+            });
+            adminTabAdd.addEventListener("click", () => switchAdminTab("add"));
+            adminTabManage.addEventListener("click", () => switchAdminTab("manage"));
+            addCategory.addEventListener("change", syncAddSubCategories);
+            addEntryForm.addEventListener("submit", handleAddEntrySubmit);
+            adminManageSearch.addEventListener("input", renderAdminManageList);
 
-                // Year filter, sort & view mode events
-                yearFilter.addEventListener("change", (e) => {
-                    activeYear = e.target.value;
-                    renderDocuments();
-                });
+            toggleAddPassBtn.addEventListener("click", () => {
+                addPassword.type = addPassword.type === "password" ? "text" : "password";
+            });
+            addPassword.addEventListener("input", () => addFormError.classList.add("hidden"));
 
-                sortSelect.addEventListener("change", (e) => {
-                    sortBy = e.target.value;
-                    renderDocuments();
-                });
+            // Delete Confirmation Modal listeners
+            closeDeleteModalBtn.addEventListener("click", closeDeleteModal);
+            cancelDeleteBtn.addEventListener("click", closeDeleteModal);
+            deleteConfirmModal.addEventListener("click", (e) => {
+                if (e.target === deleteConfirmModal) closeDeleteModal();
+            });
+            deletePasswordForm.addEventListener("submit", handleConfirmDeleteSubmit);
+            toggleDeletePassBtn.addEventListener("click", () => {
+                deletePasswordInput.type = deletePasswordInput.type === "password" ? "text" : "password";
+            });
+            deletePasswordInput.addEventListener("input", () => deletePasswordError.classList.add("hidden"));
 
-                gridViewBtn.addEventListener("click", () => setViewMode("grid"));
-                listViewBtn.addEventListener("click", () => setViewMode("list"));
-                clearFiltersBtn.addEventListener("click", resetAllFilters);
-                emptyClearBtn.addEventListener("click", resetAllFilters);
-
-                // PDF iframe load hides spinner
-                pdfIframe.addEventListener("load", () => {
-                    pdfLoadingSpinner.classList.add("hidden");
-                    pdfLoadingSpinner.classList.remove("flex");
-                });
-
-                // PDF Modal controls
-                closePdfModalBtn.addEventListener("click", closePdfModal);
-                closeDemoBtn.addEventListener("click", closePdfModal);
-                pdfModal.addEventListener("click", (e) => {
-                    if (e.target === pdfModal) closePdfModal();
-                });
-
-                // Admin Modal controls
-                document.querySelectorAll("[data-open-admin]").forEach(btn => {
-                    btn.addEventListener("click", () => {
-                        const targetTab = btn.getAttribute("data-admin-tab") || "add";
-                        openAdminModal(targetTab);
-                    });
-                });
-
-                closeAdminModalBtn.addEventListener("click", closeAdminModal);
-                adminModal.addEventListener("click", (e) => {
-                    if (e.target === adminModal) closeAdminModal();
-                });
-
-                adminTabAdd.addEventListener("click", () => switchAdminTab("add"));
-                adminTabManage.addEventListener("click", () => switchAdminTab("manage"));
-                adminManageSearch.addEventListener("input", renderAdminManageList);
-                deleteAllDemoBtn.addEventListener("click", () => openDeleteConfirmModal({ mode: "allDemo" }));
-                restoreSobListBtn.addEventListener("click", restoreOriginalSobList);
-                bannerRestoreBtn.addEventListener("click", restoreOriginalSobList);
-                bannerOpenManageBtn.addEventListener("click", () => openAdminModal("manage"));
-                copyUpdatedListBtn.addEventListener("click", copyUpdatedSobList);
-
-                // Delete Confirmation Modal controls
-                deletePasswordForm.addEventListener("submit", handleConfirmDelete);
-                closeDeleteModalBtn.addEventListener("click", closeDeleteConfirmModal);
-                cancelDeleteBtn.addEventListener("click", closeDeleteConfirmModal);
-                deleteConfirmModal.addEventListener("click", (e) => {
-                    if (e.target === deleteConfirmModal) closeDeleteConfirmModal();
-                });
-                toggleDeletePassBtn.addEventListener("click", () => {
-                    deletePasswordInput.type = deletePasswordInput.type === "password" ? "text" : "password";
-                });
-                deletePasswordInput.addEventListener("input", () => {
-                    deletePasswordError.classList.add("hidden");
-                });
-
-                genCategory.addEventListener("change", syncAdminSubCategories);
-                [genTitle, genNumber, genSubCategory, genDate, genUrl, genDescription, genIsNew].forEach(el => {
-                    el.addEventListener("input", updateGeneratedCode);
-                    el.addEventListener("change", updateGeneratedCode);
-                });
-
-                resetAdminFormBtn.addEventListener("click", resetAdminForm);
-                copyCodeBtn.addEventListener("click", copyGeneratedCode);
-                if (hideAdminBtn) {
-                    hideAdminBtn.addEventListener("click", () => setAdminMode(false, true));
-                }
-                if (adminSecretLogo) {
-                    adminSecretLogo.addEventListener("click", handleSecretAdminTap);
-                }
-                if (adminSecretFooter) {
-                    adminSecretFooter.addEventListener("click", handleSecretAdminTap);
-                }
-
-                // Escape key closes the topmost open modal
-                document.addEventListener("keydown", (e) => {
-                    if (e.key === "Escape") {
-                        if (!deleteConfirmModal.classList.contains("hidden")) {
-                            closeDeleteConfirmModal();
-                        } else if (!pdfModal.classList.contains("hidden")) {
-                            closePdfModal();
-                        } else if (!adminModal.classList.contains("hidden")) {
-                            closeAdminModal();
-                        }
+            // Escape key closes topmost modal
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    if (!deleteConfirmModal.classList.contains("hidden")) {
+                        closeDeleteModal();
+                    } else if (!pdfModal.classList.contains("hidden")) {
+                        closePdfModal();
+                    } else if (!adminModal.classList.contains("hidden")) {
+                        closeAdminModal();
                     }
-                });
-            } catch (error) {
-                console.error("Portal initialization error:", error);
-                resultsCount.textContent = "Error loading instructions. Please check the sobList syntax in index.html.";
-            }
+                }
+            });
+
+            // Initial UI & live data fetch
+            renderStats();
+            renderPrimaryCategories();
+            fetchInstructions(false);
         }
 
         window.addEventListener("DOMContentLoaded", init);
