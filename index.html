@@ -42,8 +42,8 @@
             <!-- Brand / Title Row -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <!-- Railway / Document Emblem -->
-                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+                    <!-- Railway / Document Emblem (Secret: click 5 times to toggle Admin Mode) -->
+                    <div id="adminSecretLogo" class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner select-none">
                         <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
@@ -52,14 +52,14 @@
                         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                             SOB &amp; Instruction Portal
                         </h1>
-                        <p class="text-xs sm:text-sm text-blue-100/80 mt-0.5">
+                        <p class="text-xs sm:text-sm text-blue-200/80 mt-0.5 font-medium">
                             Standing Order Books, Safety Circulars &amp; Technical Instructions
                         </p>
                     </div>
                 </div>
 
-                <!-- Subtle Top-Right Admin Button -->
-                <div class="flex items-center gap-3 self-start sm:self-center">
+                <!-- Subtle Top-Right Admin Button (Hidden from regular visitors by default) -->
+                <div id="headerAdminWrap" class="hidden items-center gap-2 self-start sm:self-center">
                     <button
                         type="button"
                         data-open-admin
@@ -69,7 +69,15 @@
                         <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                         </svg>
-                        <span>+ Admin: Add Entry</span>
+                        <span>Admin: Add Entry</span>
+                    </button>
+                    <button
+                        id="hideAdminBtn"
+                        type="button"
+                        class="inline-flex items-center gap-1 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer"
+                        title="Hide Admin buttons"
+                    >
+                        <span>Hide</span>
                     </button>
                 </div>
             </div>
@@ -251,18 +259,19 @@
     <!-- =================================================================== -->
     <footer class="bg-white border-t border-slate-200 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p>
+            <p id="adminSecretFooter" class="select-none">
                 &copy; <span id="currentYear">2026</span> SOB &amp; Instruction Portal &bull; Official Operational Reference
             </p>
             <button
+                id="footerAdminBtn"
                 type="button"
                 data-open-admin
-                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer"
+                class="hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer"
             >
                 <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                 </svg>
-                <span>+ Admin: Generate Entry Code</span>
+                <span>Admin: Generate Entry Code</span>
             </button>
         </div>
     </footer>
@@ -569,8 +578,9 @@
            BEGINNER-FRIENDLY DATA SECTION — PASTE NEW SOB ENTRIES BELOW!
            =====================================================================
            INSTRUCTIONS:
-           1. Click "+ Admin: Generate Entry Code" at the bottom of your website.
-           2. Fill in the form and click "Copy Code".
+           1. Open your site with ?admin=true at the end of the URL (or click the
+              top-left icon / copyright text 5 times quickly) to reveal the Admin buttons.
+           2. Click "Admin: Generate Entry Code", fill in the form, and click "Copy Code".
            3. Paste the copied snippet right underneath the line: const sobList = [
            4. Save (Commit changes) on GitHub!
 
@@ -704,6 +714,9 @@
         let searchQuery = "";
         let sortBy = "yearDesc";
         let viewMode = "grid"; // "grid" or "list"
+        let isAdminMode = false;
+        let secretClickCount = 0;
+        let secretClickTimer = null;
         let toastTimer = null;
 
         // DOM References
@@ -743,6 +756,11 @@
         const closeDemoBtn = document.getElementById("closeDemoBtn");
 
         // Admin Modal Elements
+        const headerAdminWrap = document.getElementById("headerAdminWrap");
+        const footerAdminBtn = document.getElementById("footerAdminBtn");
+        const hideAdminBtn = document.getElementById("hideAdminBtn");
+        const adminSecretLogo = document.getElementById("adminSecretLogo");
+        const adminSecretFooter = document.getElementById("adminSecretFooter");
         const adminModal = document.getElementById("adminModal");
         const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
         const genTitle = document.getElementById("genTitle");
@@ -765,10 +783,87 @@
         const toastMessage = document.getElementById("toastMessage");
 
         /**
-         * Safely escapes HTML special characters to prevent markup injection.
+         * Shows or hides the Admin buttons (kept hidden for regular visitors by default).
          */
-        function escapeHtml(str) {
-            return String(str || "")
+        function setAdminMode(enabled, notify = false) {
+            isAdminMode = Boolean(enabled);
+
+            if (headerAdminWrap) {
+                headerAdminWrap.classList.toggle("hidden", !isAdminMode);
+                headerAdminWrap.classList.toggle("flex", isAdminMode);
+            }
+            if (footerAdminBtn) {
+                footerAdminBtn.classList.toggle("hidden", !isAdminMode);
+                footerAdminBtn.classList.toggle("inline-flex", isAdminMode);
+            }
+
+            if (!isAdminMode) {
+                if (adminModal && !adminModal.classList.contains("hidden")) {
+                    adminModal.classList.add("hidden");
+                    document.body.classList.remove("overflow-hidden");
+                }
+                // Remove ?admin=... or #admin from the address bar when hiding
+                try {
+                    const url = new URL(window.location.href);
+                    let changed = false;
+                    if (url.searchParams.has("admin")) {
+                        url.searchParams.delete("admin");
+                        changed = true;
+                    }
+                    if (url.hash.toLowerCase() === "#admin") {
+                        url.hash = "";
+                        changed = true;
+                    }
+                    if (changed) {
+                        window.history.replaceState({}, "", url.toString());
+                    }
+                } catch (err) {
+                    // Ignore history API errors inside restricted/sandboxed frames
+                }
+            }
+
+            if (notify) {
+                showToast(
+                    isAdminMode ? "Admin mode enabled. Admin buttons are now visible." : "Admin mode hidden.",
+                    "info"
+                );
+            }
+        }
+
+        /**
+         * Tracks 5 rapid clicks/taps on a secret element to toggle Admin Mode.
+         */
+        function handleSecretAdminTap() {
+            secretClickCount += 1;
+            clearTimeout(secretClickTimer);
+
+            if (secretClickCount >= 5) {
+                secretClickCount = 0;
+                setAdminMode(!isAdminMode, true);
+                return;
+            }
+
+            secretClickTimer = setTimeout(() => {
+                secretClickCount = 0;
+            }, 2500);
+        }
+
+        /**
+         * Returns today's local date formatted as YYYY-MM-DD.
+         */
+        function getTodayIso() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        /**
+         * Escapes HTML special characters to safely render dynamic strings.
+         */
+        function escapeHtml(value) {
+            return String(value ?? "")
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
@@ -777,72 +872,56 @@
         }
 
         /**
-         * Normalizes a text label to trimmed uppercase for reliable comparison.
+         * Field accessor helpers (also support older property names for safety).
          */
-        function norm(val) {
-            return String(val || "").trim().toUpperCase();
+        function getSobNumber(doc) {
+            return String(doc.sobNo || doc.number || "—").trim();
+        }
+
+        function getIssueDate(doc) {
+            return String(doc.issueDate || doc.date || "").trim();
+        }
+
+        function getPdfUrl(doc) {
+            return String(doc.pdfUrl || doc.url || "").trim();
+        }
+
+        function getCategory(doc) {
+            const cat = String(doc.category || "OTHER").trim().toUpperCase();
+            return CATEGORY_STYLES[cat] ? cat : "OTHER";
+        }
+
+        function getSubCategory(doc) {
+            return String(doc.subCategory || "").trim().toUpperCase();
         }
 
         /**
-         * Returns today's local date formatted as YYYY-MM-DD.
-         */
-        function getTodayIso() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, "0");
-            const d = String(now.getDate()).padStart(2, "0");
-            return `${y}-${m}-${d}`;
-        }
-
-        /**
-         * Returns the SOB / circular number (supports both sobNo and legacy number keys).
-         */
-        function getSobNumber(item) {
-            return String((item && (item.sobNo || item.number)) || "").trim();
-        }
-
-        /**
-         * Extracts the 4-digit year from a YYYY-MM-DD issueDate string.
+         * Extracts the 4-digit year from a YYYY-MM-DD issue date string.
          */
         function getYearFromDate(dateStr) {
             const match = String(dateStr || "").match(/^(\d{4})/);
-            return match ? match[1] : "Unknown";
+            return match ? match[1] : "";
         }
 
         /**
-         * Populates the Year filter dropdown dynamically from sobList issueDates (newest first).
+         * Parses a YYYY-MM-DD string as a local Date without timezone shifting.
          */
-        function renderYearFilter() {
-            const yearCounts = {};
-            sobList.forEach(item => {
-                const yr = getYearFromDate(item.issueDate);
-                yearCounts[yr] = (yearCounts[yr] || 0) + 1;
-            });
-
-            const sortedYears = Object.keys(yearCounts).sort((a, b) => {
-                if (a === "Unknown") return 1;
-                if (b === "Unknown") return -1;
-                return b.localeCompare(a);
-            });
-
-            const options = [`<option value="ALL">All Years (${sobList.length})</option>`];
-            sortedYears.forEach(yr => {
-                options.push(`<option value="${escapeHtml(yr)}">${escapeHtml(yr)} (${yearCounts[yr]})</option>`);
-            });
-
-            yearFilter.innerHTML = options.join("");
-            yearFilter.value = activeYear;
+        function parseIsoDate(dateStr) {
+            if (!dateStr) return null;
+            const parts = String(dateStr).split("-").map(Number);
+            if (parts.length === 3 && !parts.some(Number.isNaN)) {
+                return new Date(parts[0], parts[1] - 1, parts[2]);
+            }
+            const parsed = new Date(dateStr);
+            return Number.isNaN(parsed.getTime()) ? null : parsed;
         }
 
         /**
-         * Formats YYYY-MM-DD into a readable date like "29 Dec 2026".
+         * Formats an ISO date into a readable string like "24 Dec 2026".
          */
         function formatDate(dateStr) {
-            if (!dateStr) return "No date";
-            const parts = dateStr.split("-");
-            if (parts.length !== 3) return dateStr;
-            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            if (isNaN(d.getTime())) return dateStr;
+            const d = parseIsoDate(dateStr);
+            if (!d) return dateStr || "—";
             return d.toLocaleDateString("en-GB", {
                 day: "2-digit",
                 month: "short",
@@ -851,169 +930,173 @@
         }
 
         /**
-         * Checks if an instruction should display the "NEW" badge:
-         * either explicitly marked isNew: true OR issued within the last 14 days.
+         * Determines whether a document should display the NEW badge.
+         * Uses explicit doc.isNew when set; otherwise highlights entries from the last 15 days.
          */
-        function shouldShowNewBadge(item) {
-            if (item.isNew) return true;
-            if (!item.issueDate) return false;
-            const parts = item.issueDate.split("-");
-            if (parts.length !== 3) return false;
-            const issued = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            if (isNaN(issued.getTime())) return false;
-            const now = new Date();
-            const diffDays = (now.getTime() - issued.getTime()) / (1000 * 60 * 60 * 24);
-            return diffDays >= 0 && diffDays <= 14;
+        function isDocumentNew(doc) {
+            if (typeof doc.isNew === "boolean") return doc.isNew;
+            const d = parseIsoDate(getIssueDate(doc));
+            if (!d) return false;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const diffDays = (today.getTime() - d.getTime()) / (1000 * 60 * 60 * 24);
+            return diffDays >= 0 && diffDays <= 15;
+        }
+
+        /**
+         * Extracts a Google Drive file ID if the URL is a Google Drive link.
+         */
+        function extractGoogleDriveId(url) {
+            if (!url) return null;
+            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch) return fileMatch[1];
+            const idMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+            if (idMatch) return idMatch[1];
+            return null;
         }
 
         /**
          * Converts Google Drive share links into embeddable /preview URLs.
-         * Leaves relative paths (pdfs/file.pdf) and direct PDF URLs unchanged.
          */
-        function resolvePdfUrl(rawUrl) {
-            const url = (rawUrl || "").trim();
-            if (!url || url.toUpperCase().startsWith("DEMO:")) {
-                return { isDemo: true, embedUrl: "", directUrl: "" };
-            }
-
-            // Match https://drive.google.com/file/d/FILE_ID/...
-            const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if (fileMatch && fileMatch[1]) {
-                const id = fileMatch[1];
-                return {
-                    isDemo: false,
-                    embedUrl: `https://drive.google.com/file/d/${id}/preview`,
-                    directUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`
-                };
-            }
-
-            // Match https://drive.google.com/open?id=FILE_ID or uc?id=FILE_ID
-            const idMatch = url.match(/drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/);
-            if (idMatch && idMatch[1]) {
-                const id = idMatch[1];
-                return {
-                    isDemo: false,
-                    embedUrl: `https://drive.google.com/file/d/${id}/preview`,
-                    directUrl: `https://drive.google.com/file/d/${id}/view?usp=sharing`
-                };
-            }
-
-            return { isDemo: false, embedUrl: url, directUrl: url };
+        function getEmbedUrl(rawUrl) {
+            const url = String(rawUrl || "").trim();
+            const driveId = extractGoogleDriveId(url);
+            if (driveId) return `https://drive.google.com/file/d/${driveId}/preview`;
+            return url;
         }
 
         /**
-         * Displays a brief toast notification.
+         * Returns the best URL for opening the PDF in a separate browser tab.
+         */
+        function getDirectOpenUrl(rawUrl) {
+            const url = String(rawUrl || "").trim();
+            const driveId = extractGoogleDriveId(url);
+            if (driveId) return `https://drive.google.com/file/d/${driveId}/view`;
+            return url;
+        }
+
+        /**
+         * Displays a brief toast notification in the bottom-right corner.
          */
         function showToast(message, type = "success") {
-            clearTimeout(toastTimer);
+            if (!toast || !toastMessage || !toastIcon) return;
+
+            if (type === "error") {
+                toastIcon.className = "text-rose-400 shrink-0";
+                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path></svg>`;
+            } else if (type === "info") {
+                toastIcon.className = "text-blue-400 shrink-0";
+                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                toastIcon.className = "text-emerald-400 shrink-0";
+                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+            }
+
             toastMessage.textContent = message;
-            toastIcon.className = type === "info" ? "text-blue-400 shrink-0" : "text-emerald-400 shrink-0";
-            toastIcon.innerHTML = type === "info"
-                ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
-                : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
             toast.classList.remove("hidden");
-            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+            toast.classList.add("flex");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
         }
 
         /**
-         * Renders the 4 compact summary stat cards in the header.
+         * Renders the 4 clickable summary stat cards in the header.
          */
         function renderStats() {
-            const total = sobList.length;
-            const safetyCount = sobList.filter(i => norm(i.category) === "SAFETY").length;
-            const techCount = sobList.filter(i => norm(i.category) === "TECHNICAL").length;
-            const otherCount = sobList.filter(i => norm(i.category) === "OTHER").length;
+            const counts = {
+                ALL: sobList.length,
+                SAFETY: 0,
+                TECHNICAL: 0,
+                OTHER: 0
+            };
+
+            sobList.forEach(doc => {
+                const cat = getCategory(doc);
+                if (counts[cat] !== undefined) counts[cat] += 1;
+            });
 
             const cards = [
-                {
-                    key: "ALL",
-                    label: "Total Instructions",
-                    count: total,
-                    border: "border-white/15",
-                    activeRing: activeCategory === "ALL" ? "ring-2 ring-blue-400 bg-white/15" : "bg-white/5 hover:bg-white/10",
-                    labelClass: "text-blue-200"
-                },
-                {
-                    key: "SAFETY",
-                    label: "SAFETY",
-                    count: safetyCount,
-                    border: CATEGORY_STYLES.SAFETY.statBorder,
-                    activeRing: activeCategory === "SAFETY" ? CATEGORY_STYLES.SAFETY.statActive : "bg-white/5 hover:bg-white/10",
-                    labelClass: CATEGORY_STYLES.SAFETY.statLabel
-                },
-                {
-                    key: "TECHNICAL",
-                    label: "TECHNICAL",
-                    count: techCount,
-                    border: CATEGORY_STYLES.TECHNICAL.statBorder,
-                    activeRing: activeCategory === "TECHNICAL" ? CATEGORY_STYLES.TECHNICAL.statActive : "bg-white/5 hover:bg-white/10",
-                    labelClass: CATEGORY_STYLES.TECHNICAL.statLabel
-                },
-                {
-                    key: "OTHER",
-                    label: "OTHER",
-                    count: otherCount,
-                    border: CATEGORY_STYLES.OTHER.statBorder,
-                    activeRing: activeCategory === "OTHER" ? CATEGORY_STYLES.OTHER.statActive : "bg-white/5 hover:bg-white/10",
-                    labelClass: CATEGORY_STYLES.OTHER.statLabel
-                }
+                { key: "ALL", label: "TOTAL INSTRUCTIONS", border: "border-white/20", active: "ring-2 ring-blue-400 bg-white/15", labelColor: "text-blue-200" },
+                { key: "SAFETY", label: "SAFETY", border: CATEGORY_STYLES.SAFETY.statBorder, active: CATEGORY_STYLES.SAFETY.statActive, labelColor: CATEGORY_STYLES.SAFETY.statLabel },
+                { key: "TECHNICAL", label: "TECHNICAL", border: CATEGORY_STYLES.TECHNICAL.statBorder, active: CATEGORY_STYLES.TECHNICAL.statActive, labelColor: CATEGORY_STYLES.TECHNICAL.statLabel },
+                { key: "OTHER", label: "OTHER", border: CATEGORY_STYLES.OTHER.statBorder, active: CATEGORY_STYLES.OTHER.statActive, labelColor: CATEGORY_STYLES.OTHER.statLabel }
             ];
 
-            statsBar.innerHTML = cards.map(c => `
-                <button
-                    type="button"
-                    data-stat-filter="${c.key}"
-                    class="text-left rounded-xl border ${c.border} ${c.activeRing} px-4 py-3 transition cursor-pointer"
-                >
-                    <p class="text-[11px] font-bold uppercase tracking-wider ${c.labelClass}">${c.label}</p>
-                    <p class="text-2xl font-extrabold text-white mt-0.5">${c.count}</p>
-                </button>
-            `).join("");
+            statsBar.innerHTML = cards.map(card => {
+                const isActive = activeCategory === card.key;
+                const stateClasses = isActive
+                    ? card.active
+                    : "bg-white/5 hover:bg-white/10";
+                return `
+                    <button
+                        type="button"
+                        data-stat-category="${card.key}"
+                        class="text-left rounded-xl border ${card.border} ${stateClasses} px-4 py-3 transition cursor-pointer backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    >
+                        <p class="text-[11px] font-bold uppercase tracking-wider ${card.labelColor}">${card.label}</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tabular-nums">${counts[card.key]}</p>
+                    </button>
+                `;
+            }).join("");
 
-            statsBar.querySelectorAll("[data-stat-filter]").forEach(btn => {
+            statsBar.querySelectorAll("[data-stat-category]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectFilter(btn.getAttribute("data-stat-filter"), "ALL");
+                    selectCategory(btn.getAttribute("data-stat-category"));
                 });
             });
         }
 
         /**
-         * Updates the active primary category and sub-category and refreshes all UI panels.
+         * Populates the Year Filter dropdown dynamically from sobList issue dates.
          */
-        function selectFilter(category, subCategory = "ALL") {
-            activeCategory = norm(category) || "ALL";
-            const allowedSubs = SUB_CATEGORIES[activeCategory] || [];
-            const normalizedSub = norm(subCategory) || "ALL";
-            activeSubCategory = (normalizedSub !== "ALL" && allowedSubs.includes(normalizedSub)) ? normalizedSub : "ALL";
+        function renderYearFilter() {
+            const yearSet = new Set();
+            sobList.forEach(doc => {
+                const yr = getYearFromDate(getIssueDate(doc));
+                if (yr) yearSet.add(yr);
+            });
 
-            renderStats();
-            renderPrimaryCategories();
-            renderSubCategories();
-            renderDocuments();
+            const sortedYears = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+            yearFilter.innerHTML = `<option value="ALL">All Years</option>` + sortedYears
+                .map(yr => `<option value="${escapeHtml(yr)}">Year: ${escapeHtml(yr)}</option>`)
+                .join("");
+
+            yearFilter.value = sortedYears.includes(activeYear) ? activeYear : "ALL";
+            activeYear = yearFilter.value;
         }
 
         /**
-         * Renders Primary Category filter buttons (All, SAFETY, TECHNICAL, OTHER).
+         * Renders the primary category filter buttons (ALL, SAFETY, TECHNICAL, OTHER).
          */
         function renderPrimaryCategories() {
             primaryCategoryBar.innerHTML = PRIMARY_CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
                 const count = cat === "ALL"
                     ? sobList.length
-                    : sobList.filter(i => norm(i.category) === cat).length;
-                const isActive = activeCategory === cat;
-                const label = cat === "ALL" ? "All Categories" : cat;
+                    : sobList.filter(d => getCategory(d) === cat).length;
 
-                let pillClass = "";
+                let btnClasses = "";
                 let dotHtml = "";
+
                 if (cat === "ALL") {
-                    pillClass = isActive
+                    btnClasses = isActive
                         ? "bg-[#0f172a] text-white border-[#0f172a] shadow-sm"
-                        : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100";
+                        : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300";
                 } else {
                     const style = CATEGORY_STYLES[cat];
-                    pillClass = isActive ? style.pillActive : style.pillIdle;
-                    dotHtml = `<span class="w-2.5 h-2.5 rounded-full ${isActive ? "bg-white" : style.dot}"></span>`;
+                    btnClasses = isActive ? style.pillActive : style.pillIdle;
+                    dotHtml = `<span class="w-2 h-2 rounded-full ${isActive ? "bg-white" : style.dot}"></span>`;
                 }
+
+                const countClasses = isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-600";
+
+                const label = cat === "ALL" ? "ALL INSTRUCTIONS" : cat;
 
                 return `
                     <button
@@ -1021,27 +1104,28 @@
                         role="tab"
                         aria-selected="${isActive}"
                         data-primary-cat="${cat}"
-                        class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold uppercase tracking-wide transition cursor-pointer ${pillClass}"
+                        class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer ${btnClasses}"
                     >
                         ${dotHtml}
-                        <span>${escapeHtml(label)}</span>
-                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"}">${count}</span>
+                        <span>${label}</span>
+                        <span class="rounded-md px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${countClasses}">${count}</span>
                     </button>
                 `;
             }).join("");
 
             primaryCategoryBar.querySelectorAll("[data-primary-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectFilter(btn.getAttribute("data-primary-cat"), "ALL");
+                    selectCategory(btn.getAttribute("data-primary-cat"));
                 });
             });
         }
 
         /**
-         * Renders large, high-visibility Sub-Category filter pills for SAFETY or TECHNICAL.
+         * Renders large, bold sub-category filter pills when SAFETY or TECHNICAL is selected.
          */
         function renderSubCategories() {
-            const subs = SUB_CATEGORIES[activeCategory] || [];
+            const subs = activeCategory !== "ALL" ? (SUB_CATEGORIES[activeCategory] || []) : [];
+
             if (subs.length === 0) {
                 subCategoryWrapper.classList.add("hidden");
                 subCategoryBar.innerHTML = "";
@@ -1049,19 +1133,23 @@
             }
 
             subCategoryWrapper.classList.remove("hidden");
-            subCategoryLabel.textContent = `${activeCategory} Sub-Category:`;
+            subCategoryLabel.textContent = `${activeCategory} Sub-Categories:`;
 
-            const style = CATEGORY_STYLES[activeCategory] || CATEGORY_STYLES.OTHER;
-            const catItems = sobList.filter(i => norm(i.category) === activeCategory);
-            const allPills = ["ALL", ...subs];
+            const style = CATEGORY_STYLES[activeCategory];
+            const items = ["ALL", ...subs];
 
-            subCategoryBar.innerHTML = allPills.map(sub => {
-                const count = sub === "ALL"
-                    ? catItems.length
-                    : catItems.filter(i => norm(i.subCategory) === sub).length;
+            subCategoryBar.innerHTML = items.map(sub => {
                 const isActive = activeSubCategory === sub;
-                const label = sub === "ALL" ? `All ${activeCategory}` : sub;
-                const pillClass = isActive ? style.subActive : style.subIdle;
+                const count = sub === "ALL"
+                    ? sobList.filter(d => getCategory(d) === activeCategory).length
+                    : sobList.filter(d => getCategory(d) === activeCategory && getSubCategory(d) === sub).length;
+
+                const btnClasses = isActive ? style.subActive : style.subIdle;
+                const countClasses = isActive
+                    ? "bg-white/25 text-white"
+                    : "bg-slate-100 text-slate-700";
+
+                const label = sub === "ALL" ? `ALL ${activeCategory}` : sub;
 
                 return `
                     <button
@@ -1069,429 +1157,530 @@
                         role="tab"
                         aria-selected="${isActive}"
                         data-sub-cat="${escapeHtml(sub)}"
-                        class="inline-flex items-center gap-2.5 rounded-xl border-2 px-5 py-2.5 text-base sm:text-lg font-extrabold uppercase tracking-wide transition cursor-pointer ${pillClass}"
+                        class="inline-flex items-center gap-2.5 rounded-xl border-2 px-5 py-2.5 text-base sm:text-lg font-extrabold tracking-wide transition cursor-pointer ${btnClasses}"
                     >
                         <span>${escapeHtml(label)}</span>
-                        <span class="text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full ${isActive ? "bg-white/25 text-white" : "bg-slate-200 text-slate-700"}">${count}</span>
+                        <span class="rounded-lg px-2 py-0.5 text-xs sm:text-sm font-bold tabular-nums ${countClasses}">${count}</span>
                     </button>
                 `;
             }).join("");
 
             subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectFilter(activeCategory, btn.getAttribute("data-sub-cat"));
+                    selectSubCategory(btn.getAttribute("data-sub-cat"));
                 });
             });
         }
 
         /**
-         * Builds the HTML markup for a single SOB card (Grid or List view).
+         * Updates the active primary category and resets the sub-category filter.
          */
-        function buildDocumentCardHtml(item) {
-            const cat = norm(item.category) || "OTHER";
-            const sub = norm(item.subCategory);
-            const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
-            const resolved = resolvePdfUrl(item.pdfUrl);
-            const isNew = shouldShowNewBadge(item);
-            const originalIndex = sobList.indexOf(item);
+        function selectCategory(category) {
+            activeCategory = category || "ALL";
+            activeSubCategory = "ALL";
+            renderStats();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+        }
 
-            const safeNo = escapeHtml(getSobNumber(item));
-            const safeTitle = escapeHtml(item.title);
-            const safeDesc = escapeHtml(item.description);
-            const safeDate = escapeHtml(formatDate(item.issueDate));
-            const safeCat = escapeHtml(cat);
-            const safeSub = escapeHtml(sub);
+        /**
+         * Updates the active sub-category filter.
+         */
+        function selectSubCategory(subCategory) {
+            activeSubCategory = subCategory || "ALL";
+            renderSubCategories();
+            renderDocuments();
+        }
 
-            const newBadge = isNew
-                ? `<span class="inline-flex items-center rounded-md bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>`
-                : "";
+        /**
+         * Switches between grid and list layouts.
+         */
+        function setViewMode(mode) {
+            viewMode = mode === "list" ? "list" : "grid";
+            const isGrid = viewMode === "grid";
 
-            const subBadge = sub
-                ? `<button type="button" data-filter-cat="${safeCat}" data-filter-sub="${safeSub}" title="Filter by ${safeCat} &rarr; ${safeSub}" class="inline-flex items-center rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 transition cursor-pointer">${safeSub}</button>`
-                : "";
+            gridViewBtn.className = isGrid
+                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
+                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
 
-            const catBadge = `<button type="button" data-filter-cat="${safeCat}" data-filter-sub="ALL" title="Filter by ${safeCat}" class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition cursor-pointer ${style.badge}"><span class="w-2 h-2 rounded-full ${style.dot}"></span>${safeCat}</button>`;
+            listViewBtn.className = !isGrid
+                ? "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer"
+                : "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
 
-            const directLinkAttrs = resolved.isDemo
-                ? `href="#" data-demo-open="${originalIndex}"`
-                : `href="${escapeHtml(resolved.directUrl)}" target="_blank" rel="noopener noreferrer"`;
+            renderDocuments();
+        }
 
-            if (viewMode === "list") {
-                return `
-                    <article data-card-index="${originalIndex}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 cursor-pointer">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                ${catBadge}
-                                ${subBadge}
-                                ${newBadge}
-                                <span class="text-xs sm:text-sm font-bold text-slate-700 font-mono">${safeNo}</span>
-                                <span class="text-slate-300">&bull;</span>
-                                <span class="text-xs sm:text-sm text-slate-500 inline-flex items-center gap-1 font-medium">
-                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                    ${safeDate}
-                                </span>
+        /**
+         * Resets search query, category, sub-category, and year filters.
+         */
+        function resetAllFilters() {
+            activeCategory = "ALL";
+            activeSubCategory = "ALL";
+            activeYear = "ALL";
+            searchQuery = "";
+            searchInput.value = "";
+            yearFilter.value = "ALL";
+            clearSearchBtn.classList.add("hidden");
+            renderStats();
+            renderPrimaryCategories();
+            renderSubCategories();
+            renderDocuments();
+        }
+
+        /**
+         * Builds the HTML for a single document card in Grid View.
+         */
+        function createCardHtml(doc, index) {
+            const cat = getCategory(doc);
+            const sub = getSubCategory(doc);
+            const style = CATEGORY_STYLES[cat];
+            const sobNo = getSobNumber(doc);
+            const issueDate = formatDate(getIssueDate(doc));
+            const isNew = isDocumentNew(doc);
+            const isDemo = getPdfUrl(doc).startsWith("DEMO:");
+
+            return `
+                <article
+                    data-doc-index="${index}"
+                    class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md p-5 flex flex-col justify-between transition cursor-pointer"
+                >
+                    <div>
+                        <!-- Top Row: SOB Number & NEW Badge -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold font-mono text-slate-700 tracking-wide">
+                                ${escapeHtml(sobNo)}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                ${isDemo ? `<span class="rounded-md bg-amber-100 border border-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">Demo</span>` : ""}
+                                ${isNew ? `<span class="rounded-md bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>` : ""}
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition leading-snug">${safeTitle}</h3>
-                            ${safeDesc ? `<p class="text-sm text-slate-600 mt-1 line-clamp-1">${safeDesc}</p>` : ""}
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
+
+                        <!-- Category & Big Sub-Category Badges -->
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
                             <button
                                 type="button"
-                                data-view-index="${originalIndex}"
-                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                                data-filter-cat="${escapeHtml(cat)}"
+                                class="inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${style.badge}"
+                                title="Filter by ${escapeHtml(cat)}"
                             >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                                <span>View PDF</span>
+                                ${escapeHtml(cat)}
                             </button>
-                            <a
-                                ${directLinkAttrs}
-                                title="Open in new tab"
-                                aria-label="Open in new tab"
-                                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition"
-                            >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                <span>Open</span>
-                            </a>
-                        </div>
-                    </article>
-                `;
-            }
-
-            // Grid Card View
-            return `
-                <article data-card-index="${originalIndex}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition flex flex-col justify-between p-5 cursor-pointer">
-                    <div>
-                        <!-- Badges Row -->
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${catBadge}
-                                ${subBadge}
-                            </div>
-                            ${newBadge}
+                            ${sub ? `
+                                <button
+                                    type="button"
+                                    data-filter-cat="${escapeHtml(cat)}"
+                                    data-filter-sub="${escapeHtml(sub)}"
+                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-1 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
+                                    title="Filter by ${escapeHtml(sub)}"
+                                >
+                                    ${escapeHtml(sub)}
+                                </button>
+                            ` : ""}
                         </div>
 
-                        <!-- SOB Number & Issue Date -->
-                        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-                            <span class="font-bold font-mono text-slate-700">${safeNo}</span>
-                            <span class="inline-flex items-center gap-1 font-medium">
-                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                ${safeDate}
-                            </span>
-                        </div>
-
-                        <!-- Document Title -->
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition leading-snug mb-2">
-                            ${safeTitle}
+                        <!-- Title -->
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug transition">
+                            ${escapeHtml(doc.title || "Untitled Instruction")}
                         </h3>
 
-                        <!-- Optional Description -->
-                        ${safeDesc ? `<p class="text-sm text-slate-600 line-clamp-2 leading-relaxed">${safeDesc}</p>` : ""}
+                        <!-- Description -->
+                        ${doc.description ? `
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+                                ${escapeHtml(doc.description)}
+                            </p>
+                        ` : ""}
                     </div>
 
-                    <!-- Action Buttons -->
-                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+                    <!-- Footer: Date & View PDF Action -->
+                    <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>${escapeHtml(issueDate)}</span>
+                        </div>
                         <button
                             type="button"
-                            data-view-index="${originalIndex}"
-                            class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-blue-700 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                            data-open-doc="${index}"
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
                         >
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             <span>View PDF</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
                         </button>
-                        <a
-                            ${directLinkAttrs}
-                            title="Open in new tab"
-                            aria-label="Open in new tab"
-                            class="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition shrink-0"
-                        >
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                            <span>Open</span>
-                        </a>
                     </div>
                 </article>
             `;
         }
 
         /**
-         * Filters, sorts (including Year-wise grouping), and renders the SOB document cards.
+         * Builds the HTML for a single document row in List View.
+         */
+        function createListRowHtml(doc, index) {
+            const cat = getCategory(doc);
+            const sub = getSubCategory(doc);
+            const style = CATEGORY_STYLES[cat];
+            const sobNo = getSobNumber(doc);
+            const issueDate = formatDate(getIssueDate(doc));
+            const isNew = isDocumentNew(doc);
+            const isDemo = getPdfUrl(doc).startsWith("DEMO:");
+
+            return `
+                <article
+                    data-doc-index="${index}"
+                    class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition cursor-pointer"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold font-mono text-slate-700">
+                                ${escapeHtml(sobNo)}
+                            </span>
+                            <button
+                                type="button"
+                                data-filter-cat="${escapeHtml(cat)}"
+                                class="inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${style.badge}"
+                            >
+                                ${escapeHtml(cat)}
+                            </button>
+                            ${sub ? `
+                                <button
+                                    type="button"
+                                    data-filter-cat="${escapeHtml(cat)}"
+                                    data-filter-sub="${escapeHtml(sub)}"
+                                    class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 px-3 py-0.5 text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-800 transition cursor-pointer"
+                                >
+                                    ${escapeHtml(sub)}
+                                </button>
+                            ` : ""}
+                            ${isDemo ? `<span class="rounded-md bg-amber-100 border border-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">Demo</span>` : ""}
+                            ${isNew ? `<span class="rounded-md bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">NEW</span>` : ""}
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition">
+                            ${escapeHtml(doc.title || "Untitled Instruction")}
+                        </h3>
+                        ${doc.description ? `
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
+                                ${escapeHtml(doc.description)}
+                            </p>
+                        ` : ""}
+                    </div>
+
+                    <div class="flex items-center justify-between lg:justify-end gap-4 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>${escapeHtml(issueDate)}</span>
+                        </span>
+                        <button
+                            type="button"
+                            data-open-doc="${index}"
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] group-hover:bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                        >
+                            <span>View PDF</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * Filters, sorts (with optional year-wise grouping), and renders the SOB list.
          */
         function renderDocuments() {
             const query = searchQuery.trim().toLowerCase();
 
-            // 1. Filter
-            const filtered = sobList.filter(item => {
-                const cat = norm(item.category);
-                const sub = norm(item.subCategory);
-                const yr = getYearFromDate(item.issueDate);
+            const filtered = sobList
+                .map((doc, index) => ({ doc, index }))
+                .filter(({ doc }) => {
+                    const cat = getCategory(doc);
+                    const sub = getSubCategory(doc);
+                    const dateStr = getIssueDate(doc);
+                    const year = getYearFromDate(dateStr);
 
-                if (activeCategory !== "ALL" && cat !== activeCategory) return false;
-                if (activeSubCategory !== "ALL" && sub !== activeSubCategory) return false;
-                if (activeYear !== "ALL" && yr !== activeYear) return false;
+                    if (activeCategory !== "ALL" && cat !== activeCategory) return false;
+                    if (activeSubCategory !== "ALL" && sub !== activeSubCategory) return false;
+                    if (activeYear !== "ALL" && year !== activeYear) return false;
 
-                if (!query) return true;
+                    if (query) {
+                        const haystack = [
+                            doc.title,
+                            getSobNumber(doc),
+                            cat,
+                            sub,
+                            dateStr,
+                            year,
+                            formatDate(dateStr),
+                            doc.description
+                        ].join(" ").toLowerCase();
+                        if (!haystack.includes(query)) return false;
+                    }
 
-                const formattedDate = formatDate(item.issueDate).toLowerCase();
-                const haystack = `${getSobNumber(item)} ${item.title} ${item.category} ${item.subCategory || ""} ${item.description || ""} ${item.issueDate || ""} ${yr} ${formattedDate}`.toLowerCase();
-                return haystack.includes(query);
-            });
+                    return true;
+                });
 
-            // 2. Sort
-            filtered.sort((a, b) => {
-                if (sortBy === "oldest" || sortBy === "yearAsc") {
-                    return (a.issueDate || "").localeCompare(b.issueDate || "");
-                }
-                if (sortBy === "sobNo") {
-                    return getSobNumber(a).localeCompare(getSobNumber(b), undefined, { numeric: true, sensitivity: "base" });
-                }
-                if (sortBy === "title") {
-                    return (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" });
-                }
-                // Default / newest / yearDesc: newest first
-                return (b.issueDate || "").localeCompare(a.issueDate || "");
-            });
+            // Show/hide Clear Filters button
+            const hasActiveFilters = activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
+            clearFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+            clearFiltersBtn.classList.toggle("inline-flex", hasActiveFilters);
 
-            // 3. Update results counter & Clear Filters button
-            const isFiltered = activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
-            clearFiltersBtn.classList.toggle("hidden", !isFiltered);
-            resultsCount.textContent = `Showing ${filtered.length} of ${sobList.length} instruction${sobList.length === 1 ? "" : "s"}`;
+            // Update results counter
+            const total = sobList.length;
+            const shown = filtered.length;
+            resultsCount.textContent = shown === total
+                ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
+                : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
 
-            // 4. Empty state
-            if (filtered.length === 0) {
+            // Handle empty state
+            if (shown === 0) {
+                documentContainer.innerHTML = "";
                 documentContainer.classList.add("hidden");
                 emptyState.classList.remove("hidden");
                 return;
             }
+
             documentContainer.classList.remove("hidden");
             emptyState.classList.add("hidden");
 
-            const gridOrListClass = viewMode === "list"
-                ? "flex flex-col gap-3"
-                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+            const getTime = (doc) => {
+                const d = parseIsoDate(getIssueDate(doc));
+                return d ? d.getTime() : 0;
+            };
 
-            // 5. Render Grouped Year-wise OR Flat View
+            const layoutClass = viewMode === "grid"
+                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+                : "flex flex-col gap-3";
+
+            const renderItem = ({ doc, index }) =>
+                viewMode === "grid" ? createCardHtml(doc, index) : createListRowHtml(doc, index);
+
             if (sortBy === "yearDesc" || sortBy === "yearAsc") {
-                const groups = {};
-                filtered.forEach(item => {
-                    const yr = getYearFromDate(item.issueDate);
-                    if (!groups[yr]) groups[yr] = [];
-                    groups[yr].push(item);
+                const ascending = sortBy === "yearAsc";
+                const groups = new Map();
+
+                filtered.forEach(entry => {
+                    const yr = getYearFromDate(getIssueDate(entry.doc)) || "Undated";
+                    if (!groups.has(yr)) groups.set(yr, []);
+                    groups.get(yr).push(entry);
                 });
 
-                const sortedYears = Object.keys(groups).sort((a, b) => {
-                    if (a === "Unknown") return 1;
-                    if (b === "Unknown") return -1;
-                    return sortBy === "yearAsc" ? a.localeCompare(b) : b.localeCompare(a);
+                const sortedYears = Array.from(groups.keys()).sort((a, b) => {
+                    if (a === "Undated") return 1;
+                    if (b === "Undated") return -1;
+                    return ascending ? a.localeCompare(b) : b.localeCompare(a);
                 });
 
-                documentContainer.className = "flex flex-col gap-8";
+                documentContainer.className = "space-y-8";
                 documentContainer.innerHTML = sortedYears.map(yr => {
-                    const items = groups[yr];
-                    const countLabel = `${items.length} Instruction${items.length === 1 ? "" : "s"}`;
+                    const entries = groups.get(yr).sort((a, b) =>
+                        ascending ? getTime(a.doc) - getTime(b.doc) : getTime(b.doc) - getTime(a.doc)
+                    );
+                    const countLabel = `${entries.length} Instruction${entries.length === 1 ? "" : "s"}`;
+
                     return `
                         <div class="space-y-4">
-                            <!-- Year Section Divider Header -->
-                            <div class="flex items-center justify-between gap-3 bg-slate-900 text-white rounded-xl px-5 py-3 shadow-sm border-l-4 border-blue-500">
-                                <div class="flex items-center gap-3">
-                                    <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <div class="flex items-center gap-3 pb-2 border-b-2 border-slate-200">
+                                <span class="inline-flex items-center gap-2 rounded-xl bg-[#0f172a] text-white px-4 py-1.5 text-base sm:text-lg font-extrabold tracking-wide shadow-sm">
+                                    <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                     </svg>
-                                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(yr)}</h2>
-                                </div>
-                                <span class="inline-flex items-center rounded-full bg-blue-600/30 border border-blue-400/40 px-3 py-1 text-xs sm:text-sm font-bold text-blue-100">
-                                    ${countLabel}
+                                    <span>${escapeHtml(yr)}</span>
                                 </span>
+                                <span class="text-xs sm:text-sm font-semibold text-slate-500">${countLabel}</span>
                             </div>
-                            <div class="${gridOrListClass}">
-                                ${items.map(buildDocumentCardHtml).join("")}
+                            <div class="${layoutClass}">
+                                ${entries.map(renderItem).join("")}
                             </div>
                         </div>
                     `;
                 }).join("");
             } else {
-                documentContainer.className = gridOrListClass;
-                documentContainer.innerHTML = filtered.map(buildDocumentCardHtml).join("");
+                filtered.sort((a, b) => {
+                    if (sortBy === "newest") return getTime(b.doc) - getTime(a.doc);
+                    if (sortBy === "oldest") return getTime(a.doc) - getTime(b.doc);
+                    if (sortBy === "sobNo") {
+                        return getSobNumber(a.doc).localeCompare(getSobNumber(b.doc), undefined, {
+                            numeric: true,
+                            sensitivity: "base"
+                        });
+                    }
+                    if (sortBy === "title") {
+                        return String(a.doc.title || "").localeCompare(String(b.doc.title || ""), undefined, {
+                            sensitivity: "base"
+                        });
+                    }
+                    return 0;
+                });
+
+                documentContainer.className = layoutClass;
+                documentContainer.innerHTML = filtered.map(renderItem).join("");
             }
 
-            // Attach listeners for clicking Category/Sub-Category badges on cards
+            attachDocumentEvents();
+        }
+
+        /**
+         * Wires up click listeners on rendered document cards and category badges.
+         */
+        function attachDocumentEvents() {
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     e.stopPropagation();
                     const cat = btn.getAttribute("data-filter-cat");
-                    const sub = btn.getAttribute("data-filter-sub") || "ALL";
-                    selectFilter(cat, sub);
+                    const sub = btn.getAttribute("data-filter-sub");
+                    activeCategory = cat;
+                    activeSubCategory = sub || "ALL";
+                    renderStats();
+                    renderPrimaryCategories();
+                    renderSubCategories();
+                    renderDocuments();
                 });
             });
 
-            // Attach listeners for "View PDF" buttons
-            documentContainer.querySelectorAll("[data-view-index]").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    openPdfModal(sobList[Number(btn.getAttribute("data-view-index"))]);
-                });
-            });
-
-            // Attach listeners for "Open" links (prevent card click bubbling)
-            documentContainer.querySelectorAll("a[href]").forEach(link => {
-                link.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    if (link.hasAttribute("data-demo-open")) {
-                        e.preventDefault();
-                        openPdfModal(sobList[Number(link.getAttribute("data-demo-open"))]);
-                        showToast("Sample demo entry — add a real PDF link to open it.", "info");
-                    }
-                });
-            });
-
-            // Clicking anywhere else on the card opens the PDF viewer
-            documentContainer.querySelectorAll("[data-card-index]").forEach(card => {
+            documentContainer.querySelectorAll("[data-doc-index]").forEach(card => {
                 card.addEventListener("click", () => {
-                    openPdfModal(sobList[Number(card.getAttribute("data-card-index"))]);
+                    const idx = Number(card.getAttribute("data-doc-index"));
+                    if (!Number.isNaN(idx) && sobList[idx]) {
+                        openPdfModal(sobList[idx]);
+                    }
                 });
             });
         }
 
         /**
-         * Opens the in-page PDF Viewer Modal.
+         * Opens the in-page PDF viewer modal for a given document.
          */
-        function openPdfModal(item) {
-            if (!item) return;
-            const cat = norm(item.category) || "OTHER";
-            const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
-            const resolved = resolvePdfUrl(item.pdfUrl);
-            const sobNum = getSobNumber(item) || "SOB";
+        function openPdfModal(doc) {
+            const cat = getCategory(doc);
+            const sub = getSubCategory(doc);
+            const style = CATEGORY_STYLES[cat];
+            const sobNo = getSobNumber(doc);
+            const formattedDate = formatDate(getIssueDate(doc));
+            const rawUrl = getPdfUrl(doc);
+            const isDemo = !rawUrl || rawUrl.startsWith("DEMO:");
 
-            pdfModalNumber.textContent = sobNum;
-            pdfModalTitle.textContent = item.title || "Untitled Document";
-            pdfModalDate.textContent = formatDate(item.issueDate);
+            pdfModalNumber.textContent = sobNo;
+            pdfModalTitle.textContent = doc.title || "Untitled Instruction";
+            pdfModalDate.textContent = formattedDate;
             pdfModalCatBadge.textContent = cat;
-            pdfModalCatBadge.className = `inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${style.badge}`;
+            pdfModalCatBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border ${style.badge}`;
 
-            if (item.subCategory) {
-                pdfModalSubBadge.textContent = norm(item.subCategory);
+            if (sub) {
+                pdfModalSubBadge.textContent = sub;
                 pdfModalSubBadge.classList.remove("hidden");
+                pdfModalSubBadge.classList.add("inline-flex");
             } else {
                 pdfModalSubBadge.classList.add("hidden");
+                pdfModalSubBadge.classList.remove("inline-flex");
             }
 
-            if (resolved.isDemo) {
-                pdfLoadingSpinner.classList.add("hidden");
+            if (isDemo) {
+                pdfIframe.src = "";
                 pdfIframe.classList.add("hidden");
-                pdfIframe.src = "about:blank";
+                pdfLoadingSpinner.classList.add("hidden");
+                pdfLoadingSpinner.classList.remove("flex");
                 pdfDemoNotice.classList.remove("hidden");
+                pdfDemoNotice.classList.add("flex");
                 pdfModalNewTab.classList.add("hidden");
+                pdfModalNewTab.classList.remove("inline-flex");
 
-                demoSobNum.textContent = sobNum;
-                demoSobCat.textContent = item.subCategory ? `${cat} / ${norm(item.subCategory)}` : cat;
-                demoSobDate.textContent = formatDate(item.issueDate);
-                demoSobDesc.textContent = item.description || "No remarks provided.";
+                demoSobNum.textContent = sobNo;
+                demoSobCat.textContent = sub ? `${cat} / ${sub}` : cat;
+                demoSobDate.textContent = formattedDate;
+                demoSobDesc.textContent = doc.description || "No remarks provided.";
             } else {
                 pdfDemoNotice.classList.add("hidden");
-                pdfLoadingSpinner.classList.remove("hidden");
+                pdfDemoNotice.classList.remove("flex");
                 pdfIframe.classList.remove("hidden");
-                pdfIframe.src = resolved.embedUrl;
+                pdfLoadingSpinner.classList.remove("hidden");
+                pdfLoadingSpinner.classList.add("flex");
                 pdfModalNewTab.classList.remove("hidden");
-                pdfModalNewTab.href = resolved.directUrl;
+                pdfModalNewTab.classList.add("inline-flex");
+
+                pdfIframe.src = getEmbedUrl(rawUrl);
+                pdfModalNewTab.href = getDirectOpenUrl(rawUrl);
             }
 
             pdfModal.classList.remove("hidden");
+            pdfModal.classList.add("flex");
             document.body.classList.add("overflow-hidden");
         }
 
         /**
-         * Closes the PDF Viewer Modal.
+         * Closes the PDF viewer modal and clears the iframe source.
          */
         function closePdfModal() {
             pdfModal.classList.add("hidden");
-            pdfLoadingSpinner.classList.add("hidden");
-            pdfIframe.src = "about:blank";
+            pdfModal.classList.remove("flex");
             document.body.classList.remove("overflow-hidden");
+            pdfIframe.src = "";
+            pdfLoadingSpinner.classList.add("hidden");
+            pdfLoadingSpinner.classList.remove("flex");
         }
 
         /**
-         * Updates the dynamic Sub Category dropdown inside the Admin Code Generator.
+         * Updates the Admin modal Sub-Category dropdown whenever the Category changes.
          */
         function syncAdminSubCategories() {
             const cat = genCategory.value;
             const subs = SUB_CATEGORIES[cat] || [];
 
             if (subs.length === 0) {
-                genSubCategory.innerHTML = `<option value="">None</option>`;
-                genSubCategory.value = "";
+                genSubCategory.innerHTML = `<option value="">None (N/A for OTHER)</option>`;
                 genSubCategory.disabled = true;
-                genSubCategoryGroup.classList.add("opacity-50");
+                genSubCategoryGroup.classList.add("opacity-60");
             } else {
                 genSubCategory.disabled = false;
-                genSubCategoryGroup.classList.remove("opacity-50");
-                genSubCategory.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+                genSubCategoryGroup.classList.remove("opacity-60");
+                genSubCategory.innerHTML = subs
+                    .map(sub => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
+                    .join("");
             }
+
             updateGeneratedCode();
         }
 
         /**
-         * Live-generates the safely escaped JavaScript object snippet.
+         * Builds the ready-to-paste JavaScript object snippet for sobList.
          */
         function updateGeneratedCode() {
-            const cat = genCategory.value || "SAFETY";
-            const sub = (SUB_CATEGORIES[cat] && SUB_CATEGORIES[cat].length > 0) ? (genSubCategory.value || "") : "";
-
+            const category = genCategory.value || "SAFETY";
+            const subCategory = genSubCategory.disabled ? "" : (genSubCategory.value || "");
             const entry = {
-                sobNo: genNumber.value.trim() || "SOB/2026/019",
-                title: genTitle.value.trim() || "Enter Instruction Title Here",
-                category: cat,
-                subCategory: sub,
+                sobNo: genNumber.value.trim() || "SOB/2026/001",
+                title: genTitle.value.trim() || "Instruction Title Here",
+                category,
+                subCategory,
                 issueDate: genDate.value || getTodayIso(),
-                pdfUrl: genUrl.value.trim() || "pdfs/SOB-2026-019.pdf",
+                pdfUrl: genUrl.value.trim() || "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing",
                 description: genDescription.value.trim(),
-                isNew: genIsNew.checked
+                isNew: Boolean(genIsNew.checked)
             };
 
-            const snippet =
-`            {
-                sobNo: ${JSON.stringify(entry.sobNo)},
-                title: ${JSON.stringify(entry.title)},
-                category: ${JSON.stringify(entry.category)},
-                subCategory: ${JSON.stringify(entry.subCategory)},
-                issueDate: ${JSON.stringify(entry.issueDate)},
-                pdfUrl: ${JSON.stringify(entry.pdfUrl)},
-                description: ${JSON.stringify(entry.description)},
-                isNew: ${entry.isNew}
-            },`;
+            const lines = [
+                "            {",
+                `                sobNo: ${JSON.stringify(entry.sobNo)},`,
+                `                title: ${JSON.stringify(entry.title)},`,
+                `                category: ${JSON.stringify(entry.category)},`,
+                `                subCategory: ${JSON.stringify(entry.subCategory)},`,
+                `                issueDate: ${JSON.stringify(entry.issueDate)},`,
+                `                pdfUrl: ${JSON.stringify(entry.pdfUrl)},`,
+                `                description: ${JSON.stringify(entry.description)},`,
+                `                isNew: ${entry.isNew}`,
+                "            },"
+            ];
 
-            generatedCodeBox.textContent = snippet;
+            generatedCodeBox.textContent = lines.join("\n");
         }
 
         /**
-         * Copies the generated code snippet to the clipboard.
-         */
-        function copyGeneratedCode() {
-            try {
-                const text = generatedCodeBox.textContent;
-                const textarea = document.createElement("textarea");
-                textarea.value = text;
-                textarea.setAttribute("readonly", "");
-                textarea.className = "fixed opacity-0 pointer-events-none";
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand("copy");
-                document.body.removeChild(textarea);
-
-                copyCodeBtnText.textContent = "Copied!";
-                copyCodeBtn.classList.replace("bg-blue-600", "bg-emerald-600");
-                copyCodeBtn.classList.replace("hover:bg-blue-700", "hover:bg-emerald-700");
-                showToast("Code copied! Paste it into sobList in index.html.");
-
-                setTimeout(() => {
-                    copyCodeBtnText.textContent = "Copy Code";
-                    copyCodeBtn.classList.replace("bg-emerald-600", "bg-blue-600");
-                    copyCodeBtn.classList.replace("hover:bg-emerald-700", "hover:bg-blue-700");
-                }, 2000);
-            } catch (err) {
-                showToast("Please select and copy the code manually.", "info");
-            }
-        }
-
-        /**
-         * Resets the Admin Code Generator form fields back to their defaults.
+         * Resets the Admin entry code generator form to default values.
          */
         function resetAdminForm() {
             genTitle.value = "";
@@ -1502,41 +1691,42 @@
             genDescription.value = "";
             genIsNew.checked = true;
             syncAdminSubCategories();
-            showToast("Admin form reset.", "info");
+            showToast("Form reset.", "info");
         }
 
         /**
-         * Clears all active search, year, and category filters.
+         * Copies the generated code snippet to the clipboard using execCommand for iframe compatibility.
          */
-        function resetAllFilters() {
-            activeCategory = "ALL";
-            activeSubCategory = "ALL";
-            activeYear = "ALL";
-            yearFilter.value = "ALL";
-            searchQuery = "";
-            searchInput.value = "";
-            clearSearchBtn.classList.add("hidden");
-            sortBy = "yearDesc";
-            sortSelect.value = "yearDesc";
-            renderStats();
-            renderPrimaryCategories();
-            renderSubCategories();
-            renderDocuments();
-        }
+        function copyGeneratedCode() {
+            const text = generatedCodeBox.textContent || "";
+            if (!text) return;
 
-        /**
-         * Switches between Grid and List layout.
-         */
-        function setViewMode(mode) {
-            viewMode = mode;
-            if (mode === "grid") {
-                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer";
-                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
-            } else {
-                listViewBtn.className = "rounded-lg p-2 text-sm font-medium transition bg-white text-slate-900 shadow-sm cursor-pointer";
-                gridViewBtn.className = "rounded-lg p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer";
+            try {
+                const tempTextarea = document.createElement("textarea");
+                tempTextarea.value = text;
+                tempTextarea.setAttribute("readonly", "");
+                tempTextarea.style.position = "fixed";
+                tempTextarea.style.opacity = "0";
+                tempTextarea.style.pointerEvents = "none";
+                document.body.appendChild(tempTextarea);
+                tempTextarea.focus();
+                tempTextarea.select();
+                const copied = document.execCommand("copy");
+                document.body.removeChild(tempTextarea);
+
+                if (copied) {
+                    copyCodeBtnText.textContent = "Copied!";
+                    showToast("Entry code copied! Paste it into sobList on GitHub.", "success");
+                    setTimeout(() => {
+                        copyCodeBtnText.textContent = "Copy Code";
+                    }, 2000);
+                } else {
+                    showToast("Could not copy automatically. Please select and copy the code manually.", "error");
+                }
+            } catch (err) {
+                console.error("Copy failed:", err);
+                showToast("Copy failed. Please select and press Ctrl+C manually.", "error");
             }
-            renderDocuments();
         }
 
         /**
@@ -1546,6 +1736,12 @@
             try {
                 document.getElementById("currentYear").textContent = new Date().getFullYear();
                 genDate.value = getTodayIso();
+
+                // Enable Admin buttons only if opened with ?admin=true, ?admin=1, or #admin
+                const urlParams = new URLSearchParams(window.location.search);
+                const adminParam = (urlParams.get("admin") || "").toLowerCase();
+                const openInAdmin = adminParam === "true" || adminParam === "1" || window.location.hash.toLowerCase() === "#admin";
+                setAdminMode(openInAdmin, false);
 
                 // Initial renders
                 renderStats();
@@ -1624,6 +1820,15 @@
 
                 resetAdminFormBtn.addEventListener("click", resetAdminForm);
                 copyCodeBtn.addEventListener("click", copyGeneratedCode);
+                if (hideAdminBtn) {
+                    hideAdminBtn.addEventListener("click", () => setAdminMode(false, true));
+                }
+                if (adminSecretLogo) {
+                    adminSecretLogo.addEventListener("click", handleSecretAdminTap);
+                }
+                if (adminSecretFooter) {
+                    adminSecretFooter.addEventListener("click", handleSecretAdminTap);
+                }
 
                 // Escape key closes open modals
                 document.addEventListener("keydown", (e) => {
