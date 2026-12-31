@@ -965,6 +965,7 @@
 
         const CATEGORY_STYLES = {
             SAFETY: {
+                sectionBg: "bg-emerald-50/80 border-emerald-200/80",
                 badge: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
                 dot: "bg-rose-500",
                 cardBorder: "border-t-emerald-500",
@@ -979,6 +980,7 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-400"
             },
             TECHNICAL: {
+                sectionBg: "bg-violet-50/80 border-violet-200/80",
                 badge: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
                 dot: "bg-blue-500",
                 cardBorder: "border-t-violet-500",
@@ -993,6 +995,7 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-violet-50 hover:text-violet-800 hover:border-violet-400"
             },
             OTHER: {
+                sectionBg: "bg-amber-50/80 border-amber-200/80",
                 badge: "bg-amber-100 text-amber-900 border-amber-200 hover:bg-amber-200",
                 dot: "bg-amber-500",
                 cardBorder: "border-t-amber-500",
@@ -1007,6 +1010,7 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-amber-50"
             },
             DOCUMENTS: {
+                sectionBg: "bg-teal-50/80 border-teal-200/80",
                 badge: "bg-teal-100 text-teal-800 border-teal-200 hover:bg-teal-200",
                 dot: "bg-teal-500",
                 cardBorder: "border-t-teal-500",
@@ -1933,7 +1937,7 @@
 
             if (showLatest3PerCategory) {
                 const categoriesToShow = ["SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
-                documentContainer.className = "space-y-7 sm:space-y-8";
+                documentContainer.className = "space-y-6 sm:space-y-7";
                 documentContainer.innerHTML = categoriesToShow.map(cat => {
                     const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
                     const catEntries = filtered
@@ -1958,8 +1962,8 @@
                     if (catEntries.length === 0) return "";
 
                     return `
-                        <div class="space-y-3.5 sm:space-y-4">
-                            <div class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200">
+                        <section class="rounded-2xl border ${style.sectionBg} p-4 sm:p-5 space-y-3.5 sm:space-y-4 shadow-xs">
+                            <div class="flex items-center justify-between gap-3 pb-2 border-b border-black/10">
                                 <span class="inline-flex items-center gap-2 rounded-full bg-[#0b3c9c] text-white px-3.5 sm:px-4 py-1 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
                                     <span class="w-2 h-2 rounded-full ${style.dot}"></span>
                                     <span>${escapeHtml(cat)}</span>
@@ -1975,7 +1979,7 @@
                             <div class="${layoutClass}">
                                 ${catEntries.map(renderItem).join("")}
                             </div>
-                        </div>
+                        </section>
                     `;
                 }).join("");
 
