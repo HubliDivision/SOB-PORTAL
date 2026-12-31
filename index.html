@@ -72,7 +72,6 @@
                     <div>
                         <p class="text-sm font-extrabold tracking-tight leading-tight text-white">Indian Railways</p>
                         <p class="text-[11px] text-blue-200 font-medium mt-0.5">Hubballi Division (UBL)</p>
-                        <p class="text-[11px] text-blue-200 font-medium mt-0.5">South Western Railway</p>
                     </div>
                 </div>
             </div>
@@ -137,7 +136,7 @@
         <div class="p-5 border-t border-white/10">
             <div class="relative overflow-hidden rounded-xl bg-white/5 border border-white/10 p-3.5">
                 <p class="text-xs font-bold italic text-blue-100 leading-snug">
-                    Safety first, last....<br>and all the time...
+                    Safe Railways...<br>Stronger India...
                 </p>
                 <div class="mt-2.5 h-1.5 w-full rounded-full flex overflow-hidden">
                     <div class="w-1/3 bg-[#FF9933]"></div>
@@ -169,7 +168,7 @@
                             SOB &amp; Instruction Portal
                         </h1>
                         <p class="text-xs sm:text-sm text-blue-100 mt-0.5 font-medium">
-                            SOB, Safety Circulars ,Technical &amp; Other Instructions
+                            Standing Order Books, Safety Circulars &amp; Technical Instructions
                         </p>
                     </div>
 
@@ -297,7 +296,7 @@
                                 <option value="title">Title (A–Z)</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
-                                <svg class="h-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </div>
@@ -1401,7 +1400,7 @@
                     active: "ring-4 ring-white/60 scale-[1.02]",
                     labelColor: "text-blue-50",
                     isActive: onlyNew,
-                    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>`
+                    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`
                 },
                 {
                     key: "SAFETY",
@@ -1790,6 +1789,8 @@
             if (!isScriptConfigured() || isLoading || hasError) return;
 
             const query = searchQuery.trim().toLowerCase();
+            const isHomePage = !onlyNew && activeCategory === "ALL" && activeSubCategory === "ALL" && activeYear === "ALL" && query.length === 0;
+            const showLatest3PerCategory = (isHomePage || onlyNew) && activeSubCategory === "ALL" && activeYear === "ALL" && query.length === 0;
 
             const filtered = sobList
                 .map((doc, index) => ({ doc, index }))
@@ -1824,12 +1825,14 @@
 
             if (total === 0) {
                 resultsCount.textContent = "No instructions available yet";
-            } else if (onlyNew) {
-                resultsCount.textContent = `Showing latest 3 New Instructions per category (${shown} total new)`;
-            } else if (activeCategory !== "ALL") {
-                resultsCount.textContent = `Showing latest 3 in ${activeCategory} (${shown} total)`;
+            } else if (onlyNew && showLatest3PerCategory) {
+                resultsCount.textContent = "Showing latest 3 new instructions in each category";
+            } else if (isHomePage) {
+                resultsCount.textContent = "Showing latest 3 instructions in each category";
             } else {
-                resultsCount.textContent = `Showing latest 3 instructions in each category (${shown} total)`;
+                resultsCount.textContent = shown === total
+                    ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
+                    : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
             }
 
             hideAllViewStates();
@@ -1864,41 +1867,119 @@
             const renderItem = ({ doc, index }) =>
                 viewMode === "grid" ? createCardHtml(doc, index) : createListRowHtml(doc, index);
 
-            // Group by category and show ONLY the latest 3 instructions in each category
-            const categoryOrder = ["SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
-            const catGroups = new Map();
+            if (showLatest3PerCategory) {
+                const categoriesToShow = ["SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
+                documentContainer.className = "space-y-8";
+                documentContainer.innerHTML = categoriesToShow.map(cat => {
+                    const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
+                    const catEntries = filtered
+                        .filter(entry => entry.doc.category === cat)
+                        .sort((a, b) => {
+                            if (sortBy === "yearAsc" || sortBy === "oldest") return getTime(a.doc) - getTime(b.doc);
+                            if (sortBy === "sobNo") {
+                                return (a.doc.sobNo || "").localeCompare(b.doc.sobNo || "", undefined, {
+                                    numeric: true,
+                                    sensitivity: "base"
+                                });
+                            }
+                            if (sortBy === "title") {
+                                return (a.doc.title || "").localeCompare(b.doc.title || "", undefined, {
+                                    sensitivity: "base"
+                                });
+                            }
+                            return getTime(b.doc) - getTime(a.doc);
+                        })
+                        .slice(0, 3);
 
-            categoryOrder.forEach(cat => {
-                const items = filtered
-                    .filter(entry => entry.doc.category === cat)
-                    .sort((a, b) => getTime(b.doc) - getTime(a.doc));
-                if (items.length > 0) {
-                    catGroups.set(cat, items);
-                }
-            });
+                    if (catEntries.length === 0) return "";
 
-            documentContainer.className = "space-y-8";
-            documentContainer.innerHTML = Array.from(catGroups.entries()).map(([cat, entries]) => {
-                const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
-                const latestThree = entries.slice(0, 3);
-                const countLabel = entries.length > 3
-                    ? `Latest 3 of ${entries.length}`
-                    : `${entries.length} Instruction${entries.length === 1 ? "" : "s"}`;
-
-                return `
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200">
-                            <span class="inline-flex items-center gap-2 rounded-full ${style.statClass} text-white px-4 py-1 text-sm font-extrabold tracking-wide shadow-sm">
-                                <span>${escapeHtml(cat)}</span>
-                            </span>
-                            <span class="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600 shadow-sm">${countLabel}</span>
+                    return `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200">
+                                <span class="inline-flex items-center gap-2 rounded-full bg-[#0b3c9c] text-white px-4 py-1 text-sm font-extrabold tracking-wide shadow-sm">
+                                    <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+                                    <span>${escapeHtml(cat)}</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    data-filter-cat="${escapeHtml(cat)}"
+                                    class="rounded-full bg-white hover:bg-blue-50 border border-slate-200 px-3 py-1 text-xs font-bold text-slate-700 hover:text-blue-700 shadow-sm transition cursor-pointer"
+                                >
+                                    View all &rarr;
+                                </button>
+                            </div>
+                            <div class="${layoutClass}">
+                                ${catEntries.map(renderItem).join("")}
+                            </div>
                         </div>
-                        <div class="${layoutClass}">
-                            ${latestThree.map(renderItem).join("")}
+                    `;
+                }).join("");
+
+                attachDocumentEvents();
+                return;
+            }
+
+            if (sortBy === "yearDesc" || sortBy === "yearAsc") {
+                const ascending = sortBy === "yearAsc";
+                const groups = new Map();
+
+                filtered.forEach(entry => {
+                    const yr = getYearFromDate(entry.doc.issueDate) || "Undated";
+                    if (!groups.has(yr)) groups.set(yr, []);
+                    groups.get(yr).push(entry);
+                });
+
+                const sortedYears = Array.from(groups.keys()).sort((a, b) => {
+                    if (a === "Undated") return 1;
+                    if (b === "Undated") return -1;
+                    return ascending ? a.localeCompare(b) : b.localeCompare(a);
+                });
+
+                documentContainer.className = "space-y-8";
+                documentContainer.innerHTML = sortedYears.map(yr => {
+                    const entries = groups.get(yr).sort((a, b) =>
+                        ascending ? getTime(a.doc) - getTime(b.doc) : getTime(b.doc) - getTime(a.doc)
+                    );
+                    const countLabel = `${entries.length} Instruction${entries.length === 1 ? "" : "s"}`;
+
+                    return `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200">
+                                <span class="inline-flex items-center gap-2 rounded-full bg-[#0b3c9c] text-white px-4 py-1 text-sm font-extrabold tracking-wide shadow-sm">
+                                    <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>${escapeHtml(yr)}</span>
+                                </span>
+                                <span class="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600 shadow-sm">${countLabel}</span>
+                            </div>
+                            <div class="${layoutClass}">
+                                ${entries.map(renderItem).join("")}
+                            </div>
                         </div>
-                    </div>
-                `;
-            }).join("");
+                    `;
+                }).join("");
+            } else {
+                filtered.sort((a, b) => {
+                    if (sortBy === "newest") return getTime(b.doc) - getTime(a.doc);
+                    if (sortBy === "oldest") return getTime(a.doc) - getTime(b.doc);
+                    if (sortBy === "sobNo") {
+                        return (a.doc.sobNo || "").localeCompare(b.doc.sobNo || "", undefined, {
+                            numeric: true,
+                            sensitivity: "base"
+                        });
+                    }
+                    if (sortBy === "title") {
+                        return (a.doc.title || "").localeCompare(b.doc.title || "", undefined, {
+                            sensitivity: "base"
+                        });
+                    }
+                    return 0;
+                });
+
+                documentContainer.className = layoutClass;
+                documentContainer.innerHTML = filtered.map(renderItem).join("");
+            }
 
             attachDocumentEvents();
         }
