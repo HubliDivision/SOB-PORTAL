@@ -513,6 +513,7 @@
                                     <option value="SAFETY">SAFETY</option>
                                     <option value="TECHNICAL">TECHNICAL</option>
                                     <option value="OTHER">OTHER</option>
+                                    <option value="DOCUMENTS">DOCUMENTS</option>
                                 </select>
                             </div>
 
@@ -773,12 +774,13 @@
         /* =====================================================================
            CATEGORY & THEME CONFIGURATION
            ===================================================================== */
-        const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER"];
+        const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
 
         const SUB_CATEGORIES = {
             SAFETY: ["SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"],
             TECHNICAL: ["G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"],
-            OTHER: []
+            OTHER: [],
+            DOCUMENTS: ["WTT", "SIGNAL BOOKLET", "YARD DIAGRAM", "OTHER DOCUMENT"]
         };
 
         const CATEGORY_STYLES = {
@@ -814,6 +816,17 @@
                 pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300",
                 subActive: "bg-slate-800 text-white border-slate-900 shadow-md",
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-slate-100"
+            },
+            DOCUMENTS: {
+                badge: "bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200",
+                dot: "bg-emerald-500",
+                statBorder: "border-emerald-400/40",
+                statActive: "ring-2 ring-emerald-400 bg-emerald-500/20",
+                statLabel: "text-emerald-200",
+                pillActive: "bg-emerald-600 text-white border-emerald-600 shadow-sm",
+                pillIdle: "bg-white text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200",
+                subActive: "bg-emerald-600 text-white border-emerald-700 shadow-md",
+                subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-400"
             }
         };
 
@@ -1191,12 +1204,11 @@
                 SAFETY: 0,
                 TECHNICAL: 0,
                 OTHER: 0,
-                NEW: 0
+                DOCUMENTS: 0
             };
 
             sobList.forEach(doc => {
                 if (counts[doc.category] !== undefined) counts[doc.category] += 1;
-                if (isDocumentNew(doc)) counts.NEW += 1;
             });
 
             const cards = [
@@ -1233,12 +1245,12 @@
                     isActive: !onlyNew && activeCategory === "OTHER"
                 },
                 {
-                    key: "NEW",
-                    label: "NEW (LAST 15 DAYS)",
-                    border: "border-emerald-400/40",
-                    active: "ring-2 ring-emerald-400 bg-emerald-500/20",
-                    labelColor: "text-emerald-200",
-                    isActive: onlyNew
+                    key: "DOCUMENTS",
+                    label: "DOCUMENTS",
+                    border: CATEGORY_STYLES.DOCUMENTS.statBorder,
+                    active: CATEGORY_STYLES.DOCUMENTS.statActive,
+                    labelColor: CATEGORY_STYLES.DOCUMENTS.statLabel,
+                    isActive: !onlyNew && activeCategory === "DOCUMENTS"
                 }
             ];
 
@@ -1256,15 +1268,9 @@
             statsBar.querySelectorAll("[data-stat-key]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const key = btn.getAttribute("data-stat-key");
-                    if (key === "NEW") {
-                        onlyNew = true;
-                        activeCategory = "ALL";
-                        activeSubCategory = "ALL";
-                    } else {
-                        onlyNew = false;
-                        activeCategory = key;
-                        activeSubCategory = "ALL";
-                    }
+                    onlyNew = false;
+                    activeCategory = key;
+                    activeSubCategory = "ALL";
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
