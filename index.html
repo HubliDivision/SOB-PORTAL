@@ -5,15 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>SOB &amp; Instruction Portal</title>
 
-    <!-- Load "Inter" font from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Load Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind Theme Configuration -->
     <script>
         tailwind.config = {
             theme: {
@@ -26,65 +22,26 @@
         };
     </script>
     <style>
-        .hero-banner {
-            background: linear-gradient(110deg, #0b3c9c 0%, #1d5ed8 55%, #0ea5e9 100%);
-        }
-        .sidebar-bg {
-            background: linear-gradient(180deg, #082356 0%, #0b2d6d 60%, #071e49 100%);
-        }
-        .kpi-all {
-            background: linear-gradient(135deg, #0d6efd 0%, #0842a0 100%);
-        }
-        .kpi-safety {
-            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
-        }
-        .kpi-technical {
-            background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%);
-        }
-        .kpi-other {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        }
-        .kpi-documents {
-            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .hero-banner { background: linear-gradient(110deg, #0b3c9c 0%, #1d5ed8 55%, #0ea5e9 100%); }
+        .sidebar-bg { background: linear-gradient(180deg, #082356 0%, #0b2d6d 60%, #071e49 100%); }
+        .kpi-all { background: linear-gradient(135deg, #0d6efd 0%, #0842a0 100%); }
+        .kpi-safety { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+        .kpi-technical { background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%); }
+        .kpi-other { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .kpi-documents { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-[#eef3f9] text-slate-800 font-sans min-h-screen flex antialiased selection:bg-blue-200 selection:text-slate-900 overflow-x-hidden">
 
-    <!-- =================================================================== -->
-    <!-- MOBILE DRAWER BACKDROP                                              -->
-    <!-- =================================================================== -->
-    <div
-        id="mobileDrawerBackdrop"
-        class="hidden fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-xs lg:hidden"
-        aria-hidden="true"
-    ></div>
+    <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-xs lg:hidden" aria-hidden="true"></div>
 
-    <!-- =================================================================== -->
-    <!-- LEFT NAVIGATION SIDEBAR (DESKTOP + MOBILE SLIDE-OUT DRAWER)         -->
-    <!-- =================================================================== -->
-    <aside
-        id="mobileDrawer"
-        class="fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] sidebar-bg text-white flex flex-col justify-between shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out lg:translate-x-0 lg:static lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:shadow-xl lg:z-20"
-        aria-label="Portal Navigation"
-    >
+    <aside id="mobileDrawer" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] sidebar-bg text-white flex flex-col justify-between shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out lg:translate-x-0 lg:static lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:shadow-xl lg:z-20" aria-label="Portal Navigation">
         <div class="overflow-y-auto">
-            <!-- Brand / Secret Admin Trigger -->
             <div class="px-5 pt-5 pb-4 border-b border-white/10 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 min-w-0">
-                    <!-- Document Icon (Secret: click/tap 5 times within 2s to toggle Admin Mode) -->
-                    <div
-                        id="adminSecretLogo"
-                        class="w-11 h-11 rounded-full bg-white/10 border-2 border-white/30 flex items-center justify-center shrink-0 shadow-inner select-none cursor-pointer hover:bg-white/20 transition"
-                        title="Indian Railways - Hubballi Division"
-                    >
+                    <div id="adminSecretLogo" class="w-11 h-11 rounded-full bg-white/10 border-2 border-white/30 flex items-center justify-center shrink-0 shadow-inner select-none cursor-pointer hover:bg-white/20 transition" title="Indian Railways - Hubballi Division">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
@@ -94,90 +51,34 @@
                         <p class="text-[11px] text-blue-200 font-medium mt-0.5 truncate">Hubballi Division (UBL)</p>
                     </div>
                 </div>
-                <button
-                    id="closeMobileDrawerBtn"
-                    type="button"
-                    aria-label="Close navigation menu"
-                    class="lg:hidden rounded-lg bg-white/10 hover:bg-white/20 p-2 text-blue-100 hover:text-white transition cursor-pointer shrink-0"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <button id="closeMobileDrawerBtn" type="button" aria-label="Close navigation menu" class="lg:hidden rounded-lg bg-white/10 hover:bg-white/20 p-2 text-blue-100 hover:text-white transition cursor-pointer shrink-0">✕</button>
             </div>
 
-            <!-- Sidebar Quick Navigation -->
             <nav class="px-3 py-4 space-y-1.5 text-sm font-semibold">
-                <button
-                    type="button"
-                    data-sidebar-page="dashboard"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-                    </svg>
+                <button type="button" data-sidebar-page="dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]">
                     <span>Dashboard</span>
                 </button>
-                <button
-                    type="button"
-                    data-sidebar-page="all"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
+                <button type="button" data-sidebar-page="all" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]">
                     <span>All Instructions</span>
                 </button>
-                <button
-                    type="button"
-                    data-sidebar-cat="SAFETY"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
+                <button type="button" data-sidebar-cat="SAFETY" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]">
                     <span>Safety Circulars</span>
                 </button>
-                <button
-                    type="button"
-                    data-sidebar-cat="TECHNICAL"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
+                <button type="button" data-sidebar-cat="TECHNICAL" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]">
                     <span>Technical Instructions</span>
                 </button>
-                <button
-                    type="button"
-                    data-sidebar-cat="DOCUMENTS"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path>
-                    </svg>
+                <button type="button" data-sidebar-cat="DOCUMENTS" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]">
                     <span>Documents</span>
                 </button>
-                <button
-                    type="button"
-                    data-sidebar-cat="OTHER"
-                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
-                >
-                    <svg class="w-4 h-4 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                    </svg>
+                <button type="button" data-sidebar-cat="OTHER" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]">
                     <span>Other Instructions</span>
                 </button>
             </nav>
         </div>
 
-        <!-- Sidebar Bottom Decorative Footer -->
         <div class="p-4 sm:p-5 border-t border-white/10">
             <div class="relative overflow-hidden rounded-xl bg-white/5 border border-white/10 p-3.5">
-                <p class="text-xs font-bold italic text-blue-100 leading-snug">
-                    Safe Railways...<br>Stronger India...
-                </p>
+                <p class="text-xs font-bold italic text-blue-100 leading-snug">Safe Railways...<br>Stronger India...</p>
                 <div class="mt-2.5 h-1.5 w-full rounded-full flex overflow-hidden">
                     <div class="w-1/3 bg-[#FF9933]"></div>
                     <div class="w-1/3 bg-white"></div>
@@ -187,14 +88,7 @@
         </div>
     </aside>
 
-    <!-- =================================================================== -->
-    <!-- RIGHT MAIN WRAPPER                                                  -->
-    <!-- =================================================================== -->
     <div class="flex-1 flex flex-col min-w-0">
-
-        <!-- =============================================================== -->
-        <!-- TOP HERO HEADER & 5 SUMMARY STAT CARDS                          -->
-        <!-- =============================================================== -->
         <header class="hero-banner text-white shadow-lg relative overflow-hidden">
             <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/10 blur-2xl"></div>
             <div class="pointer-events-none absolute right-20 bottom-0 w-64 h-64 rounded-full bg-sky-300/10 blur-2xl"></div>
@@ -202,46 +96,22 @@
             <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 relative z-10">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
                     <div class="flex items-start sm:items-center gap-3">
-                        <button
-                            id="openMobileDrawerBtn"
-                            type="button"
-                            aria-label="Open navigation menu"
-                            class="lg:hidden rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 p-2.5 text-white transition cursor-pointer shrink-0 mt-0.5 sm:mt-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                        >
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
+                        <button id="openMobileDrawerBtn" type="button" aria-label="Open navigation menu" class="lg:hidden rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 p-2.5 text-white transition cursor-pointer shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center">☰</button>
                         <div class="min-w-0">
-                            <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm leading-tight">
-                                SOB &amp; Instruction Portal
-                            </h1>
-                            <p class="text-[11px] sm:text-sm text-blue-100 mt-0.5 font-medium leading-snug">
-                                Standing Order Books, Safety Circulars &amp; Technical Instructions
-                            </p>
+                            <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm leading-tight">SOB &amp; Instruction Portal</h1>
+                            <p class="text-[11px] sm:text-sm text-blue-100 mt-0.5 font-medium leading-snug">Standing Order Books, Safety Circulars &amp; Technical Instructions</p>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 self-start sm:self-center w-full sm:w-auto">
                         <div class="relative">
                             <label for="headerYearFilter" class="sr-only">Select year for KPI counts</label>
-                            <select
-                                id="headerYearFilter"
-                                class="appearance-none rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 py-2 pl-3.5 pr-8 text-xs font-bold text-white backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-white/60 transition cursor-pointer min-h-[40px]"
-                            >
+                            <select id="headerYearFilter" class="appearance-none rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 py-2 pl-3.5 pr-8 text-xs font-bold text-white backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-white/60 transition cursor-pointer min-h-[40px]">
                                 <option value="ALL" class="text-slate-900">All Years</option>
                             </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-blue-100">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </div>
                         </div>
 
                         <div class="hidden md:flex items-center gap-2 rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 backdrop-blur-sm text-xs">
-                            <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
                             <div class="leading-tight">
                                 <p id="liveDateText" class="font-bold text-white">--</p>
                                 <p id="liveTimeText" class="text-[10px] text-blue-200">--</p>
@@ -249,37 +119,10 @@
                         </div>
 
                         <div id="headerAdminWrap" class="hidden flex-wrap items-center gap-2 w-full sm:w-auto">
-                            <button
-                                type="button"
-                                data-open-admin
-                                data-admin-tab="highlights"
-                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 border border-amber-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]"
-                            >
-                                <span>Edit Highlights</span>
-                            </button>
-                            <button
-                                type="button"
-                                data-open-admin
-                                data-admin-tab="add"
-                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 border border-emerald-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]"
-                            >
-                                <span>Admin: Add Entry</span>
-                            </button>
-                            <button
-                                type="button"
-                                data-open-admin
-                                data-admin-tab="manage"
-                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-500/80 hover:bg-rose-600 border border-rose-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]"
-                            >
-                                <span>Manage / Edit / Delete</span>
-                            </button>
-                            <button
-                                id="hideAdminBtn"
-                                type="button"
-                                class="inline-flex items-center justify-center gap-1 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-2.5 text-xs font-medium text-white transition cursor-pointer min-h-[40px]"
-                            >
-                                <span>Hide</span>
-                            </button>
+                            <button type="button" data-open-admin data-admin-tab="highlights" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 border border-amber-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]">Edit Highlights</button>
+                            <button type="button" data-open-admin data-admin-tab="add" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 border border-emerald-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]">Admin: Add Entry</button>
+                            <button type="button" data-open-admin data-admin-tab="manage" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-500/80 hover:bg-rose-600 border border-rose-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]">Manage / Edit / Delete</button>
+                            <button id="hideAdminBtn" type="button" class="inline-flex items-center justify-center gap-1 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-2.5 text-xs font-medium text-white transition cursor-pointer min-h-[40px]">Hide</button>
                         </div>
                     </div>
                 </div>
@@ -288,12 +131,7 @@
             </div>
         </header>
 
-        <!-- =============================================================== -->
-        <!-- MAIN CONTENT AREA                                               -->
-        <!-- =============================================================== -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
-
-            <!-- UPPER DASHBOARD HIGHLIGHTS STRIP -->
             <section id="highlightsStrip" class="mb-5 sm:mb-6 grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4" aria-label="Key operational highlights">
                 <div class="bg-white rounded-2xl border border-blue-200 border-l-4 border-l-blue-700 p-4 shadow-sm flex flex-col justify-between">
                     <div>
@@ -306,9 +144,7 @@
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
                         <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Auto-synced / Admin</span>
-                        <button id="highlightSobSearchBtn" type="button" class="text-xs font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer">
-                            Find SOB &rarr;
-                        </button>
+                        <button id="highlightSobSearchBtn" type="button" class="text-xs font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer">Find SOB &rarr;</button>
                     </div>
                 </div>
 
@@ -322,13 +158,8 @@
                         <p id="highlightDriveNote" class="text-xs text-slate-600 mt-1 line-clamp-2">Enable Admin mode to enter the current safety drive.</p>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            Active Focus
-                        </span>
-                        <button type="button" data-open-admin data-admin-tab="highlights" class="hidden data-admin-highlight-edit text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer">
-                            Edit
-                        </button>
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Active Focus</span>
+                        <button type="button" data-open-admin data-admin-tab="highlights" class="hidden data-admin-highlight-edit text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer">Edit</button>
                     </div>
                 </div>
 
@@ -343,133 +174,88 @@
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
                         <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Operational Notice</span>
-                        <button id="highlightMemoSearchBtn" type="button" class="text-xs font-bold text-amber-700 hover:text-amber-900 hover:underline cursor-pointer">
-                            Search Memo &rarr;
-                        </button>
+                        <button id="highlightMemoSearchBtn" type="button" class="text-xs font-bold text-amber-700 hover:text-amber-900 hover:underline cursor-pointer">Search Memo &rarr;</button>
                     </div>
                 </div>
             </section>
 
-            <!-- FILTER TOOLBAR -->
             <section id="filterToolbar" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 mb-5 sm:mb-6" aria-label="Search and filter instructions">
                 <div class="flex flex-col lg:flex-row gap-2.5 sm:gap-3 lg:items-center lg:justify-between">
                     <div class="relative flex-1">
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 sm:pl-4">
-                            <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
-                        </div>
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Search by SOB no., title, category, or sub-category..."
-                            class="block w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 sm:pl-11 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition min-h-[44px]"
-                        >
-                        <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 items-center pr-3.5 text-slate-400 hover:text-slate-700 transition cursor-pointer">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
+                        <input type="text" id="searchInput" placeholder="Search by SOB no., title, category, or sub-category..." class="block w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-4 pr-10 text-sm text-slate-900 min-h-[44px]">
+                        <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 items-center pr-3.5 text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
                     </div>
-
                     <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-                        <div class="relative flex-1 sm:flex-initial min-w-[115px]">
-                            <select id="yearFilter" class="w-full sm:w-auto appearance-none rounded-full border border-slate-200 bg-slate-50 hover:bg-white py-2.5 pl-3.5 sm:pl-4 pr-8 sm:pr-9 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[42px]">
-                                <option value="ALL">All Years</option>
-                            </select>
-                        </div>
-
-                        <div class="relative flex-1 sm:flex-initial min-w-[155px]">
-                            <select id="sortSelect" class="w-full sm:w-auto appearance-none rounded-full border border-slate-200 bg-slate-50 hover:bg-white py-2.5 pl-3.5 sm:pl-4 pr-8 sm:pr-9 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[42px]">
-                                <option value="yearDesc">Year-Wise (Newest First)</option>
-                                <option value="yearAsc">Year-Wise (Oldest First)</option>
-                                <option value="newest">Newest First</option>
-                                <option value="oldest">Oldest First</option>
-                                <option value="sobNo">SOB Number</option>
-                                <option value="title">Title (A–Z)</option>
-                            </select>
-                        </div>
-
+                        <select id="yearFilter" class="rounded-full border border-slate-200 bg-slate-50 py-2.5 px-4 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[42px]"><option value="ALL">All Years</option></select>
+                        <select id="sortSelect" class="rounded-full border border-slate-200 bg-slate-50 py-2.5 px-4 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[42px]">
+                            <option value="yearDesc">Year-Wise (Newest First)</option>
+                            <option value="yearAsc">Year-Wise (Oldest First)</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
                         <div class="inline-flex rounded-full border border-slate-200 bg-slate-100 p-1 min-h-[42px] items-center">
-                            <button id="gridViewBtn" type="button" title="Grid View" class="rounded-full p-2 text-sm font-medium transition bg-blue-600 text-white shadow-sm cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
-                                </svg>
-                            </button>
-                            <button id="listViewBtn" type="button" title="List View" class="rounded-full p-2 text-sm font-medium transition text-slate-500 hover:text-slate-900 cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-                                </svg>
-                            </button>
+                            <button id="gridViewBtn" type="button" class="rounded-full p-2 text-xs font-bold bg-blue-600 text-white cursor-pointer">Grid</button>
+                            <button id="listViewBtn" type="button" class="rounded-full p-2 text-xs font-bold text-slate-500 cursor-pointer">List</button>
                         </div>
-
-                        <button id="refreshBtn" type="button" title="Refresh live data" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 transition cursor-pointer disabled:opacity-60 min-h-[42px]">
-                            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            <span class="hidden sm:inline">Refresh</span>
+                        <button id="refreshBtn" type="button" class="rounded-full border border-slate-200 bg-slate-50 hover:bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[42px]">
+                            <span id="refreshIcon" class="inline-block">↻</span> Refresh
                         </button>
                     </div>
                 </div>
-
-                <div class="hidden mt-4 pt-4 border-t border-slate-100">
-                    <div id="primaryCategoryBar" class="flex flex-wrap items-center gap-2" role="tablist"></div>
-                </div>
-
+                <div class="hidden"><div id="primaryCategoryBar"></div></div>
                 <div id="subCategoryWrapper" class="hidden mt-3.5 pt-3.5 border-t border-slate-200">
                     <p id="subCategoryLabel" class="text-xs sm:text-[1.05rem] font-extrabold uppercase tracking-wider text-slate-700 mb-2.5"></p>
-                    <div id="subCategoryBar" class="flex flex-wrap items-center gap-2" role="tablist"></div>
+                    <div id="subCategoryBar" class="flex flex-wrap items-center gap-2"></div>
                 </div>
             </section>
 
-            <!-- Results Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-1 h-5 rounded-full bg-blue-700 inline-block shrink-0"></span>
                     <p id="resultsCount" class="text-xs sm:text-base font-bold text-slate-800 truncate">Initializing portal...</p>
                 </div>
-                <button id="clearFiltersBtn" type="button" class="hidden items-center gap-1 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 text-xs font-semibold text-blue-700 transition cursor-pointer min-h-[34px]">
-                    <span>Back to Dashboard</span>
-                </button>
+                <button id="clearFiltersBtn" type="button" class="hidden items-center gap-1 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 text-xs font-semibold text-blue-700 cursor-pointer min-h-[34px]">Back to Dashboard</button>
             </div>
 
-            <section id="setupBanner" class="hidden bg-white rounded-2xl border-2 border-dashed border-blue-300 p-6 sm:p-10 text-center my-6 shadow-sm">
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Connect Your Google Apps Script Backend</h2>
-            </section>
-
-            <section id="loadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 sm:p-12 text-center my-6">
-                <div class="w-11 h-11 mx-auto rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin mb-4"></div>
-                <p class="text-sm font-semibold text-slate-700">Loading live instructions...</p>
-            </section>
-
-            <section id="errorState" class="hidden bg-white rounded-2xl border border-rose-200 p-8 sm:p-10 text-center my-6">
-                <h3 class="text-lg font-bold text-slate-900">Unable to load instructions</h3>
-                <p id="errorStateMessage" class="text-sm text-slate-600 mt-1"></p>
-                <button id="retryFetchBtn" type="button" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0b3c9c] hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer min-h-[44px]">Retry</button>
-            </section>
-
-            <section id="documentContainer" class="hidden" aria-label="List of SOB instructions"></section>
-
-            <section id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center my-6">
-                <h3 id="emptyStateTitle" class="text-lg font-bold text-slate-800">No instructions available yet</h3>
-                <p id="emptyStateDesc" class="text-sm text-slate-500 mt-1"></p>
-                <button id="emptyClearBtn" type="button" class="hidden mt-5 items-center gap-2 rounded-xl bg-[#0b3c9c] hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer min-h-[44px]">Back to Dashboard</button>
-            </section>
+            <section id="setupBanner" class="hidden bg-white rounded-2xl border-2 border-dashed border-blue-300 p-8 text-center my-6"><h2 class="text-lg font-extrabold">Connect Google Apps Script</h2></section>
+            <section id="loadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center my-6"><div class="w-10 h-10 mx-auto rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin mb-3"></div><p class="text-sm font-semibold">Loading live instructions...</p></section>
+            <section id="errorState" class="hidden bg-white rounded-2xl border border-rose-200 p-8 text-center my-6"><h3 class="text-lg font-bold">Unable to load instructions</h3><p id="errorStateMessage" class="text-sm text-slate-600 mt-1"></p><button id="retryFetchBtn" type="button" class="mt-4 rounded-xl bg-[#0b3c9c] text-white px-5 py-2.5 text-sm font-semibold cursor-pointer">Retry</button></section>
+            <section id="documentContainer" class="hidden"></section>
+            <section id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center my-6"><h3 id="emptyStateTitle" class="text-lg font-bold">No instructions available yet</h3><p id="emptyStateDesc" class="text-sm text-slate-500 mt-1"></p><button id="emptyClearBtn" type="button" class="hidden mt-4 rounded-xl bg-[#0b3c9c] text-white px-5 py-2.5 text-sm font-semibold cursor-pointer">Back to Dashboard</button></section>
         </main>
 
         <footer class="bg-white border-t border-slate-200 mt-6 sm:mt-8">
-            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
-                <p id="adminSecretFooter" class="select-none cursor-pointer py-1">
-                    &copy; <span id="currentYear">2026</span> Indian Railways | SOB &amp; Instruction Portal
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p id="adminSecretFooter" class="select-none cursor-pointer py-1">&copy; <span id="currentYear">2027</span> Indian Railways | SOB &amp; Instruction Portal</p>
+                <div class="flex items-center gap-3">
                     <span class="font-semibold text-blue-900/70 italic">Safety First &bull; Service Always</span>
-                    <button id="footerAdminBtn" type="button" data-open-admin data-admin-tab="add" class="hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition cursor-pointer min-h-[38px]">
-                        <span>Admin: Add / Manage SOBs</span>
-                    </button>
+                    <button id="footerAdminBtn" type="button" data-open-admin data-admin-tab="add" class="hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 cursor-pointer">Admin: Add / Manage SOBs</button>
                 </div>
             </div>
         </footer>
+    </div>
+
+    <!-- ADMIN UNLOCK PASSWORD MODAL -->
+    <div id="adminUnlockModal" class="hidden fixed inset-0 z-[65] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
+            <div class="bg-[#082356] text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-bold">Unlock Admin Mode</h3>
+                    <p class="text-[11px] text-blue-200">Enter password to enable admin controls</p>
+                </div>
+                <button id="closeUnlockModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-1.5 text-slate-200 cursor-pointer min-h-[36px] min-w-[36px]">✕</button>
+            </div>
+            <form id="adminUnlockForm" class="p-5 space-y-4">
+                <div>
+                    <label for="unlockPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Admin Password *</label>
+                    <input type="password" id="unlockPasswordInput" required autocomplete="current-password" placeholder="Enter Admin password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
+                    <p id="unlockPasswordError" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button id="cancelUnlockBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer min-h-[42px]">Cancel</button>
+                    <button id="confirmUnlockBtn" type="submit" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white cursor-pointer min-h-[42px]">Unlock</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- PDF VIEWER MODAL -->
@@ -478,24 +264,20 @@
             <div class="bg-[#082356] text-white px-3.5 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
                 <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                        <span id="pdfModalNumber" class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold font-mono text-blue-200"></span>
-                        <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border"></span>
-                        <span id="pdfModalSubBadge" class="hidden items-center rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white"></span>
+                        <span id="pdfModalNumber" class="hidden rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold font-mono text-blue-200"></span>
+                        <span id="pdfModalCatBadge" class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase border"></span>
+                        <span id="pdfModalSubBadge" class="hidden items-center rounded-md bg-white/15 border border-white/20 px-2 py-0.5 text-[11px] font-bold uppercase text-white"></span>
                         <span id="pdfModalDate" class="text-[11px] sm:text-xs text-slate-300"></span>
                     </div>
-                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white line-clamp-2 sm:truncate"></h2>
+                    <h2 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <a id="pdfModalNewTab" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition min-h-[38px]">
-                        <span>Open in New Tab</span>
-                    </a>
-                    <button id="closePdfModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center">✕</button>
+                    <a id="pdfModalNewTab" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-semibold text-white min-h-[38px] flex items-center">Open in New Tab</a>
+                    <button id="closePdfModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-slate-200 cursor-pointer min-h-[38px] min-w-[38px]">✕</button>
                 </div>
             </div>
             <div class="relative flex-1 bg-slate-100 overflow-hidden">
-                <div id="pdfLoadingSpinner" class="hidden absolute inset-0 items-center justify-center bg-slate-100 z-10">
-                    <div class="w-10 h-10 rounded-full border-4 border-slate-300 border-t-blue-600 animate-spin"></div>
-                </div>
+                <div id="pdfLoadingSpinner" class="hidden absolute inset-0 items-center justify-center bg-slate-100 z-10"><div class="w-10 h-10 rounded-full border-4 border-slate-300 border-t-blue-600 animate-spin"></div></div>
                 <iframe id="pdfIframe" title="PDF Document Viewer" class="w-full h-full border-0" allow="autoplay"></iframe>
             </div>
         </div>
@@ -505,36 +287,28 @@
     <div id="adminModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-slate-200 my-auto">
             <div class="bg-[#082356] text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <h2 id="adminModalTitle" class="text-sm sm:text-lg font-bold truncate">Admin Panel &mdash; Live SOB Manager</h2>
+                <div>
+                    <h2 class="text-sm sm:text-lg font-bold">Admin Panel &mdash; Live SOB Manager</h2>
                     <p class="text-[11px] sm:text-xs text-blue-200 mt-0.5">Changes save directly to your live portal via Google Apps Script.</p>
                 </div>
-                <button id="closeAdminModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition cursor-pointer shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center">✕</button>
+                <button id="closeAdminModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-slate-200 cursor-pointer min-h-[40px] min-w-[40px]">✕</button>
             </div>
 
             <div class="bg-slate-100 border-b border-slate-200 px-3 sm:px-5 pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
-                <button id="adminTabAdd" type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer shrink-0">
-                    <span>+ Add New Entry</span>
-                </button>
-                <button id="adminTabHighlights" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0">
-                    <span>Highlights</span>
-                </button>
-                <button id="adminTabManage" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-2 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0">
-                    <span>Manage / Edit / Delete</span>
-                    <span id="adminManageCountBadge" class="rounded-md bg-slate-200 px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 tabular-nums">0</span>
-                </button>
+                <button id="adminTabAdd" type="button" role="tab" aria-selected="true" class="rounded-t-xl border border-b-0 border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 cursor-pointer shrink-0">+ Add New Entry</button>
+                <button id="adminTabHighlights" type="button" role="tab" aria-selected="false" class="rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer shrink-0">Highlights</button>
+                <button id="adminTabManage" type="button" role="tab" aria-selected="false" class="rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer shrink-0">Manage / Edit / Delete <span id="adminManageCountBadge" class="rounded-md bg-slate-200 px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 tabular-nums">0</span></button>
             </div>
 
-            <div class="p-4 sm:p-6 max-h-[75dvh] sm:max-h-[78vh] overflow-y-auto overflow-x-hidden">
-                <!-- ADD -->
+            <div class="p-4 sm:p-6 max-h-[75dvh] sm:max-h-[78vh] overflow-y-auto">
                 <div id="adminPanelAdd">
                     <form id="addEntryForm" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-                            <div>
+                            <div id="addSobNoGroup">
                                 <label for="addSobNo" class="block text-xs font-semibold text-slate-700 mb-1">SOB Number *</label>
                                 <input type="text" id="addSobNo" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
                             </div>
-                            <div class="sm:col-span-2">
+                            <div id="addTitleCol" class="sm:col-span-2">
                                 <label for="addTitle" class="block text-xs font-semibold text-slate-700 mb-1">Title *</label>
                                 <input type="text" id="addTitle" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
                             </div>
@@ -572,43 +346,36 @@
                         </label>
                         <div class="pt-2 border-t border-slate-200">
                             <label for="addPassword" class="block text-xs font-semibold text-slate-700 mb-1">Admin Password *</label>
-                            <div class="relative">
-                                <input type="password" id="addPassword" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm min-h-[44px]">
-                                <button id="toggleAddPassBtn" type="button" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 cursor-pointer">👁</button>
-                            </div>
+                            <input type="password" id="addPassword" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
                         </div>
                         <div id="addFormError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
-                        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-2">
-                            <button id="cancelAddBtn" type="button" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer min-h-[44px]">Cancel</button>
-                            <button id="saveEntryBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer min-h-[44px]">
-                                <svg id="saveEntrySpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-                                <span id="saveEntryBtnText">Save to Live Portal</span>
-                            </button>
+                        <div class="flex justify-end gap-2.5 pt-2">
+                            <button id="cancelAddBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer min-h-[44px]">Cancel</button>
+                            <button id="saveEntryBtn" type="submit" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white cursor-pointer min-h-[44px]"><span id="saveEntryBtnText">Save to Live Portal</span></button>
                         </div>
                     </form>
                 </div>
 
-                <!-- HIGHLIGHTS -->
                 <div id="adminPanelHighlights" class="hidden">
                     <form id="highlightsForm" class="space-y-4">
                         <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-800">1. Latest SOB No.</p>
+                            <p class="text-xs font-extrabold uppercase text-blue-800">1. Latest SOB No.</p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <input type="text" id="hlSobNo" placeholder="e.g. SOB/2027/001" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="text" id="hlSobNo" placeholder="SOB No." class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                                 <input type="date" id="hlSobDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
-                                <input type="text" id="hlSobTitle" placeholder="Short title" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="text" id="hlSobTitle" placeholder="Title" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                             </div>
                         </div>
                         <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">2. Safety Drive</p>
+                            <p class="text-xs font-extrabold uppercase text-emerald-800">2. Safety Drive</p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <input type="text" id="hlDriveTitle" placeholder="Drive title" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                                 <input type="date" id="hlDriveDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                             </div>
-                            <input type="text" id="hlDriveNote" placeholder="Key checks / note" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                            <input type="text" id="hlDriveNote" placeholder="Note" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                         </div>
                         <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">3. Correction Memo</p>
+                            <p class="text-xs font-extrabold uppercase text-amber-800">3. Correction Memo</p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <input type="text" id="hlMemoNo" placeholder="Memo no." class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
                                 <input type="date" id="hlMemoDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
@@ -620,18 +387,15 @@
                             <input type="password" id="hlPassword" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
                         </div>
                         <div id="hlFormError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
-                        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-2">
-                            <button id="cancelHighlightsBtn" type="button" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer min-h-[44px]">Cancel</button>
-                            <button id="saveHighlightsBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-60 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer min-h-[44px]">
-                                <span id="saveHighlightsBtnText">Save Dashboard Highlights</span>
-                            </button>
+                        <div class="flex justify-end gap-2.5 pt-2">
+                            <button id="cancelHighlightsBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer min-h-[44px]">Cancel</button>
+                            <button id="saveHighlightsBtn" type="submit" class="rounded-xl bg-amber-600 hover:bg-amber-700 px-5 py-2.5 text-xs font-semibold text-white cursor-pointer min-h-[44px]"><span id="saveHighlightsBtnText">Save Dashboard Highlights</span></button>
                         </div>
                     </form>
                 </div>
 
-                <!-- MANAGE / EDIT / DELETE -->
                 <div id="adminPanelManage" class="hidden space-y-4">
-                    <input type="text" id="adminManageSearch" placeholder="Search entries by SOB no., title, category, or sub-category..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm min-h-[44px]">
+                    <input type="text" id="adminManageSearch" placeholder="Search entries..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm min-h-[44px]">
                     <div id="adminManageList" class="max-h-96 overflow-y-auto space-y-2 pr-1"></div>
                 </div>
             </div>
@@ -642,20 +406,16 @@
     <div id="editEntryModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 my-auto">
             <div class="bg-[#082356] text-white px-5 py-4 flex items-center justify-between gap-3">
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold">Edit SOB Entry</h3>
-                    <p class="text-xs text-blue-200 mt-0.5">Update details and save directly to Google Sheets.</p>
-                </div>
-                <button id="closeEditModalBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-slate-200 hover:text-white transition cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center">✕</button>
+                <h3 class="text-base sm:text-lg font-bold">Edit Entry</h3>
+                <button id="closeEditModalBtn" type="button" class="rounded-xl bg-white/10 px-2.5 py-1.5 text-slate-200 cursor-pointer">✕</button>
             </div>
-
             <form id="editEntryForm" class="p-5 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                    <div>
+                    <div id="editSobNoGroup">
                         <label for="editSobNo" class="block text-xs font-semibold text-slate-700 mb-1">SOB Number *</label>
                         <input type="text" id="editSobNo" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[42px]">
                     </div>
-                    <div class="sm:col-span-2">
+                    <div id="editTitleCol" class="sm:col-span-2">
                         <label for="editTitle" class="block text-xs font-semibold text-slate-700 mb-1">Title *</label>
                         <input type="text" id="editTitle" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[42px]">
                     </div>
@@ -672,7 +432,7 @@
                     </div>
                     <div id="editSubCategoryGroup">
                         <label for="editSubCategory" class="block text-xs font-semibold text-slate-700 mb-1">Sub-Category</label>
-                        <select id="editSubCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm disabled:bg-slate-100 min-h-[42px]"></select>
+                        <select id="editSubCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm min-h-[42px]"></select>
                     </div>
                     <div>
                         <label for="editIssueDate" class="block text-xs font-semibold text-slate-700 mb-1">Issue Date *</label>
@@ -696,51 +456,39 @@
                     <input type="password" id="editPassword" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[42px]">
                 </div>
                 <div id="editFormError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
-                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 pt-2">
-                    <button id="cancelEditBtn" type="button" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer min-h-[42px]">Cancel</button>
-                    <button id="saveEditBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer min-h-[42px]">
-                        <span id="saveEditBtnText">Update Entry</span>
-                    </button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancelEditBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
+                    <button id="saveEditBtn" type="submit" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white cursor-pointer"><span id="saveEditBtnText">Update Entry</span></button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- DELETE CONFIRMATION MODAL -->
+    <!-- DELETE MODAL -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
             <div class="bg-rose-600 text-white px-5 py-4 flex items-center justify-between gap-3">
-                <div>
-                    <h3 class="text-base font-bold">Confirm Delete SOB</h3>
-                    <p class="text-[11px] text-rose-100">This permanently removes the entry from the live portal</p>
-                </div>
-                <button id="closeDeleteModalBtn" type="button" class="rounded-xl bg-rose-700 hover:bg-rose-800 p-1.5 text-rose-100 hover:text-white transition cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center">✕</button>
+                <h3 class="text-base font-bold">Confirm Delete</h3>
+                <button id="closeDeleteModalBtn" type="button" class="rounded-xl bg-rose-700 px-2.5 py-1.5 text-rose-100 cursor-pointer">✕</button>
             </div>
             <form id="deletePasswordForm" class="p-5 space-y-4">
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1">
-                    <p><strong class="text-slate-900">SOB No.:</strong> <span id="deleteTargetSobNo"></span></p>
-                    <p><strong class="text-slate-900">Title:</strong> <span id="deleteTargetTitle"></span></p>
+                    <p><strong>SOB No.:</strong> <span id="deleteTargetSobNo"></span></p>
+                    <p><strong>Title:</strong> <span id="deleteTargetTitle"></span></p>
                 </div>
                 <div>
                     <label for="deletePasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Admin Password *</label>
-                    <div class="relative">
-                        <input type="password" id="deletePasswordInput" autocomplete="off" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm min-h-[44px]">
-                        <button id="toggleDeletePassBtn" type="button" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 cursor-pointer">👁</button>
-                    </div>
+                    <input type="password" id="deletePasswordInput" required autocomplete="off" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px]">
                     <p id="deletePasswordError" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
                 </div>
-                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 pt-2">
-                    <button id="cancelDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer min-h-[44px]">Cancel</button>
-                    <button id="confirmDeleteBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer min-h-[44px]">
-                        <svg id="confirmDeleteSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
-                        <span id="confirmDeleteBtnText">Confirm Delete</span>
-                    </button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancelDeleteBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
+                    <button id="confirmDeleteBtn" type="submit" class="rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2.5 text-xs font-semibold text-white cursor-pointer"><span id="confirmDeleteBtnText">Confirm Delete</span></button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- TOAST -->
     <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-[70] max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 items-center gap-2.5">
         <span id="toastIcon" class="text-emerald-400 shrink-0"></span>
         <span id="toastMessage">Notification</span>
@@ -751,7 +499,6 @@
         const PLACEHOLDER_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
         const HIGHLIGHTS_STORAGE_KEY = "ubl_sob_highlights_v1";
 
-        const PRIMARY_CATEGORIES = ["ALL", "SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
         const SUB_CATEGORIES = {
             SAFETY: ["SPEED", "SIGNAL", "FSD", "OHE", "SECURING", "KAVACH", "OTHER"],
             TECHNICAL: ["G&SR", "LOCO", "ACCIDENT", "WTT", "CORRECTION MEMO", "OTHER"],
@@ -760,275 +507,58 @@
         };
 
         const CATEGORY_STYLES = {
-            SAFETY: {
-                sectionBg: "bg-emerald-100/90 border-emerald-300 border-l-4 border-l-emerald-600",
-                headerBg: "bg-emerald-700",
-                badge: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
-                dot: "bg-rose-500",
-                cardBorder: "border-t-emerald-500",
-                iconBg: "bg-emerald-50 text-emerald-600",
-                statClass: "kpi-safety",
-                statBorder: "border-white/25",
-                statActive: "ring-4 ring-white/60 scale-[1.02]",
-                statLabel: "text-emerald-50",
-                pillActive: "bg-rose-600 text-white border-rose-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200",
-                subActive: "bg-emerald-600 text-white border-emerald-700 shadow-md",
-                subIdle: "bg-white text-slate-800 border-slate-300"
-            },
-            TECHNICAL: {
-                sectionBg: "bg-violet-100/90 border-violet-300 border-l-4 border-l-violet-600",
-                headerBg: "bg-violet-700",
-                badge: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
-                dot: "bg-blue-500",
-                cardBorder: "border-t-violet-500",
-                iconBg: "bg-violet-50 text-violet-600",
-                statClass: "kpi-technical",
-                statBorder: "border-white/25",
-                statActive: "ring-4 ring-white/60 scale-[1.02]",
-                statLabel: "text-violet-50",
-                pillActive: "bg-blue-600 text-white border-blue-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200",
-                subActive: "bg-violet-600 text-white border-violet-700 shadow-md",
-                subIdle: "bg-white text-slate-800 border-slate-300"
-            },
-            OTHER: {
-                sectionBg: "bg-amber-100/90 border-amber-300 border-l-4 border-l-amber-500",
-                headerBg: "bg-amber-700",
-                badge: "bg-amber-100 text-amber-900 border-amber-200 hover:bg-amber-200",
-                dot: "bg-amber-500",
-                cardBorder: "border-t-amber-500",
-                iconBg: "bg-amber-50 text-amber-600",
-                statClass: "kpi-other",
-                statBorder: "border-white/25",
-                statActive: "ring-4 ring-white/60 scale-[1.02]",
-                statLabel: "text-amber-50",
-                pillActive: "bg-slate-800 text-white border-slate-800 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200",
-                subActive: "bg-amber-600 text-white border-amber-700 shadow-md",
-                subIdle: "bg-white text-slate-800 border-slate-300"
-            },
-            DOCUMENTS: {
-                sectionBg: "bg-teal-100/90 border-teal-300 border-l-4 border-l-teal-600",
-                headerBg: "bg-teal-700",
-                badge: "bg-teal-100 text-teal-800 border-teal-200 hover:bg-teal-200",
-                dot: "bg-teal-500",
-                cardBorder: "border-t-teal-500",
-                iconBg: "bg-teal-50 text-teal-600",
-                statClass: "kpi-documents",
-                statBorder: "border-white/25",
-                statActive: "ring-4 ring-white/60 scale-[1.02]",
-                statLabel: "text-teal-50",
-                pillActive: "bg-teal-600 text-white border-teal-600 shadow-sm",
-                pillIdle: "bg-white text-slate-700 border-slate-200",
-                subActive: "bg-teal-600 text-white border-teal-700 shadow-md",
-                subIdle: "bg-white text-slate-800 border-slate-300"
-            }
+            SAFETY: { sectionBg: "bg-emerald-100/90 border-emerald-300 border-l-4 border-l-emerald-600", headerBg: "bg-emerald-700", badge: "bg-rose-100 text-rose-800 border-rose-200", cardBorder: "border-t-emerald-500", statClass: "kpi-safety", statActive: "ring-4 ring-white/60 scale-[1.02]", statLabel: "text-emerald-50", subActive: "bg-emerald-600 text-white border-emerald-700", subIdle: "bg-white text-slate-800 border-slate-300" },
+            TECHNICAL: { sectionBg: "bg-violet-100/90 border-violet-300 border-l-4 border-l-violet-600", headerBg: "bg-violet-700", badge: "bg-blue-100 text-blue-800 border-blue-200", cardBorder: "border-t-violet-500", statClass: "kpi-technical", statActive: "ring-4 ring-white/60 scale-[1.02]", statLabel: "text-violet-50", subActive: "bg-violet-600 text-white border-violet-700", subIdle: "bg-white text-slate-800 border-slate-300" },
+            OTHER: { sectionBg: "bg-amber-100/90 border-amber-300 border-l-4 border-l-amber-500", headerBg: "bg-amber-700", badge: "bg-amber-100 text-amber-900 border-amber-200", cardBorder: "border-t-amber-500", statClass: "kpi-other", statActive: "ring-4 ring-white/60 scale-[1.02]", statLabel: "text-amber-50", subActive: "bg-amber-600 text-white border-amber-700", subIdle: "bg-white text-slate-800 border-slate-300" },
+            DOCUMENTS: { sectionBg: "bg-teal-100/90 border-teal-300 border-l-4 border-l-teal-600", headerBg: "bg-teal-700", badge: "bg-teal-100 text-teal-800 border-teal-200", cardBorder: "border-t-teal-500", statClass: "kpi-documents", statActive: "ring-4 ring-white/60 scale-[1.02]", statLabel: "text-teal-50", subActive: "bg-teal-600 text-white border-teal-700", subIdle: "bg-white text-slate-800 border-slate-300" }
         };
 
         let sobList = [];
         let highlightsData = { sobNo: "", sobDate: "", sobTitle: "", driveTitle: "", driveDate: "", driveNote: "", memoNo: "", memoDate: "", memoNote: "" };
-        let activePage = "dashboard";
-        let activeCategory = "ALL";
-        let activeSubCategory = "ALL";
-        let activeYear = "ALL";
-        let hasInitializedYear = false;
-        let searchQuery = "";
-        let sortBy = "yearDesc";
-        let viewMode = "grid";
-        let isAdminMode = false;
-        let isLoading = false;
-        let hasError = false;
-        let pendingDeleteDoc = null;
-        let pendingEditDoc = null;
-        let secretClickCount = 0;
-        let secretClickTimer = null;
-        let toastTimer = null;
+        let activePage = "dashboard", activeCategory = "ALL", activeSubCategory = "ALL", activeYear = "ALL", hasInitializedYear = false;
+        let searchQuery = "", sortBy = "yearDesc", viewMode = "grid", isAdminMode = false, isLoading = false, hasError = false;
+        let pendingDeleteDoc = null, pendingEditDoc = null, secretClickCount = 0, secretClickTimer = null, toastTimer = null;
 
-        const mobileDrawer = document.getElementById("mobileDrawer");
-        const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
-        const openMobileDrawerBtn = document.getElementById("openMobileDrawerBtn");
-        const closeMobileDrawerBtn = document.getElementById("closeMobileDrawerBtn");
-        const headerYearFilter = document.getElementById("headerYearFilter");
-        const statsBar = document.getElementById("statsBar");
-        const primaryCategoryBar = document.getElementById("primaryCategoryBar");
-        const filterToolbar = document.getElementById("filterToolbar");
-        const subCategoryWrapper = document.getElementById("subCategoryWrapper");
-        const subCategoryLabel = document.getElementById("subCategoryLabel");
-        const subCategoryBar = document.getElementById("subCategoryBar");
-        const searchInput = document.getElementById("searchInput");
-        const clearSearchBtn = document.getElementById("clearSearchBtn");
-        const yearFilter = document.getElementById("yearFilter");
-        const sortSelect = document.getElementById("sortSelect");
-        const gridViewBtn = document.getElementById("gridViewBtn");
-        const listViewBtn = document.getElementById("listViewBtn");
-        const refreshBtn = document.getElementById("refreshBtn");
-        const refreshIcon = document.getElementById("refreshIcon");
-        const resultsCount = document.getElementById("resultsCount");
-        const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-        const highlightsStrip = document.getElementById("highlightsStrip");
-        const highlightSobNo = document.getElementById("highlightSobNo");
-        const highlightSobDate = document.getElementById("highlightSobDate");
-        const highlightSobTitle = document.getElementById("highlightSobTitle");
-        const highlightSobSearchBtn = document.getElementById("highlightSobSearchBtn");
-        const highlightDriveTitle = document.getElementById("highlightDriveTitle");
-        const highlightDriveDate = document.getElementById("highlightDriveDate");
-        const highlightDriveNote = document.getElementById("highlightDriveNote");
-        const highlightMemoNo = document.getElementById("highlightMemoNo");
-        const highlightMemoDate = document.getElementById("highlightMemoDate");
-        const highlightMemoNote = document.getElementById("highlightMemoNote");
-        const highlightMemoSearchBtn = document.getElementById("highlightMemoSearchBtn");
-        const setupBanner = document.getElementById("setupBanner");
-        const loadingState = document.getElementById("loadingState");
-        const errorState = document.getElementById("errorState");
-        const errorStateMessage = document.getElementById("errorStateMessage");
-        const retryFetchBtn = document.getElementById("retryFetchBtn");
-        const documentContainer = document.getElementById("documentContainer");
-        const emptyState = document.getElementById("emptyState");
-        const emptyStateTitle = document.getElementById("emptyStateTitle");
-        const emptyStateDesc = document.getElementById("emptyStateDesc");
-        const emptyClearBtn = document.getElementById("emptyClearBtn");
-        const adminSecretLogo = document.getElementById("adminSecretLogo");
-        const adminSecretFooter = document.getElementById("adminSecretFooter");
-        const headerAdminWrap = document.getElementById("headerAdminWrap");
-        const footerAdminBtn = document.getElementById("footerAdminBtn");
-        const hideAdminBtn = document.getElementById("hideAdminBtn");
-        const pdfModal = document.getElementById("pdfModal");
-        const pdfModalNumber = document.getElementById("pdfModalNumber");
-        const pdfModalCatBadge = document.getElementById("pdfModalCatBadge");
-        const pdfModalSubBadge = document.getElementById("pdfModalSubBadge");
-        const pdfModalDate = document.getElementById("pdfModalDate");
-        const pdfModalTitle = document.getElementById("pdfModalTitle");
-        const pdfModalNewTab = document.getElementById("pdfModalNewTab");
-        const pdfLoadingSpinner = document.getElementById("pdfLoadingSpinner");
-        const pdfIframe = document.getElementById("pdfIframe");
-        const closePdfModalBtn = document.getElementById("closePdfModalBtn");
-        const adminModal = document.getElementById("adminModal");
-        const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
-        const adminTabAdd = document.getElementById("adminTabAdd");
-        const adminTabHighlights = document.getElementById("adminTabHighlights");
-        const adminTabManage = document.getElementById("adminTabManage");
-        const adminManageCountBadge = document.getElementById("adminManageCountBadge");
-        const adminPanelAdd = document.getElementById("adminPanelAdd");
-        const adminPanelHighlights = document.getElementById("adminPanelHighlights");
-        const adminPanelManage = document.getElementById("adminPanelManage");
-        const highlightsForm = document.getElementById("highlightsForm");
-        const hlSobNo = document.getElementById("hlSobNo");
-        const hlSobDate = document.getElementById("hlSobDate");
-        const hlSobTitle = document.getElementById("hlSobTitle");
-        const hlDriveTitle = document.getElementById("hlDriveTitle");
-        const hlDriveDate = document.getElementById("hlDriveDate");
-        const hlDriveNote = document.getElementById("hlDriveNote");
-        const hlMemoNo = document.getElementById("hlMemoNo");
-        const hlMemoDate = document.getElementById("hlMemoDate");
-        const hlMemoNote = document.getElementById("hlMemoNote");
-        const hlPassword = document.getElementById("hlPassword");
-        const hlFormError = document.getElementById("hlFormError");
-        const cancelHighlightsBtn = document.getElementById("cancelHighlightsBtn");
-        const saveHighlightsBtn = document.getElementById("saveHighlightsBtn");
-        const saveHighlightsBtnText = document.getElementById("saveHighlightsBtnText");
-        const addEntryForm = document.getElementById("addEntryForm");
-        const addSobNo = document.getElementById("addSobNo");
-        const addTitle = document.getElementById("addTitle");
-        const addCategory = document.getElementById("addCategory");
-        const addSubCategoryGroup = document.getElementById("addSubCategoryGroup");
-        const addSubCategory = document.getElementById("addSubCategory");
-        const addIssueDate = document.getElementById("addIssueDate");
-        const addPdfUrl = document.getElementById("addPdfUrl");
-        const addDescription = document.getElementById("addDescription");
-        const addIsNew = document.getElementById("addIsNew");
-        const addPassword = document.getElementById("addPassword");
-        const toggleAddPassBtn = document.getElementById("toggleAddPassBtn");
-        const addFormError = document.getElementById("addFormError");
-        const cancelAddBtn = document.getElementById("cancelAddBtn");
-        const saveEntryBtn = document.getElementById("saveEntryBtn");
-        const saveEntrySpinner = document.getElementById("saveEntrySpinner");
-        const saveEntryBtnText = document.getElementById("saveEntryBtnText");
-        const adminManageSearch = document.getElementById("adminManageSearch");
-        const adminManageList = document.getElementById("adminManageList");
-        const editEntryModal = document.getElementById("editEntryModal");
-        const closeEditModalBtn = document.getElementById("closeEditModalBtn");
-        const cancelEditBtn = document.getElementById("cancelEditBtn");
-        const editEntryForm = document.getElementById("editEntryForm");
-        const editSobNo = document.getElementById("editSobNo");
-        const editTitle = document.getElementById("editTitle");
-        const editCategory = document.getElementById("editCategory");
-        const editSubCategoryGroup = document.getElementById("editSubCategoryGroup");
-        const editSubCategory = document.getElementById("editSubCategory");
-        const editIssueDate = document.getElementById("editIssueDate");
-        const editPdfUrl = document.getElementById("editPdfUrl");
-        const editDescription = document.getElementById("editDescription");
-        const editIsNew = document.getElementById("editIsNew");
-        const editPassword = document.getElementById("editPassword");
-        const editFormError = document.getElementById("editFormError");
-        const saveEditBtn = document.getElementById("saveEditBtn");
-        const saveEditBtnText = document.getElementById("saveEditBtnText");
-        const deleteConfirmModal = document.getElementById("deleteConfirmModal");
-        const closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn");
-        const deletePasswordForm = document.getElementById("deletePasswordForm");
-        const deleteTargetSobNo = document.getElementById("deleteTargetSobNo");
-        const deleteTargetTitle = document.getElementById("deleteTargetTitle");
-        const deletePasswordInput = document.getElementById("deletePasswordInput");
-        const toggleDeletePassBtn = document.getElementById("toggleDeletePassBtn");
-        const deletePasswordError = document.getElementById("deletePasswordError");
-        const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
-        const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
-        const confirmDeleteSpinner = document.getElementById("confirmDeleteSpinner");
-        const confirmDeleteBtnText = document.getElementById("confirmDeleteBtnText");
-        const toast = document.getElementById("toast");
-        const toastIcon = document.getElementById("toastIcon");
-        const toastMessage = document.getElementById("toastMessage");
+        const mobileDrawer = document.getElementById("mobileDrawer"), mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
+        const openMobileDrawerBtn = document.getElementById("openMobileDrawerBtn"), closeMobileDrawerBtn = document.getElementById("closeMobileDrawerBtn");
+        const headerYearFilter = document.getElementById("headerYearFilter"), statsBar = document.getElementById("statsBar"), filterToolbar = document.getElementById("filterToolbar");
+        const subCategoryWrapper = document.getElementById("subCategoryWrapper"), subCategoryLabel = document.getElementById("subCategoryLabel"), subCategoryBar = document.getElementById("subCategoryBar");
+        const searchInput = document.getElementById("searchInput"), clearSearchBtn = document.getElementById("clearSearchBtn"), yearFilter = document.getElementById("yearFilter"), sortSelect = document.getElementById("sortSelect");
+        const gridViewBtn = document.getElementById("gridViewBtn"), listViewBtn = document.getElementById("listViewBtn"), refreshBtn = document.getElementById("refreshBtn"), refreshIcon = document.getElementById("refreshIcon");
+        const resultsCount = document.getElementById("resultsCount"), clearFiltersBtn = document.getElementById("clearFiltersBtn"), highlightsStrip = document.getElementById("highlightsStrip");
+        const highlightSobNo = document.getElementById("highlightSobNo"), highlightSobDate = document.getElementById("highlightSobDate"), highlightSobTitle = document.getElementById("highlightSobTitle"), highlightSobSearchBtn = document.getElementById("highlightSobSearchBtn");
+        const highlightDriveTitle = document.getElementById("highlightDriveTitle"), highlightDriveDate = document.getElementById("highlightDriveDate"), highlightDriveNote = document.getElementById("highlightDriveNote");
+        const highlightMemoNo = document.getElementById("highlightMemoNo"), highlightMemoDate = document.getElementById("highlightMemoDate"), highlightMemoNote = document.getElementById("highlightMemoNote"), highlightMemoSearchBtn = document.getElementById("highlightMemoSearchBtn");
+        const setupBanner = document.getElementById("setupBanner"), loadingState = document.getElementById("loadingState"), errorState = document.getElementById("errorState"), errorStateMessage = document.getElementById("errorStateMessage"), retryFetchBtn = document.getElementById("retryFetchBtn");
+        const documentContainer = document.getElementById("documentContainer"), emptyState = document.getElementById("emptyState"), emptyClearBtn = document.getElementById("emptyClearBtn");
+        const adminSecretLogo = document.getElementById("adminSecretLogo"), adminSecretFooter = document.getElementById("adminSecretFooter"), headerAdminWrap = document.getElementById("headerAdminWrap"), footerAdminBtn = document.getElementById("footerAdminBtn"), hideAdminBtn = document.getElementById("hideAdminBtn");
+        const adminUnlockModal = document.getElementById("adminUnlockModal"), closeUnlockModalBtn = document.getElementById("closeUnlockModalBtn"), cancelUnlockBtn = document.getElementById("cancelUnlockBtn"), adminUnlockForm = document.getElementById("adminUnlockForm"), unlockPasswordInput = document.getElementById("unlockPasswordInput"), unlockPasswordError = document.getElementById("unlockPasswordError");
+        const pdfModal = document.getElementById("pdfModal"), pdfModalNumber = document.getElementById("pdfModalNumber"), pdfModalCatBadge = document.getElementById("pdfModalCatBadge"), pdfModalSubBadge = document.getElementById("pdfModalSubBadge"), pdfModalDate = document.getElementById("pdfModalDate"), pdfModalTitle = document.getElementById("pdfModalTitle"), pdfModalNewTab = document.getElementById("pdfModalNewTab"), pdfLoadingSpinner = document.getElementById("pdfLoadingSpinner"), pdfIframe = document.getElementById("pdfIframe"), closePdfModalBtn = document.getElementById("closePdfModalBtn");
+        const adminModal = document.getElementById("adminModal"), closeAdminModalBtn = document.getElementById("closeAdminModalBtn"), adminTabAdd = document.getElementById("adminTabAdd"), adminTabHighlights = document.getElementById("adminTabHighlights"), adminTabManage = document.getElementById("adminTabManage"), adminManageCountBadge = document.getElementById("adminManageCountBadge");
+        const adminPanelAdd = document.getElementById("adminPanelAdd"), adminPanelHighlights = document.getElementById("adminPanelHighlights"), adminPanelManage = document.getElementById("adminPanelManage");
+        const addEntryForm = document.getElementById("addEntryForm"), addSobNoGroup = document.getElementById("addSobNoGroup"), addTitleCol = document.getElementById("addTitleCol"), addSobNo = document.getElementById("addSobNo"), addTitle = document.getElementById("addTitle"), addCategory = document.getElementById("addCategory"), addSubCategoryGroup = document.getElementById("addSubCategoryGroup"), addSubCategory = document.getElementById("addSubCategory"), addIssueDate = document.getElementById("addIssueDate"), addPdfUrl = document.getElementById("addPdfUrl"), addDescription = document.getElementById("addDescription"), addIsNew = document.getElementById("addIsNew"), addPassword = document.getElementById("addPassword"), addFormError = document.getElementById("addFormError"), cancelAddBtn = document.getElementById("cancelAddBtn"), saveEntryBtnText = document.getElementById("saveEntryBtnText");
+        const highlightsForm = document.getElementById("highlightsForm"), hlSobNo = document.getElementById("hlSobNo"), hlSobDate = document.getElementById("hlSobDate"), hlSobTitle = document.getElementById("hlSobTitle"), hlDriveTitle = document.getElementById("hlDriveTitle"), hlDriveDate = document.getElementById("hlDriveDate"), hlDriveNote = document.getElementById("hlDriveNote"), hlMemoNo = document.getElementById("hlMemoNo"), hlMemoDate = document.getElementById("hlMemoDate"), hlMemoNote = document.getElementById("hlMemoNote"), hlPassword = document.getElementById("hlPassword"), hlFormError = document.getElementById("hlFormError"), cancelHighlightsBtn = document.getElementById("cancelHighlightsBtn"), saveHighlightsBtnText = document.getElementById("saveHighlightsBtnText");
+        const adminManageSearch = document.getElementById("adminManageSearch"), adminManageList = document.getElementById("adminManageList");
+        const editEntryModal = document.getElementById("editEntryModal"), closeEditModalBtn = document.getElementById("closeEditModalBtn"), cancelEditBtn = document.getElementById("cancelEditBtn"), editEntryForm = document.getElementById("editEntryForm"), editSobNoGroup = document.getElementById("editSobNoGroup"), editTitleCol = document.getElementById("editTitleCol"), editSobNo = document.getElementById("editSobNo"), editTitle = document.getElementById("editTitle"), editCategory = document.getElementById("editCategory"), editSubCategoryGroup = document.getElementById("editSubCategoryGroup"), editSubCategory = document.getElementById("editSubCategory"), editIssueDate = document.getElementById("editIssueDate"), editPdfUrl = document.getElementById("editPdfUrl"), editDescription = document.getElementById("editDescription"), editIsNew = document.getElementById("editIsNew"), editPassword = document.getElementById("editPassword"), editFormError = document.getElementById("editFormError"), saveEditBtnText = document.getElementById("saveEditBtnText");
+        const deleteConfirmModal = document.getElementById("deleteConfirmModal"), closeDeleteModalBtn = document.getElementById("closeDeleteModalBtn"), cancelDeleteBtn = document.getElementById("cancelDeleteBtn"), deletePasswordForm = document.getElementById("deletePasswordForm"), deleteTargetSobNo = document.getElementById("deleteTargetSobNo"), deleteTargetTitle = document.getElementById("deleteTargetTitle"), deletePasswordInput = document.getElementById("deletePasswordInput"), deletePasswordError = document.getElementById("deletePasswordError"), confirmDeleteBtnText = document.getElementById("confirmDeleteBtnText");
+        const toast = document.getElementById("toast"), toastIcon = document.getElementById("toastIcon"), toastMessage = document.getElementById("toastMessage");
 
-        function openMobileDrawer() { mobileDrawer.classList.remove("-translate-x-full"); mobileDrawerBackdrop.classList.remove("hidden"); syncBodyScrollLock(); }
-        function closeMobileDrawer() { mobileDrawer.classList.add("-translate-x-full"); mobileDrawerBackdrop.classList.add("hidden"); syncBodyScrollLock(); }
-        function updateLiveClock() {
-            const now = new Date();
-            const dEl = document.getElementById("liveDateText");
-            const tEl = document.getElementById("liveTimeText");
-            if (dEl) dEl.textContent = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
-            if (tEl) tEl.textContent = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
-        }
-        function updateSidebarActiveState() {
-            const activeClass = "w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]";
-            const idleClass = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]";
-            document.querySelectorAll("[data-sidebar-page]").forEach(btn => {
-                btn.className = (activeCategory === "ALL" && activePage === btn.getAttribute("data-sidebar-page")) ? activeClass : idleClass;
-            });
-            document.querySelectorAll("[data-sidebar-cat]").forEach(btn => {
-                btn.className = activeCategory === btn.getAttribute("data-sidebar-cat") ? activeClass : idleClass;
-            });
-        }
-        function isScriptConfigured() { const t = String(SCRIPT_URL || "").trim(); return t.length > 0 && t !== PLACEHOLDER_URL; }
-        function escapeHtml(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-        function getTodayIso() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; }
-        function normalizeCategory(v) { const c = String(v || "OTHER").trim().toUpperCase(); return CATEGORY_STYLES[c] ? c : "OTHER"; }
-        function normalizeSubCategory(v) { return String(v || "").trim().toUpperCase(); }
-        function getYearFromDate(d) { const m = String(d || "").match(/^(\d{4})/); return m ? m[1] : ""; }
-        function parseIsoDate(d) {
-            if (!d) return null;
-            const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-            if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-            const p = new Date(d);
-            return Number.isNaN(p.getTime()) ? null : p;
-        }
-        function formatDate(d) { const dt = parseIsoDate(d); return dt ? dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : (d || "—"); }
-        function isDocumentNew(doc) {
-            if (doc.isNew === true || String(doc.isNew).trim().toLowerCase() === "true") return true;
-            const d = parseIsoDate(doc.issueDate);
-            if (!d) return false;
-            const today = new Date(); today.setHours(0, 0, 0, 0);
-            const diff = (today.getTime() - d.getTime()) / 86400000;
-            return diff >= 0 && diff <= 15;
-        }
-        function extractGoogleDriveId(url) {
-            const s = String(url || "").trim();
-            return (s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || s.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/) || [])[1] || null;
-        }
-        function getEmbedUrl(u) { const id = extractGoogleDriveId(u); return id ? `https://drive.google.com/file/d/${id}/preview` : String(u || "").trim(); }
-        function getDirectOpenUrl(u) { const id = extractGoogleDriveId(u); return id ? `https://drive.google.com/file/d/${id}/view` : String(u || "").trim(); }
+        const isScriptConfigured = () => { const t = String(SCRIPT_URL || "").trim(); return t.length > 0 && t !== PLACEHOLDER_URL; };
+        const escapeHtml = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+        const getTodayIso = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
+        const normalizeCategory = v => CATEGORY_STYLES[String(v||"OTHER").trim().toUpperCase()] ? String(v).trim().toUpperCase() : "OTHER";
+        const normalizeSubCategory = v => String(v||"").trim().toUpperCase();
+        const getYearFromDate = d => (String(d||"").match(/^(\d{4})/) || [])[1] || "";
+        const parseIsoDate = d => { if (!d) return null; const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return new Date(+m[1], +m[2]-1, +m[3]); const p = new Date(d); return Number.isNaN(p.getTime()) ? null : p; };
+        const formatDate = d => { const dt = parseIsoDate(d); return dt ? dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : (d || "—"); };
+        const isDocumentNew = doc => { if (doc.isNew === true || String(doc.isNew).trim().toLowerCase() === "true") return true; const d = parseIsoDate(doc.issueDate); if (!d) return false; const t = new Date(); t.setHours(0,0,0,0); const diff = (t - d) / 86400000; return diff >= 0 && diff <= 15; };
+        const extractGoogleDriveId = u => (String(u||"").match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || String(u||"").match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/) || [])[1] || null;
+        const getEmbedUrl = u => { const id = extractGoogleDriveId(u); return id ? `https://drive.google.com/file/d/${id}/preview` : String(u||"").trim(); };
+        const getDirectOpenUrl = u => { const id = extractGoogleDriveId(u); return id ? `https://drive.google.com/file/d/${id}/view` : String(u||"").trim(); };
+
         function syncBodyScrollLock() {
             const drawerOpen = mobileDrawer && !mobileDrawer.classList.contains("-translate-x-full") && window.innerWidth < 1024;
-            const anyOpen = drawerOpen || [pdfModal, adminModal, editEntryModal, deleteConfirmModal].some(el => el && !el.classList.contains("hidden"));
+            const anyOpen = drawerOpen || [adminUnlockModal, pdfModal, adminModal, editEntryModal, deleteConfirmModal].some(el => el && !el.classList.contains("hidden"));
             document.body.classList.toggle("overflow-hidden", anyOpen);
         }
         function showToast(msg, type = "success") {
@@ -1036,25 +566,25 @@
             toastIcon.textContent = type === "error" ? "!" : (type === "info" ? "i" : "✓");
             toastMessage.textContent = msg;
             toast.classList.remove("hidden"); toast.classList.add("flex");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 3200);
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 3200);
+        }
+        function openMobileDrawer() { mobileDrawer.classList.remove("-translate-x-full"); mobileDrawerBackdrop.classList.remove("hidden"); syncBodyScrollLock(); }
+        function closeMobileDrawer() { mobileDrawer.classList.add("-translate-x-full"); mobileDrawerBackdrop.classList.add("hidden"); syncBodyScrollLock(); }
+        function updateLiveClock() {
+            const now = new Date();
+            document.getElementById("liveDateText").textContent = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+            document.getElementById("liveTimeText").textContent = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
         }
         function loadLocalHighlights() { try { const r = localStorage.getItem(HIGHLIGHTS_STORAGE_KEY); if (r) highlightsData = { ...highlightsData, ...JSON.parse(r) }; } catch (_) {} }
         function saveLocalHighlights() { try { localStorage.setItem(HIGHLIGHTS_STORAGE_KEY, JSON.stringify(highlightsData)); } catch (_) {} }
-        function getLatestDocFromList() {
-            const pool = sobList.filter(d => d.category !== "DOCUMENTS");
-            const list = pool.length ? pool : sobList;
-            if (!list.length) return null;
-            return [...list].sort((a, b) => (parseIsoDate(b.issueDate)?.getTime() || 0) - (parseIsoDate(a.issueDate)?.getTime() || 0))[0];
-        }
         function isDashboardHomeView() { return activePage === "dashboard" && activeCategory === "ALL" && activeSubCategory === "ALL" && searchQuery.trim().length === 0; }
-        function syncToolbarVisibility() { if (filterToolbar) filterToolbar.classList.toggle("hidden", isDashboardHomeView()); }
         function renderHighlights() {
             const show = isDashboardHomeView();
             highlightsStrip.classList.toggle("hidden", !show);
-            syncToolbarVisibility();
+            filterToolbar.classList.toggle("hidden", show);
             if (!show) return;
-            const latest = getLatestDocFromList();
+            const pool = sobList.filter(d => d.category !== "DOCUMENTS");
+            const latest = [...(pool.length ? pool : sobList)].sort((a,b) => (parseIsoDate(b.issueDate)?.getTime()||0) - (parseIsoDate(a.issueDate)?.getTime()||0))[0];
             highlightSobNo.textContent = highlightsData.sobNo || latest?.sobNo || "—";
             highlightSobDate.textContent = (highlightsData.sobDate || latest?.issueDate) ? formatDate(highlightsData.sobDate || latest.issueDate) : "—";
             highlightSobTitle.textContent = highlightsData.sobTitle || latest?.title || "No SOB records available yet.";
@@ -1066,23 +596,25 @@
             highlightMemoNote.textContent = highlightsData.memoNote || "No correction memo entered yet.";
             document.querySelectorAll(".data-admin-highlight-edit").forEach(b => b.classList.toggle("hidden", !isAdminMode));
         }
-        function populateHighlightsForm() {
-            hlSobNo.value = highlightsData.sobNo || ""; hlSobDate.value = highlightsData.sobDate || ""; hlSobTitle.value = highlightsData.sobTitle || "";
-            hlDriveTitle.value = highlightsData.driveTitle || ""; hlDriveDate.value = highlightsData.driveDate || ""; hlDriveNote.value = highlightsData.driveNote || "";
-            hlMemoNo.value = highlightsData.memoNo || ""; hlMemoDate.value = highlightsData.memoDate || ""; hlMemoNote.value = highlightsData.memoNote || "";
-            hlPassword.value = ""; hlFormError.classList.add("hidden");
+
+        async function postToScript(bodyObj) {
+            if (!isScriptConfigured()) throw new Error("SCRIPT_URL not configured.");
+            const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bodyObj) });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const result = await res.json();
+            if (result.status !== "success") throw new Error(result.message || "Operation failed.");
+            return result;
         }
-        function hideAllViewStates() { [setupBanner, loadingState, errorState, documentContainer, emptyState].forEach(el => el.classList.add("hidden")); }
 
         async function fetchInstructions(showToastFlag = false) {
-            if (!isScriptConfigured()) { sobList = []; hasError = false; isLoading = false; renderAll(); hideAllViewStates(); setupBanner.classList.remove("hidden"); return; }
+            if (!isScriptConfigured()) { sobList = []; renderAll(); setupBanner.classList.remove("hidden"); return; }
             isLoading = true; hasError = false; refreshBtn.disabled = true; refreshIcon.classList.add("animate-spin");
-            hideAllViewStates(); loadingState.classList.remove("hidden");
+            [setupBanner, errorState, documentContainer, emptyState].forEach(el => el.classList.add("hidden"));
+            loadingState.classList.remove("hidden");
             try {
                 const res = await fetch(SCRIPT_URL, { method: "GET" });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const payload = await res.json();
-                if (payload?.status === "error") throw new Error(payload.message || "Backend error.");
                 const rows = Array.isArray(payload) ? payload : (payload?.data || []);
                 if (payload && !Array.isArray(payload) && payload.highlights) { highlightsData = { ...highlightsData, ...payload.highlights }; saveLocalHighlights(); }
                 sobList = rows.map(item => ({
@@ -1094,45 +626,16 @@
                 isLoading = false; renderAll();
                 if (showToastFlag) showToast("Instructions refreshed.", "success");
             } catch (err) {
-                isLoading = false; hasError = true; sobList = []; renderAll(); hideAllViewStates();
+                isLoading = false; hasError = true; sobList = []; loadingState.classList.add("hidden");
                 errorStateMessage.textContent = err.message || "Unable to connect."; errorState.classList.remove("hidden");
                 if (showToastFlag) showToast("Refresh failed.", "error");
             } finally { refreshBtn.disabled = false; refreshIcon.classList.remove("animate-spin"); }
         }
 
-        async function postToScript(bodyObj) {
-            if (!isScriptConfigured()) throw new Error("SCRIPT_URL not configured.");
-            const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bodyObj) });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const result = await res.json();
-            if (result.status !== "success") throw new Error(result.message || "Operation failed.");
-            return result;
-        }
-
-        function renderAll() { renderYearFilter(); renderHighlights(); renderStats(); renderPrimaryCategories(); renderSubCategories(); renderDocuments(); renderAdminManageList(); updateSidebarActiveState(); }
-        function renderStats() {
-            const pool = activeYear === "ALL" ? sobList : sobList.filter(d => getYearFromDate(d.issueDate) === activeYear);
-            const counts = { ALL: pool.filter(d => d.category !== "DOCUMENTS").length, SAFETY: 0, TECHNICAL: 0, OTHER: 0, DOCUMENTS: 0 };
-            pool.forEach(d => { if (counts[d.category] !== undefined && d.category !== "ALL") counts[d.category] += 1; });
-            const cards = [
-                { key: "ALL", label: "ALL INSTRUCTIONS", gradient: "kpi-all", border: "border-white/25", active: "ring-4 ring-white/60 scale-[1.02]", labelColor: "text-blue-50", isActive: activePage === "all" && activeCategory === "ALL" },
-                { key: "SAFETY", label: "SAFETY", gradient: CATEGORY_STYLES.SAFETY.statClass, border: "border-white/25", active: CATEGORY_STYLES.SAFETY.statActive, labelColor: "text-emerald-50", isActive: activeCategory === "SAFETY" },
-                { key: "TECHNICAL", label: "TECHNICAL", gradient: CATEGORY_STYLES.TECHNICAL.statClass, border: "border-white/25", active: CATEGORY_STYLES.TECHNICAL.statActive, labelColor: "text-violet-50", isActive: activeCategory === "TECHNICAL" },
-                { key: "OTHER", label: "OTHER", gradient: CATEGORY_STYLES.OTHER.statClass, border: "border-white/25", active: CATEGORY_STYLES.OTHER.statActive, labelColor: "text-amber-50", isActive: activeCategory === "OTHER" },
-                { key: "DOCUMENTS", label: "DOCUMENTS", gradient: CATEGORY_STYLES.DOCUMENTS.statClass, border: "border-white/25", active: CATEGORY_STYLES.DOCUMENTS.statActive, labelColor: "text-teal-50", isActive: activeCategory === "DOCUMENTS" }
-            ];
-            statsBar.innerHTML = cards.map((c, i) => `<button type="button" data-stat-key="${c.key}" class="${i===4?"col-span-2 sm:col-span-1":""} group text-left rounded-2xl border ${c.border} ${c.gradient} ${c.isActive?c.active:"hover:brightness-105"} px-3.5 sm:px-4 py-3 sm:py-3.5 shadow-md transition-all cursor-pointer flex items-center justify-between gap-2 min-h-[68px]"><div class="min-w-0"><p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${c.labelColor} truncate">${c.label}</p><p class="text-xl sm:text-3xl font-extrabold text-white leading-tight tabular-nums">${counts[c.key]}</p></div><span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/15 flex items-center justify-center text-white shrink-0">&rsaquo;</span></button>`).join("");
-            statsBar.querySelectorAll("[data-stat-key]").forEach(btn => btn.addEventListener("click", () => {
-                const k = btn.getAttribute("data-stat-key");
-                activePage = k === "ALL" ? "all" : "dashboard";
-                activeCategory = k === "ALL" ? "ALL" : k;
-                activeSubCategory = "ALL";
-                renderAll();
-            }));
-        }
+        function renderAll() { renderYearFilter(); renderHighlights(); renderStats(); renderSubCategories(); renderDocuments(); renderAdminManageList(); }
         function renderYearFilter() {
             const set = new Set(); sobList.forEach(d => { const y = getYearFromDate(d.issueDate); if (y) set.add(y); });
-            const years = Array.from(set).sort((a, b) => b.localeCompare(a));
+            const years = Array.from(set).sort((a,b) => b.localeCompare(a));
             yearFilter.innerHTML = `<option value="ALL">All Years</option>` + years.map(y => `<option value="${escapeHtml(y)}">Year: ${escapeHtml(y)}</option>`).join("");
             headerYearFilter.innerHTML = `<option value="ALL" class="text-slate-900">All Years</option>` + years.map(y => `<option value="${escapeHtml(y)}" class="text-slate-900">${escapeHtml(y)}</option>`).join("");
             if (!hasInitializedYear && years.length) { activeYear = years[0]; hasInitializedYear = true; }
@@ -1140,30 +643,42 @@
             yearFilter.value = activeYear; headerYearFilter.value = activeYear;
         }
         function setActiveYear(y) { activeYear = y || "ALL"; hasInitializedYear = true; yearFilter.value = activeYear; headerYearFilter.value = activeYear; renderHighlights(); renderStats(); renderDocuments(); }
-        function renderPrimaryCategories() { primaryCategoryBar.innerHTML = ""; }
+        function renderStats() {
+            const pool = activeYear === "ALL" ? sobList : sobList.filter(d => getYearFromDate(d.issueDate) === activeYear);
+            const counts = { ALL: pool.filter(d => d.category !== "DOCUMENTS").length, SAFETY: 0, TECHNICAL: 0, OTHER: 0, DOCUMENTS: 0 };
+            pool.forEach(d => { if (counts[d.category] !== undefined && d.category !== "ALL") counts[d.category] += 1; });
+            const cards = [
+                { key: "ALL", label: "ALL INSTRUCTIONS", gradient: "kpi-all", labelColor: "text-blue-50", isActive: activePage === "all" && activeCategory === "ALL" },
+                { key: "SAFETY", label: "SAFETY", gradient: CATEGORY_STYLES.SAFETY.statClass, labelColor: "text-emerald-50", isActive: activeCategory === "SAFETY" },
+                { key: "TECHNICAL", label: "TECHNICAL", gradient: CATEGORY_STYLES.TECHNICAL.statClass, labelColor: "text-violet-50", isActive: activeCategory === "TECHNICAL" },
+                { key: "OTHER", label: "OTHER", gradient: CATEGORY_STYLES.OTHER.statClass, labelColor: "text-amber-50", isActive: activeCategory === "OTHER" },
+                { key: "DOCUMENTS", label: "DOCUMENTS", gradient: CATEGORY_STYLES.DOCUMENTS.statClass, labelColor: "text-teal-50", isActive: activeCategory === "DOCUMENTS" }
+            ];
+            statsBar.innerHTML = cards.map((c,i) => `<button type="button" data-stat-key="${c.key}" class="${i===4?"col-span-2 sm:col-span-1":""} text-left rounded-2xl border border-white/25 ${c.gradient} ${c.isActive?"ring-4 ring-white/60 scale-[1.02]":"hover:brightness-105"} px-3.5 sm:px-4 py-3 sm:py-3.5 shadow-md transition-all cursor-pointer flex items-center justify-between gap-2 min-h-[68px]"><div class="min-w-0"><p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${c.labelColor} truncate">${c.label}</p><p class="text-xl sm:text-3xl font-extrabold text-white leading-tight tabular-nums">${counts[c.key]}</p></div><span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/15 flex items-center justify-center text-white shrink-0">&rsaquo;</span></button>`).join("");
+            statsBar.querySelectorAll("[data-stat-key]").forEach(b => b.addEventListener("click", () => { const k = b.getAttribute("data-stat-key"); activePage = k === "ALL" ? "all" : "dashboard"; activeCategory = k === "ALL" ? "ALL" : k; activeSubCategory = "ALL"; renderAll(); }));
+        }
         function renderSubCategories() {
             const subs = activeCategory !== "ALL" ? (SUB_CATEGORIES[activeCategory] || []) : [];
             if (!subs.length) { subCategoryWrapper.classList.add("hidden"); return; }
-            subCategoryWrapper.classList.remove("hidden");
-            subCategoryLabel.textContent = `${activeCategory} Sub-Categories:`;
+            subCategoryWrapper.classList.remove("hidden"); subCategoryLabel.textContent = `${activeCategory} Sub-Categories:`;
             const st = CATEGORY_STYLES[activeCategory];
             subCategoryBar.innerHTML = ["ALL", ...subs].map(s => `<button type="button" data-sub-cat="${escapeHtml(s)}" class="rounded-xl border-2 px-3.5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${activeSubCategory===s?st.subActive:st.subIdle}">${escapeHtml(s==="ALL"?`ALL ${activeCategory}`:s)}</button>`).join("");
             subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(b => b.addEventListener("click", () => { activeSubCategory = b.getAttribute("data-sub-cat"); renderSubCategories(); renderDocuments(); }));
         }
         function createCardHtml(doc, idx) {
             const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            const isNew = isDocumentNew(doc);
-            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${st.cardBorder} hover:border-blue-400 shadow-md ring-1 ring-black/5 hover:shadow-lg p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"><div><div class="flex items-start justify-between gap-2 mb-3"><div class="flex flex-wrap items-center gap-1.5"><span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold font-mono text-slate-700">${escapeHtml(doc.sobNo || "—")}</span><span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-700">${escapeHtml(doc.subCategory)}</span>`:""}</div>${isNew?`<span class="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 shrink-0">NEW</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug">${escapeHtml(doc.title || "Untitled Instruction")}</h3>${doc.description?`<p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(doc.description)}</p>`:""}</div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2.5"><span class="text-[11px] sm:text-xs font-medium text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] group-hover:bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
+            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
+            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${st.cardBorder} hover:border-blue-400 shadow-md p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"><div><div class="flex items-start justify-between gap-2 mb-3"><div class="flex flex-wrap items-center gap-1.5">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold font-mono text-slate-700">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-700">${escapeHtml(doc.subCategory)}</span>`:""}</div>${isDocumentNew(doc)?`<span class="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 shrink-0">NEW</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug">${escapeHtml(doc.title || "Untitled Document")}</h3>${doc.description?`<p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(doc.description)}</p>`:""}</div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2.5"><span class="text-[11px] sm:text-xs font-medium text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] group-hover:bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
         }
         function createListRowHtml(doc, idx) {
             const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold font-mono">${escapeHtml(doc.sobNo || "—")}</span><span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(doc.subCategory)}</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(doc.title || "Untitled Instruction")}</h3></div><div class="flex items-center gap-3 shrink-0"><span class="text-xs text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] px-4 py-2 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
+            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
+            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 mb-1">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold font-mono">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(doc.subCategory)}</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(doc.title || "Untitled Document")}</h3></div><div class="flex items-center gap-3 shrink-0"><span class="text-xs text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] px-4 py-2 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
         }
         function renderDocuments() {
             if (!isScriptConfigured() || isLoading || hasError) return;
-            const q = searchQuery.trim().toLowerCase();
-            const isHomePage = isDashboardHomeView();
-            const isAllPage = activePage === "all" && activeCategory === "ALL" && activeSubCategory === "ALL" && !q;
+            loadingState.classList.add("hidden");
+            const q = searchQuery.trim().toLowerCase(), isHomePage = isDashboardHomeView(), isAllPage = activePage === "all" && activeCategory === "ALL" && activeSubCategory === "ALL" && !q;
             const filtered = sobList.map((doc, index) => ({ doc, index })).filter(({ doc }) => {
                 if (activeCategory === "ALL" && doc.category === "DOCUMENTS") return false;
                 if (activeCategory !== "ALL" && doc.category !== activeCategory) return false;
@@ -1176,40 +691,50 @@
             const hasFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== latestYear || q.length > 0;
             clearFiltersBtn.classList.toggle("hidden", !hasFilters); clearFiltersBtn.classList.toggle("inline-flex", hasFilters);
             resultsCount.textContent = !sobList.length ? "No instructions available yet" : (isHomePage ? "Latest Instructions" : (isAllPage ? `All Instructions — ${filtered.length} records (excluding documents)` : `Showing ${filtered.length} instruction(s)`));
-            hideAllViewStates();
-            if (!filtered.length) { emptyState.classList.remove("hidden"); emptyClearBtn.classList.remove("hidden"); emptyClearBtn.classList.add("inline-flex"); return; }
-            documentContainer.classList.remove("hidden");
+            if (!filtered.length) { documentContainer.classList.add("hidden"); emptyState.classList.remove("hidden"); emptyClearBtn.classList.remove("hidden"); return; }
+            emptyState.classList.add("hidden"); documentContainer.classList.remove("hidden");
             const getTime = d => parseIsoDate(d.issueDate)?.getTime() || 0;
             const layout = viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4" : "flex flex-col gap-3";
             const renderItem = ({ doc, index }) => viewMode === "grid" ? createCardHtml(doc, index) : createListRowHtml(doc, index);
             if (isHomePage) {
                 documentContainer.className = "space-y-6 sm:space-y-7";
                 documentContainer.innerHTML = ["SAFETY", "TECHNICAL", "OTHER"].map(cat => {
-                    const st = CATEGORY_STYLES[cat];
-                    const items = filtered.filter(e => e.doc.category === cat).sort((a, b) => getTime(b.doc) - getTime(a.doc)).slice(0, 3);
+                    const st = CATEGORY_STYLES[cat], items = filtered.filter(e => e.doc.category === cat).sort((a,b) => getTime(b.doc) - getTime(a.doc)).slice(0, 3);
                     if (!items.length) return "";
-                    return `<section class="rounded-2xl border ${st.sectionBg} p-4 sm:p-5 space-y-3.5 shadow-sm"><div class="flex items-center justify-between gap-3 pb-2.5 border-b border-black/10"><span class="inline-flex items-center gap-2 rounded-full ${st.headerBg} text-white px-4 py-1 text-xs sm:text-sm font-extrabold"><span class="w-2 h-2 rounded-full bg-white"></span>${escapeHtml(cat)}</span><button type="button" data-filter-cat="${cat}" class="rounded-full bg-white hover:bg-blue-50 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">View all &rarr;</button></div><div class="${layout}">${items.map(renderItem).join("")}</div></section>`;
+                    return `<section class="rounded-2xl border ${st.sectionBg} p-4 sm:p-5 space-y-3.5 shadow-sm"><div class="flex items-center justify-between gap-3 pb-2.5 border-b border-black/10"><span class="inline-flex items-center gap-2 rounded-full ${st.headerBg} text-white px-4 py-1 text-xs sm:text-sm font-extrabold">${escapeHtml(cat)}</span><button type="button" data-filter-cat="${cat}" class="rounded-full bg-white hover:bg-blue-50 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">View all &rarr;</button></div><div class="${layout}">${items.map(renderItem).join("")}</div></section>`;
                 }).join("");
             } else {
-                filtered.sort((a, b) => sortBy === "oldest" || sortBy === "yearAsc" ? getTime(a.doc) - getTime(b.doc) : getTime(b.doc) - getTime(a.doc));
-                documentContainer.className = layout;
-                documentContainer.innerHTML = filtered.map(renderItem).join("");
+                filtered.sort((a,b) => sortBy === "oldest" || sortBy === "yearAsc" ? getTime(a.doc) - getTime(b.doc) : getTime(b.doc) - getTime(a.doc));
+                documentContainer.className = layout; documentContainer.innerHTML = filtered.map(renderItem).join("");
             }
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); activeCategory = b.getAttribute("data-filter-cat"); activePage = "dashboard"; activeSubCategory = "ALL"; renderAll(); }));
             documentContainer.querySelectorAll("[data-doc-index]").forEach(c => c.addEventListener("click", () => { const i = Number(c.getAttribute("data-doc-index")); if (sobList[i]) openPdfModal(sobList[i]); }));
         }
-        function setViewMode(m) { viewMode = m; gridViewBtn.className = m==="grid"?"rounded-full p-2 bg-blue-600 text-white cursor-pointer":"rounded-full p-2 text-slate-500 cursor-pointer"; listViewBtn.className = m==="list"?"rounded-full p-2 bg-blue-600 text-white cursor-pointer":"rounded-full p-2 text-slate-500 cursor-pointer"; renderDocuments(); }
-        function resetAllFilters() { const ly = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL"; activePage = "dashboard"; activeCategory = "ALL"; activeSubCategory = "ALL"; activeYear = ly; searchQuery = ""; searchInput.value = ""; clearSearchBtn.classList.add("hidden"); renderAll(); }
-        function openPdfModal(doc) {
-            const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            pdfModalNumber.textContent = doc.sobNo || "—"; pdfModalTitle.textContent = doc.title || "Untitled Instruction"; pdfModalDate.textContent = formatDate(doc.issueDate);
-            pdfModalCatBadge.textContent = doc.category; pdfModalCatBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase border ${st.badge}`;
-            if (doc.subCategory) { pdfModalSubBadge.textContent = doc.subCategory; pdfModalSubBadge.classList.remove("hidden"); pdfModalSubBadge.classList.add("inline-flex"); } else { pdfModalSubBadge.classList.add("hidden"); }
-            pdfLoadingSpinner.classList.remove("hidden"); pdfLoadingSpinner.classList.add("flex");
-            pdfIframe.src = getEmbedUrl(doc.pdfUrl); pdfModalNewTab.href = getDirectOpenUrl(doc.pdfUrl);
-            pdfModal.classList.remove("hidden"); pdfModal.classList.add("flex"); syncBodyScrollLock();
+
+        function syncFormSobField(category, groupEl, inputEl, titleColEl) {
+            const isDoc = category === "DOCUMENTS";
+            groupEl.classList.toggle("hidden", isDoc);
+            inputEl.required = !isDoc;
+            if (isDoc) inputEl.value = "";
+            if (titleColEl) titleColEl.classList.toggle("sm:col-span-3", isDoc);
+            if (titleColEl) titleColEl.classList.toggle("sm:col-span-2", !isDoc);
         }
-        function closePdfModal() { pdfModal.classList.add("hidden"); pdfModal.classList.remove("flex"); pdfIframe.src = ""; syncBodyScrollLock(); }
+        function syncAddFields() {
+            const subs = SUB_CATEGORIES[addCategory.value] || [];
+            addSubCategory.disabled = !subs.length; addSubCategoryGroup.classList.toggle("opacity-60", !subs.length);
+            addSubCategory.innerHTML = subs.length ? subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("") : `<option value="">None (N/A)</option>`;
+            syncFormSobField(addCategory.value, addSobNoGroup, addSobNo, addTitleCol);
+        }
+        function syncEditFields(selectedSub = "") {
+            const subs = SUB_CATEGORIES[editCategory.value] || [];
+            editSubCategory.disabled = !subs.length; editSubCategoryGroup.classList.toggle("opacity-60", !subs.length);
+            editSubCategory.innerHTML = subs.length ? subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("") : `<option value="">None (N/A)</option>`;
+            if (selectedSub && subs.includes(selectedSub)) editSubCategory.value = selectedSub;
+            syncFormSobField(editCategory.value, editSobNoGroup, editSobNo, editTitleCol);
+        }
+
+        function openUnlockModal() { unlockPasswordInput.value = ""; unlockPasswordError.classList.add("hidden"); adminUnlockModal.classList.remove("hidden"); adminUnlockModal.classList.add("flex"); syncBodyScrollLock(); setTimeout(() => unlockPasswordInput.focus(), 50); }
+        function closeUnlockModal() { adminUnlockModal.classList.add("hidden"); adminUnlockModal.classList.remove("flex"); syncBodyScrollLock(); }
         function setAdminMode(enabled, notify = false) {
             isAdminMode = Boolean(enabled);
             headerAdminWrap.classList.toggle("hidden", !isAdminMode); headerAdminWrap.classList.toggle("flex", isAdminMode);
@@ -1218,36 +743,40 @@
             renderHighlights(); renderDocuments();
             if (notify) showToast(isAdminMode ? "Admin mode enabled." : "Admin mode hidden.", "info");
         }
-        function handleSecretAdminTap() { secretClickCount += 1; clearTimeout(secretClickTimer); if (secretClickCount >= 5) { secretClickCount = 0; setAdminMode(!isAdminMode, true); return; } secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 2000); }
-        function syncAddSubCategories() {
-            const subs = SUB_CATEGORIES[addCategory.value] || [];
-            addSubCategory.disabled = !subs.length; addSubCategoryGroup.classList.toggle("opacity-60", !subs.length);
-            addSubCategory.innerHTML = subs.length ? subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("") : `<option value="">None (N/A)</option>`;
+        function handleSecretAdminTap() {
+            if (isAdminMode) { setAdminMode(false, true); return; }
+            secretClickCount += 1; clearTimeout(secretClickTimer);
+            if (secretClickCount >= 5) { secretClickCount = 0; openUnlockModal(); return; }
+            secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 2000);
         }
-        function syncEditSubCategories(selectedSub = "") {
-            const subs = SUB_CATEGORIES[editCategory.value] || [];
-            editSubCategory.disabled = !subs.length; editSubCategoryGroup.classList.toggle("opacity-60", !subs.length);
-            editSubCategory.innerHTML = subs.length ? subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("") : `<option value="">None (N/A)</option>`;
-            if (selectedSub && subs.includes(selectedSub)) editSubCategory.value = selectedSub;
+
+        function openPdfModal(doc) {
+            const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
+            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
+            pdfModalNumber.textContent = doc.sobNo || ""; pdfModalNumber.classList.toggle("hidden", !showSob);
+            pdfModalTitle.textContent = doc.title || "Untitled Document"; pdfModalDate.textContent = formatDate(doc.issueDate);
+            pdfModalCatBadge.textContent = doc.category; pdfModalCatBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase border ${st.badge}`;
+            if (doc.subCategory) { pdfModalSubBadge.textContent = doc.subCategory; pdfModalSubBadge.classList.remove("hidden"); pdfModalSubBadge.classList.add("inline-flex"); } else pdfModalSubBadge.classList.add("hidden");
+            pdfLoadingSpinner.classList.remove("hidden"); pdfLoadingSpinner.classList.add("flex");
+            pdfIframe.src = getEmbedUrl(doc.pdfUrl); pdfModalNewTab.href = getDirectOpenUrl(doc.pdfUrl);
+            pdfModal.classList.remove("hidden"); pdfModal.classList.add("flex"); syncBodyScrollLock();
         }
+        function closePdfModal() { pdfModal.classList.add("hidden"); pdfModal.classList.remove("flex"); pdfIframe.src = ""; syncBodyScrollLock(); }
         function switchAdminTab(tab) {
             const active = tab === "highlights" ? "highlights" : (tab === "manage" ? "manage" : "add");
             [[adminTabAdd,"add"],[adminTabHighlights,"highlights"],[adminTabManage,"manage"]].forEach(([el,k]) => {
                 el.setAttribute("aria-selected", String(k===active));
-                el.className = k===active ? "inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 cursor-pointer shrink-0" : "inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer shrink-0";
+                el.className = k===active ? "rounded-t-xl border border-b-0 border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 cursor-pointer shrink-0" : "rounded-t-xl border border-transparent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer shrink-0";
             });
-            adminPanelAdd.classList.toggle("hidden", active !== "add");
-            adminPanelHighlights.classList.toggle("hidden", active !== "highlights");
-            adminPanelManage.classList.toggle("hidden", active !== "manage");
-            if (active === "highlights") populateHighlightsForm();
+            adminPanelAdd.classList.toggle("hidden", active !== "add"); adminPanelHighlights.classList.toggle("hidden", active !== "highlights"); adminPanelManage.classList.toggle("hidden", active !== "manage");
+            if (active === "highlights") { hlSobNo.value = highlightsData.sobNo||""; hlSobDate.value = highlightsData.sobDate||""; hlSobTitle.value = highlightsData.sobTitle||""; hlDriveTitle.value = highlightsData.driveTitle||""; hlDriveDate.value = highlightsData.driveDate||""; hlDriveNote.value = highlightsData.driveNote||""; hlMemoNo.value = highlightsData.memoNo||""; hlMemoDate.value = highlightsData.memoDate||""; hlMemoNote.value = highlightsData.memoNote||""; hlPassword.value = ""; hlFormError.classList.add("hidden"); }
             if (active === "manage") renderAdminManageList();
         }
-        function openAdminModal(tab = "add") { addFormError.classList.add("hidden"); switchAdminTab(tab); adminModal.classList.remove("hidden"); adminModal.classList.add("flex"); syncBodyScrollLock(); }
+        function openAdminModal(tab = "add") { addFormError.classList.add("hidden"); syncAddFields(); switchAdminTab(tab); adminModal.classList.remove("hidden"); adminModal.classList.add("flex"); syncBodyScrollLock(); }
         function closeAdminModal() { adminModal.classList.add("hidden"); adminModal.classList.remove("flex"); syncBodyScrollLock(); }
         function openEditModal(doc) {
-            pendingEditDoc = doc;
-            editSobNo.value = doc.sobNo || ""; editTitle.value = doc.title || ""; editCategory.value = normalizeCategory(doc.category);
-            syncEditSubCategories(normalizeSubCategory(doc.subCategory));
+            pendingEditDoc = doc; editCategory.value = normalizeCategory(doc.category); syncEditFields(normalizeSubCategory(doc.subCategory));
+            editSobNo.value = doc.category === "DOCUMENTS" ? "" : (doc.sobNo || ""); editTitle.value = doc.title || "";
             editIssueDate.value = (doc.issueDate || "").slice(0, 10); editPdfUrl.value = doc.pdfUrl || ""; editDescription.value = doc.description || "";
             editIsNew.checked = isDocumentNew(doc); editPassword.value = ""; editFormError.classList.add("hidden");
             editEntryModal.classList.remove("hidden"); editEntryModal.classList.add("flex"); syncBodyScrollLock();
@@ -1259,7 +788,8 @@
             const list = sobList.map((doc, index) => ({ doc, index })).filter(({ doc }) => !q || [doc.sobNo, doc.title, doc.category, doc.subCategory].join(" ").toLowerCase().includes(q));
             adminManageList.innerHTML = list.map(({ doc, index }) => {
                 const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-                return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 text-[11px]"><span class="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(doc.sobNo || "—")}</span><span class="font-bold uppercase px-2 py-0.5 rounded border ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${escapeHtml(doc.subCategory)}</span>`:""}<span class="text-slate-400">${escapeHtml(formatDate(doc.issueDate))}</span></div><p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">${escapeHtml(doc.title || "Untitled Instruction")}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-manage-edit="${index}" class="inline-flex items-center justify-center rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white px-3 py-2 text-xs font-semibold transition cursor-pointer min-h-[38px]">Edit</button><button type="button" data-manage-delete="${index}" class="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-2 text-xs font-semibold transition cursor-pointer min-h-[38px]">Delete</button></div></div>`;
+                const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
+                return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 text-[11px]">${showSob?`<span class="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(doc.sobNo)}</span>`:""}<span class="font-bold uppercase px-2 py-0.5 rounded border ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${escapeHtml(doc.subCategory)}</span>`:""}<span class="text-slate-400">${escapeHtml(formatDate(doc.issueDate))}</span></div><p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">${escapeHtml(doc.title || "Untitled Document")}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-manage-edit="${index}" class="rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Edit</button><button type="button" data-manage-delete="${index}" class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Delete</button></div></div>`;
             }).join("");
             adminManageList.querySelectorAll("[data-manage-edit]").forEach(b => b.addEventListener("click", () => { const i = Number(b.getAttribute("data-manage-edit")); if (sobList[i]) openEditModal(sobList[i]); }));
             adminManageList.querySelectorAll("[data-manage-delete]").forEach(b => b.addEventListener("click", () => { const i = Number(b.getAttribute("data-manage-delete")); if (sobList[i]) openDeleteModal(sobList[i]); }));
@@ -1270,96 +800,100 @@
         function init() {
             document.getElementById("currentYear").textContent = new Date().getFullYear();
             loadLocalHighlights(); renderHighlights(); updateLiveClock(); setInterval(updateLiveClock, 30000);
-            addIssueDate.value = getTodayIso(); syncAddSubCategories();
+            addIssueDate.value = getTodayIso(); syncAddFields();
 
-            openMobileDrawerBtn.addEventListener("click", openMobileDrawer);
-            closeMobileDrawerBtn.addEventListener("click", closeMobileDrawer);
-            mobileDrawerBackdrop.addEventListener("click", closeMobileDrawer);
+            openMobileDrawerBtn.addEventListener("click", openMobileDrawer); closeMobileDrawerBtn.addEventListener("click", closeMobileDrawer); mobileDrawerBackdrop.addEventListener("click", closeMobileDrawer);
             window.addEventListener("resize", () => { if (window.innerWidth >= 1024) mobileDrawerBackdrop.classList.add("hidden"); syncBodyScrollLock(); });
-
             document.querySelectorAll("[data-sidebar-page]").forEach(b => b.addEventListener("click", () => { activePage = b.getAttribute("data-sidebar-page") || "dashboard"; activeCategory = "ALL"; activeSubCategory = "ALL"; renderAll(); closeMobileDrawer(); }));
             document.querySelectorAll("[data-sidebar-cat]").forEach(b => b.addEventListener("click", () => { activeCategory = b.getAttribute("data-sidebar-cat") || "ALL"; activePage = activeCategory === "ALL" ? "all" : "dashboard"; activeSubCategory = "ALL"; renderAll(); closeMobileDrawer(); }));
 
             searchInput.addEventListener("input", e => { searchQuery = e.target.value; clearSearchBtn.classList.toggle("hidden", !searchQuery.length); clearSearchBtn.classList.toggle("flex", !!searchQuery.length); renderHighlights(); renderDocuments(); });
             clearSearchBtn.addEventListener("click", () => { searchQuery = ""; searchInput.value = ""; clearSearchBtn.classList.add("hidden"); renderHighlights(); renderDocuments(); });
-            headerYearFilter.addEventListener("change", e => setActiveYear(e.target.value));
-            yearFilter.addEventListener("change", e => setActiveYear(e.target.value));
+            headerYearFilter.addEventListener("change", e => setActiveYear(e.target.value)); yearFilter.addEventListener("change", e => setActiveYear(e.target.value));
             sortSelect.addEventListener("change", e => { sortBy = e.target.value; renderDocuments(); });
-            gridViewBtn.addEventListener("click", () => setViewMode("grid"));
-            listViewBtn.addEventListener("click", () => setViewMode("list"));
-            refreshBtn.addEventListener("click", () => fetchInstructions(true));
-            retryFetchBtn.addEventListener("click", () => fetchInstructions(false));
-            clearFiltersBtn.addEventListener("click", resetAllFilters);
-            emptyClearBtn.addEventListener("click", resetAllFilters);
+            gridViewBtn.addEventListener("click", () => { viewMode = "grid"; renderDocuments(); });
+            listViewBtn.addEventListener("click", () => { viewMode = "list"; renderDocuments(); });
+            refreshBtn.addEventListener("click", () => fetchInstructions(true)); retryFetchBtn.addEventListener("click", () => fetchInstructions(false));
+            clearFiltersBtn.addEventListener("click", () => { const ly = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL"; activePage = "dashboard"; activeCategory = "ALL"; activeSubCategory = "ALL"; activeYear = ly; searchQuery = ""; searchInput.value = ""; clearSearchBtn.classList.add("hidden"); renderAll(); });
+            emptyClearBtn.addEventListener("click", () => clearFiltersBtn.click());
 
-            pdfIframe.addEventListener("load", () => { pdfLoadingSpinner.classList.add("hidden"); pdfLoadingSpinner.classList.remove("flex"); });
-            closePdfModalBtn.addEventListener("click", closePdfModal);
-            pdfModal.addEventListener("click", e => { if (e.target === pdfModal) closePdfModal(); });
-
-            adminSecretLogo.addEventListener("click", handleSecretAdminTap);
-            adminSecretFooter.addEventListener("click", handleSecretAdminTap);
+            adminSecretLogo.addEventListener("click", handleSecretAdminTap); adminSecretFooter.addEventListener("click", handleSecretAdminTap);
             hideAdminBtn.addEventListener("click", () => setAdminMode(false, true));
+            closeUnlockModalBtn.addEventListener("click", closeUnlockModal); cancelUnlockBtn.addEventListener("click", closeUnlockModal);
+            adminUnlockForm.addEventListener("submit", async e => {
+                e.preventDefault(); unlockPasswordError.classList.add("hidden");
+                const pwd = unlockPasswordInput.value;
+                try {
+                    if (isScriptConfigured()) await postToScript({ action: "verify", password: pwd });
+                    closeUnlockModal(); setAdminMode(true, true);
+                } catch (err) {
+                    if (String(err.message || "").toLowerCase().includes("unknown action")) { closeUnlockModal(); setAdminMode(true, true); return; }
+                    unlockPasswordError.textContent = err.message || "Invalid password."; unlockPasswordError.classList.remove("hidden");
+                }
+            });
+
+            pdfIframe.addEventListener("load", () => pdfLoadingSpinner.classList.add("hidden"));
+            closePdfModalBtn.addEventListener("click", closePdfModal); pdfModal.addEventListener("click", e => { if (e.target === pdfModal) closePdfModal(); });
             document.querySelectorAll("[data-open-admin]").forEach(b => b.addEventListener("click", () => { closeMobileDrawer(); openAdminModal(b.getAttribute("data-admin-tab") || "add"); }));
             closeAdminModalBtn.addEventListener("click", closeAdminModal); cancelAddBtn.addEventListener("click", closeAdminModal); cancelHighlightsBtn.addEventListener("click", closeAdminModal);
             adminTabAdd.addEventListener("click", () => switchAdminTab("add")); adminTabHighlights.addEventListener("click", () => switchAdminTab("highlights")); adminTabManage.addEventListener("click", () => switchAdminTab("manage"));
-            addCategory.addEventListener("change", syncAddSubCategories);
-            adminManageSearch.addEventListener("input", renderAdminManageList);
-            toggleAddPassBtn.addEventListener("click", () => { addPassword.type = addPassword.type === "password" ? "text" : "password"; });
+            addCategory.addEventListener("change", syncAddFields); adminManageSearch.addEventListener("input", renderAdminManageList);
 
             addEntryForm.addEventListener("submit", async e => {
-                e.preventDefault(); addFormError.classList.add("hidden"); saveEntryBtn.disabled = true; saveEntrySpinner.classList.remove("hidden"); saveEntryBtnText.textContent = "Saving...";
+                e.preventDefault(); addFormError.classList.add("hidden"); saveEntryBtnText.textContent = "Saving...";
+                const isDoc = addCategory.value === "DOCUMENTS";
                 try {
-                    await postToScript({ action: "add", password: addPassword.value, data: { sobNo: addSobNo.value.trim(), title: addTitle.value.trim(), category: addCategory.value, subCategory: addSubCategory.disabled ? "" : addSubCategory.value, issueDate: addIssueDate.value, pdfUrl: addPdfUrl.value.trim(), description: addDescription.value.trim(), isNew: !!addIsNew.checked } });
-                    closeAdminModal(); addEntryForm.reset(); addIssueDate.value = getTodayIso(); syncAddSubCategories(); showToast("SOB entry saved!", "success"); await fetchInstructions(false);
+                    await postToScript({ action: "add", password: addPassword.value, data: { sobNo: isDoc ? "" : addSobNo.value.trim(), title: addTitle.value.trim(), category: addCategory.value, subCategory: addSubCategory.disabled ? "" : addSubCategory.value, issueDate: addIssueDate.value, pdfUrl: addPdfUrl.value.trim(), description: addDescription.value.trim(), isNew: !!addIsNew.checked } });
+                    closeAdminModal(); addEntryForm.reset(); addIssueDate.value = getTodayIso(); syncAddFields(); showToast("Entry saved!", "success"); await fetchInstructions(false);
                 } catch (err) { addFormError.textContent = err.message; addFormError.classList.remove("hidden"); }
-                finally { saveEntryBtn.disabled = false; saveEntrySpinner.classList.add("hidden"); saveEntryBtnText.textContent = "Save to Live Portal"; }
+                finally { saveEntryBtnText.textContent = "Save to Live Portal"; }
             });
 
             highlightsForm.addEventListener("submit", async e => {
-                e.preventDefault(); hlFormError.classList.add("hidden"); saveHighlightsBtn.disabled = true; saveHighlightsBtnText.textContent = "Saving...";
+                e.preventDefault(); hlFormError.classList.add("hidden"); saveHighlightsBtnText.textContent = "Saving...";
                 const next = { sobNo: hlSobNo.value.trim(), sobDate: hlSobDate.value.trim(), sobTitle: hlSobTitle.value.trim(), driveTitle: hlDriveTitle.value.trim(), driveDate: hlDriveDate.value.trim(), driveNote: hlDriveNote.value.trim(), memoNo: hlMemoNo.value.trim(), memoDate: hlMemoDate.value.trim(), memoNote: hlMemoNote.value.trim() };
                 try {
                     if (isScriptConfigured()) await postToScript({ action: "saveHighlights", password: hlPassword.value, data: next });
                     highlightsData = next; saveLocalHighlights(); renderHighlights(); closeAdminModal(); showToast("Highlights updated!", "success");
                 } catch (err) { highlightsData = next; saveLocalHighlights(); renderHighlights(); hlFormError.textContent = `${err.message} (Saved locally.)`; hlFormError.classList.remove("hidden"); }
-                finally { saveHighlightsBtn.disabled = false; saveHighlightsBtnText.textContent = "Save Dashboard Highlights"; }
+                finally { saveHighlightsBtnText.textContent = "Save Dashboard Highlights"; }
             });
 
-            editCategory.addEventListener("change", () => syncEditSubCategories());
+            editCategory.addEventListener("change", () => syncEditFields());
             closeEditModalBtn.addEventListener("click", closeEditModal); cancelEditBtn.addEventListener("click", closeEditModal);
-            editEntryModal.addEventListener("click", e => { if (e.target === editEntryModal) closeEditModal(); });
             editEntryForm.addEventListener("submit", async e => {
-                e.preventDefault(); if (!pendingEditDoc) return; editFormError.classList.add("hidden"); saveEditBtn.disabled = true; saveEditBtnText.textContent = "Updating...";
+                e.preventDefault(); if (!pendingEditDoc) return; editFormError.classList.add("hidden"); saveEditBtnText.textContent = "Updating...";
+                const isDoc = editCategory.value === "DOCUMENTS";
                 try {
-                    await postToScript({ action: "update", password: editPassword.value, id: pendingEditDoc.id, sobNo: pendingEditDoc.sobNo, entry: { sobNo: editSobNo.value.trim(), title: editTitle.value.trim(), category: editCategory.value, subCategory: editSubCategory.disabled ? "" : editSubCategory.value, issueDate: editIssueDate.value, pdfUrl: editPdfUrl.value.trim(), description: editDescription.value.trim(), isNew: !!editIsNew.checked } });
-                    closeEditModal(); showToast("SOB entry updated!", "success"); await fetchInstructions(false);
+                    await postToScript({ action: "update", password: editPassword.value, id: pendingEditDoc.id, sobNo: pendingEditDoc.sobNo, entry: { sobNo: isDoc ? "" : editSobNo.value.trim(), title: editTitle.value.trim(), category: editCategory.value, subCategory: editSubCategory.disabled ? "" : editSubCategory.value, issueDate: editIssueDate.value, pdfUrl: editPdfUrl.value.trim(), description: editDescription.value.trim(), isNew: !!editIsNew.checked } });
+                    closeEditModal(); showToast("Entry updated!", "success"); await fetchInstructions(false);
                 } catch (err) { editFormError.textContent = err.message; editFormError.classList.remove("hidden"); }
-                finally { saveEditBtn.disabled = false; saveEditBtnText.textContent = "Update Entry"; }
+                finally { saveEditBtnText.textContent = "Update Entry"; }
             });
 
             closeDeleteModalBtn.addEventListener("click", closeDeleteModal); cancelDeleteBtn.addEventListener("click", closeDeleteModal);
-            toggleDeletePassBtn.addEventListener("click", () => { deletePasswordInput.type = deletePasswordInput.type === "password" ? "text" : "password"; });
             deletePasswordForm.addEventListener("submit", async e => {
-                e.preventDefault(); if (!pendingDeleteDoc) return; deletePasswordError.classList.add("hidden"); confirmDeleteBtn.disabled = true; confirmDeleteSpinner.classList.remove("hidden"); confirmDeleteBtnText.textContent = "Deleting...";
+                e.preventDefault(); if (!pendingDeleteDoc) return; deletePasswordError.classList.add("hidden"); confirmDeleteBtnText.textContent = "Deleting...";
                 try {
                     await postToScript({ action: "delete", password: deletePasswordInput.value, id: pendingDeleteDoc.id, sobNo: pendingDeleteDoc.sobNo });
-                    closeDeleteModal(); showToast("SOB entry deleted.", "success"); await fetchInstructions(false);
+                    closeDeleteModal(); showToast("Entry deleted.", "success"); await fetchInstructions(false);
                 } catch (err) { deletePasswordError.textContent = err.message; deletePasswordError.classList.remove("hidden"); }
-                finally { confirmDeleteBtn.disabled = false; confirmDeleteSpinner.classList.add("hidden"); confirmDeleteBtnText.textContent = "Confirm Delete"; }
+                finally { confirmDeleteBtnText.textContent = "Confirm Delete"; }
             });
+
+            highlightSobSearchBtn.addEventListener("click", () => { const v = highlightSobNo.textContent.trim(); if (v && v !== "—") { searchQuery = v; searchInput.value = v; clearSearchBtn.classList.remove("hidden"); renderHighlights(); renderDocuments(); } });
+            highlightMemoSearchBtn.addEventListener("click", () => { const v = highlightMemoNo.textContent.trim(); if (v && v !== "—") { searchQuery = v; searchInput.value = v; clearSearchBtn.classList.remove("hidden"); renderHighlights(); renderDocuments(); } });
 
             document.addEventListener("keydown", e => {
                 if (e.key === "Escape") {
                     if (!deleteConfirmModal.classList.contains("hidden")) closeDeleteModal();
                     else if (!editEntryModal.classList.contains("hidden")) closeEditModal();
+                    else if (!adminUnlockModal.classList.contains("hidden")) closeUnlockModal();
                     else if (!pdfModal.classList.contains("hidden")) closePdfModal();
                     else if (!adminModal.classList.contains("hidden")) closeAdminModal();
                     else if (!mobileDrawer.classList.contains("-translate-x-full") && window.innerWidth < 1024) closeMobileDrawer();
                 }
             });
-
-            highlightSobSearchBtn.addEventListener("click", () => { const v = highlightSobNo.textContent.trim(); if (v && v !== "—") { searchQuery = v; searchInput.value = v; clearSearchBtn.classList.remove("hidden"); clearSearchBtn.classList.add("flex"); renderHighlights(); renderDocuments(); } });
-            highlightMemoSearchBtn.addEventListener("click", () => { const v = highlightMemoNo.textContent.trim(); if (v && v !== "—") { searchQuery = v; searchInput.value = v; clearSearchBtn.classList.remove("hidden"); clearSearchBtn.classList.add("flex"); renderHighlights(); renderDocuments(); } });
 
             renderStats();
             fetchInstructions(false);
