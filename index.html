@@ -226,7 +226,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 self-start sm:self-center w-full sm:w-auto">
-                        <!-- Header Year Selector (Defaults to Latest Year, updates all KPI counts & filters) -->
+                        <!-- Header Year Selector (Updates all KPI counts & filters) -->
                         <div class="relative">
                             <label for="headerYearFilter" class="sr-only">Select year for KPI counts</label>
                             <select
@@ -1229,7 +1229,6 @@
         let activeCategory = "ALL";
         let activeSubCategory = "ALL";
         let activeYear = "ALL";
-        let hasInitializedYear = false;
         let searchQuery = "";
         let sortBy = "yearDesc";
         let viewMode = "grid"; // "grid" or "list"
@@ -1914,20 +1913,15 @@
             yearFilter.innerHTML = toolbarOptions;
             headerYearFilter.innerHTML = headerOptions;
 
-            if (!hasInitializedYear && sortedYears.length > 0) {
-                activeYear = sortedYears[0];
-                hasInitializedYear = true;
-            } else if (activeYear !== "ALL" && !sortedYears.includes(activeYear)) {
-                activeYear = sortedYears.length > 0 ? sortedYears[0] : "ALL";
+            if (!sortedYears.includes(activeYear)) {
+                activeYear = "ALL";
             }
-
             yearFilter.value = activeYear;
             headerYearFilter.value = activeYear;
         }
 
         function setActiveYear(nextYear) {
             activeYear = nextYear || "ALL";
-            hasInitializedYear = true;
             yearFilter.value = activeYear;
             headerYearFilter.value = activeYear;
             renderHighlights();
@@ -2251,8 +2245,7 @@
                     return true;
                 });
 
-            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
-            const hasActiveFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== latestYear || query.length > 0;
+            const hasActiveFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
             clearFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
             clearFiltersBtn.classList.toggle("inline-flex", hasActiveFilters);
 
@@ -2267,9 +2260,7 @@
             if (sobList.length === 0) {
                 resultsCount.textContent = "No instructions available yet";
             } else if (isHomePage) {
-                resultsCount.textContent = activeYear === "ALL"
-                    ? "Dashboard — Showing latest 3 instructions in each category"
-                    : `Dashboard (${activeYear}) — Showing latest 3 instructions in each category`;
+                resultsCount.textContent = "Dashboard — Showing latest 3 instructions in each category";
             } else if (isAllInstructionsPage) {
                 resultsCount.textContent = `All Instructions — Showing all ${shown} instruction${shown === 1 ? "" : "s"} (excluding documents)`;
             } else {
@@ -2479,13 +2470,12 @@
         }
 
         function resetAllFilters() {
-            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
             activePage = "dashboard";
             activeCategory = "ALL";
             activeSubCategory = "ALL";
-            activeYear = latestYear;
-            yearFilter.value = activeYear;
-            headerYearFilter.value = activeYear;
+            activeYear = "ALL";
+            yearFilter.value = "ALL";
+            headerYearFilter.value = "ALL";
             searchQuery = "";
             searchInput.value = "";
             clearSearchBtn.classList.add("hidden");
