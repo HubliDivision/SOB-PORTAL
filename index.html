@@ -110,13 +110,23 @@
             <nav class="px-3 py-4 space-y-1.5 text-sm font-semibold">
                 <button
                     type="button"
-                    data-sidebar-cat="ALL"
+                    data-sidebar-page="dashboard"
                     class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]"
                 >
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
                     </svg>
                     <span>Dashboard</span>
+                </button>
+                <button
+                    type="button"
+                    data-sidebar-page="all"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]"
+                >
+                    <svg class="w-4 h-4 shrink-0 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span>All Instructions</span>
                 </button>
                 <button
                     type="button"
@@ -232,6 +242,18 @@
                             <button
                                 type="button"
                                 data-open-admin
+                                data-admin-tab="highlights"
+                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 border border-amber-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]"
+                                title="Edit Latest SOB No., Safety Drive & Correction Memo"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                <span>Edit Highlights</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-open-admin
                                 data-admin-tab="add"
                                 class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 border border-emerald-300/40 px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer shadow-sm min-h-[40px]"
                                 title="Add a new SOB entry directly to the live portal"
@@ -277,8 +299,83 @@
         <!-- =============================================================== -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-            <!-- Search, Year Filter, Sort, View Toggle, Refresh & Category Toolbar -->
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 mb-5 sm:mb-6" aria-label="Search and filter instructions">
+            <!-- =========================================================== -->
+            <!-- UPPER DASHBOARD HIGHLIGHTS STRIP (DASHBOARD VIEW ONLY)      -->
+            <!-- =========================================================== -->
+            <section id="highlightsStrip" class="mb-5 sm:mb-6 grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4" aria-label="Key operational highlights">
+                <!-- Card 1: Latest SOB No. -->
+                <div class="bg-white rounded-2xl border border-blue-200 border-l-4 border-l-blue-700 p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Latest SOB No.</span>
+                            <span id="highlightSobDate" class="text-[11px] font-semibold text-slate-400">—</span>
+                        </div>
+                        <p id="highlightSobNo" class="text-xl sm:text-2xl font-extrabold font-mono text-slate-900 tracking-tight">—</p>
+                        <p id="highlightSobTitle" class="text-xs text-slate-600 mt-1 line-clamp-2">Waiting for live SOB records...</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Auto-synced / Admin</span>
+                        <button
+                            id="highlightSobSearchBtn"
+                            type="button"
+                            class="text-xs font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer"
+                        >
+                            Find SOB &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Safety Drive -->
+                <div class="bg-white rounded-2xl border border-emerald-200 border-l-4 border-l-emerald-600 p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Safety Drive</span>
+                            <span id="highlightDriveDate" class="text-[11px] font-semibold text-slate-400">—</span>
+                        </div>
+                        <p id="highlightDriveTitle" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">No active safety drive set</p>
+                        <p id="highlightDriveNote" class="text-xs text-slate-600 mt-1 line-clamp-2">Enable Admin mode to enter the current safety drive.</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Active Focus
+                        </span>
+                        <button
+                            type="button"
+                            data-open-admin
+                            data-admin-tab="highlights"
+                            class="hidden data-admin-highlight-edit text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer"
+                        >
+                            Edit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Correction Memo -->
+                <div class="bg-white rounded-2xl border border-amber-200 border-l-4 border-l-amber-500 p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Correction Memo</span>
+                            <span id="highlightMemoDate" class="text-[11px] font-semibold text-slate-400">—</span>
+                        </div>
+                        <p id="highlightMemoNo" class="text-xl sm:text-2xl font-extrabold font-mono text-slate-900 tracking-tight">—</p>
+                        <p id="highlightMemoNote" class="text-xs text-slate-600 mt-1 line-clamp-2">No correction memo entered yet.</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Operational Notice</span>
+                        <button
+                            id="highlightMemoSearchBtn"
+                            type="button"
+                            class="text-xs font-bold text-amber-700 hover:text-amber-900 hover:underline cursor-pointer"
+                        >
+                            Search Memo &rarr;
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search, Year Filter, Sort, View Toggle, Refresh & Category Toolbar (Hidden on Dashboard) -->
+            <section id="filterToolbar" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 mb-5 sm:mb-6" aria-label="Search and filter instructions">
                 <!-- Row 1: Search & Controls -->
                 <div class="flex flex-col lg:flex-row gap-2.5 sm:gap-3 lg:items-center lg:justify-between">
                     <!-- Live Search Input -->
@@ -417,7 +514,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
-                    <span>Clear Filters</span>
+                    <span>Back to Dashboard</span>
                 </button>
             </div>
 
@@ -492,7 +589,7 @@
                     type="button"
                     class="hidden mt-5 items-center gap-2 rounded-xl bg-[#0b3c9c] hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer min-h-[44px]"
                 >
-                    Clear Filters
+                    Back to Dashboard
                 </button>
             </section>
         </main>
@@ -589,7 +686,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- ADMIN MODAL (ADD NEW ENTRY & MANAGE / DELETE)                       -->
+    <!-- ADMIN MODAL (ADD NEW ENTRY, HIGHLIGHTS & MANAGE / DELETE)           -->
     <!-- =================================================================== -->
     <div
         id="adminModal"
@@ -630,6 +727,18 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                     </svg>
                     <span>Add New Entry</span>
+                </button>
+                <button
+                    id="adminTabHighlights"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0"
+                >
+                    <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <span>Highlights</span>
                 </button>
                 <button
                     id="adminTabManage"
@@ -820,7 +929,61 @@
                     </form>
                 </div>
 
-                <!-- TAB 2: MANAGE / DELETE -->
+                <!-- TAB 2: UPPER DASHBOARD HIGHLIGHTS -->
+                <div id="adminPanelHighlights" class="hidden">
+                    <form id="highlightsForm" class="space-y-4">
+                        <!-- Latest SOB Override -->
+                        <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-blue-800">1. Latest SOB No. (Leave blank to auto-detect from sheet)</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="hlSobNo" placeholder="e.g. SOB/2027/001" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="date" id="hlSobDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="text" id="hlSobTitle" placeholder="Short title / summary" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                            </div>
+                        </div>
+
+                        <!-- Safety Drive -->
+                        <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">2. Safety Drive</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="hlDriveTitle" placeholder="e.g. Monsoon & Fog Safety Drive" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="date" id="hlDriveDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                            </div>
+                            <input type="text" id="hlDriveNote" placeholder="Key checks, lobby instructions, or duration..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                        </div>
+
+                        <!-- Correction Memo -->
+                        <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">3. Correction Memo</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="hlMemoNo" placeholder="e.g. CM/UBL/2027/04" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                                <input type="date" id="hlMemoDate" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                            </div>
+                            <input type="text" id="hlMemoNote" placeholder="Brief summary of the correction memo..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm min-h-[42px]">
+                        </div>
+
+                        <!-- Admin Password -->
+                        <div class="pt-2 border-t border-slate-200">
+                            <label for="hlPassword" class="block text-xs font-semibold text-slate-700 mb-1">
+                                Admin Password <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="password" id="hlPassword" required autocomplete="current-password" placeholder="Enter your Admin password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 min-h-[44px]">
+                        </div>
+
+                        <div id="hlFormError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+
+                        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-2">
+                            <button id="cancelHighlightsBtn" type="button" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer min-h-[44px]">
+                                Cancel
+                            </button>
+                            <button id="saveHighlightsBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-60 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer shadow-sm min-h-[44px]">
+                                <span id="saveHighlightsBtnText">Save Dashboard Highlights</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: MANAGE / DELETE -->
                 <div id="adminPanelManage" class="hidden space-y-4">
                     <input
                         type="text"
@@ -950,6 +1113,7 @@
            ===================================================================== */
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1w5gucoWnEmt2kyZmIP74CN-BsLdZmPHxj4thryZg9STGnn9j0dBaU8eucTOtEE_g/exec";
         const PLACEHOLDER_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+        const HIGHLIGHTS_STORAGE_KEY = "ubl_sob_highlights_v1";
 
         /* =====================================================================
            CATEGORY & THEME CONFIGURATION
@@ -965,7 +1129,8 @@
 
         const CATEGORY_STYLES = {
             SAFETY: {
-                sectionBg: "bg-emerald-50/80 border-emerald-200/80",
+                sectionBg: "bg-emerald-100/90 border-emerald-300 border-l-4 border-l-emerald-600",
+                headerBg: "bg-emerald-700",
                 badge: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
                 dot: "bg-rose-500",
                 cardBorder: "border-t-emerald-500",
@@ -980,7 +1145,8 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-400"
             },
             TECHNICAL: {
-                sectionBg: "bg-violet-50/80 border-violet-200/80",
+                sectionBg: "bg-violet-100/90 border-violet-300 border-l-4 border-l-violet-600",
+                headerBg: "bg-violet-700",
                 badge: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
                 dot: "bg-blue-500",
                 cardBorder: "border-t-violet-500",
@@ -995,7 +1161,8 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-violet-50 hover:text-violet-800 hover:border-violet-400"
             },
             OTHER: {
-                sectionBg: "bg-amber-50/80 border-amber-200/80",
+                sectionBg: "bg-amber-100/90 border-amber-300 border-l-4 border-l-amber-500",
+                headerBg: "bg-amber-700",
                 badge: "bg-amber-100 text-amber-900 border-amber-200 hover:bg-amber-200",
                 dot: "bg-amber-500",
                 cardBorder: "border-t-amber-500",
@@ -1010,7 +1177,8 @@
                 subIdle: "bg-white text-slate-800 border-slate-300 hover:bg-amber-50"
             },
             DOCUMENTS: {
-                sectionBg: "bg-teal-50/80 border-teal-200/80",
+                sectionBg: "bg-teal-100/90 border-teal-300 border-l-4 border-l-teal-600",
+                headerBg: "bg-teal-700",
                 badge: "bg-teal-100 text-teal-800 border-teal-200 hover:bg-teal-200",
                 dot: "bg-teal-500",
                 cardBorder: "border-t-teal-500",
@@ -1030,9 +1198,20 @@
            APPLICATION STATE
            ===================================================================== */
         let sobList = [];
+        let highlightsData = {
+            sobNo: "",
+            sobDate: "",
+            sobTitle: "",
+            driveTitle: "",
+            driveDate: "",
+            driveNote: "",
+            memoNo: "",
+            memoDate: "",
+            memoNote: ""
+        };
+        let activePage = "dashboard"; // "dashboard" or "all"
         let activeCategory = "ALL";
         let activeSubCategory = "ALL";
-        let onlyNew = false;
         let activeYear = "ALL";
         let searchQuery = "";
         let sortBy = "yearDesc";
@@ -1055,6 +1234,7 @@
 
         const statsBar = document.getElementById("statsBar");
         const primaryCategoryBar = document.getElementById("primaryCategoryBar");
+        const filterToolbar = document.getElementById("filterToolbar");
         const subCategoryWrapper = document.getElementById("subCategoryWrapper");
         const subCategoryLabel = document.getElementById("subCategoryLabel");
         const subCategoryBar = document.getElementById("subCategoryBar");
@@ -1068,6 +1248,20 @@
         const refreshIcon = document.getElementById("refreshIcon");
         const resultsCount = document.getElementById("resultsCount");
         const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+
+        // Highlights Strip DOM
+        const highlightsStrip = document.getElementById("highlightsStrip");
+        const highlightSobNo = document.getElementById("highlightSobNo");
+        const highlightSobDate = document.getElementById("highlightSobDate");
+        const highlightSobTitle = document.getElementById("highlightSobTitle");
+        const highlightSobSearchBtn = document.getElementById("highlightSobSearchBtn");
+        const highlightDriveTitle = document.getElementById("highlightDriveTitle");
+        const highlightDriveDate = document.getElementById("highlightDriveDate");
+        const highlightDriveNote = document.getElementById("highlightDriveNote");
+        const highlightMemoNo = document.getElementById("highlightMemoNo");
+        const highlightMemoDate = document.getElementById("highlightMemoDate");
+        const highlightMemoNote = document.getElementById("highlightMemoNote");
+        const highlightMemoSearchBtn = document.getElementById("highlightMemoSearchBtn");
 
         const setupBanner = document.getElementById("setupBanner");
         const loadingState = document.getElementById("loadingState");
@@ -1103,10 +1297,29 @@
         const adminModal = document.getElementById("adminModal");
         const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
         const adminTabAdd = document.getElementById("adminTabAdd");
+        const adminTabHighlights = document.getElementById("adminTabHighlights");
         const adminTabManage = document.getElementById("adminTabManage");
         const adminManageCountBadge = document.getElementById("adminManageCountBadge");
         const adminPanelAdd = document.getElementById("adminPanelAdd");
+        const adminPanelHighlights = document.getElementById("adminPanelHighlights");
         const adminPanelManage = document.getElementById("adminPanelManage");
+
+        // Highlights Form
+        const highlightsForm = document.getElementById("highlightsForm");
+        const hlSobNo = document.getElementById("hlSobNo");
+        const hlSobDate = document.getElementById("hlSobDate");
+        const hlSobTitle = document.getElementById("hlSobTitle");
+        const hlDriveTitle = document.getElementById("hlDriveTitle");
+        const hlDriveDate = document.getElementById("hlDriveDate");
+        const hlDriveNote = document.getElementById("hlDriveNote");
+        const hlMemoNo = document.getElementById("hlMemoNo");
+        const hlMemoDate = document.getElementById("hlMemoDate");
+        const hlMemoNote = document.getElementById("hlMemoNote");
+        const hlPassword = document.getElementById("hlPassword");
+        const hlFormError = document.getElementById("hlFormError");
+        const cancelHighlightsBtn = document.getElementById("cancelHighlightsBtn");
+        const saveHighlightsBtn = document.getElementById("saveHighlightsBtn");
+        const saveHighlightsBtnText = document.getElementById("saveHighlightsBtnText");
 
         // Add Entry Form
         const addEntryForm = document.getElementById("addEntryForm");
@@ -1177,11 +1390,19 @@
         }
 
         function updateSidebarActiveState() {
+            const activeClass = "w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]";
+            const idleClass = "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]";
+
+            document.querySelectorAll("[data-sidebar-page]").forEach(btn => {
+                const page = btn.getAttribute("data-sidebar-page");
+                const isAct = activeCategory === "ALL" && activePage === page;
+                btn.className = isAct ? activeClass : idleClass;
+            });
+
             document.querySelectorAll("[data-sidebar-cat]").forEach(btn => {
-                const isAct = btn.getAttribute("data-sidebar-cat") === activeCategory && !onlyNew;
-                btn.className = isAct
-                    ? "w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white shadow-sm transition cursor-pointer min-h-[44px]"
-                    : "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/10 hover:text-white transition cursor-pointer min-h-[44px]";
+                const cat = btn.getAttribute("data-sidebar-cat");
+                const isAct = activeCategory === cat;
+                btn.className = isAct ? activeClass : idleClass;
             });
         }
 
@@ -1241,7 +1462,6 @@
             });
         }
 
-        // Returns true if issued within the last 15 days OR if isNew is truthy.
         function isDocumentNew(doc) {
             if (doc.isNew === true || String(doc.isNew).trim().toLowerCase() === "true") {
                 return true;
@@ -1320,6 +1540,98 @@
         }
 
         /* =====================================================================
+           HIGHLIGHTS STORAGE & RENDERING
+           ===================================================================== */
+        function loadLocalHighlights() {
+            try {
+                const raw = localStorage.getItem(HIGHLIGHTS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    highlightsData = { ...highlightsData, ...parsed };
+                }
+            } catch (err) {
+                // Ignore storage errors
+            }
+        }
+
+        function saveLocalHighlights() {
+            try {
+                localStorage.setItem(HIGHLIGHTS_STORAGE_KEY, JSON.stringify(highlightsData));
+            } catch (err) {
+                // Ignore storage errors
+            }
+        }
+
+        function getLatestDocFromList() {
+            const nonDocs = sobList.filter(doc => doc.category !== "DOCUMENTS");
+            const pool = nonDocs.length ? nonDocs : sobList;
+            if (!pool.length) return null;
+            return [...pool].sort((a, b) => {
+                const da = parseIsoDate(a.issueDate);
+                const db = parseIsoDate(b.issueDate);
+                return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+            })[0];
+        }
+
+        function isDashboardHomeView() {
+            return (
+                activePage === "dashboard" &&
+                activeCategory === "ALL" &&
+                activeSubCategory === "ALL" &&
+                activeYear === "ALL" &&
+                searchQuery.trim().length === 0
+            );
+        }
+
+        function syncToolbarVisibility() {
+            if (!filterToolbar) return;
+            const hideOnDashboard = isDashboardHomeView();
+            filterToolbar.classList.toggle("hidden", hideOnDashboard);
+        }
+
+        function renderHighlights() {
+            const showStrip = isDashboardHomeView();
+            highlightsStrip.classList.toggle("hidden", !showStrip);
+            syncToolbarVisibility();
+            if (!showStrip) return;
+
+            const latestDoc = getLatestDocFromList();
+            const sobNo = highlightsData.sobNo || (latestDoc ? latestDoc.sobNo : "") || "—";
+            const sobDate = highlightsData.sobDate || (latestDoc ? latestDoc.issueDate : "");
+            const sobTitle = highlightsData.sobTitle || (latestDoc ? latestDoc.title : "No SOB records available yet.");
+
+            highlightSobNo.textContent = sobNo;
+            highlightSobDate.textContent = sobDate ? formatDate(sobDate) : "—";
+            highlightSobTitle.textContent = sobTitle;
+
+            highlightDriveTitle.textContent = highlightsData.driveTitle || "No active safety drive set";
+            highlightDriveDate.textContent = highlightsData.driveDate ? formatDate(highlightsData.driveDate) : "—";
+            highlightDriveNote.textContent = highlightsData.driveNote || "Enable Admin mode to enter the current safety drive.";
+
+            highlightMemoNo.textContent = highlightsData.memoNo || "—";
+            highlightMemoDate.textContent = highlightsData.memoDate ? formatDate(highlightsData.memoDate) : "—";
+            highlightMemoNote.textContent = highlightsData.memoNote || "No correction memo entered yet.";
+
+            document.querySelectorAll(".data-admin-highlight-edit").forEach(btn => {
+                btn.classList.toggle("hidden", !isAdminMode);
+            });
+        }
+
+        function populateHighlightsForm() {
+            hlSobNo.value = highlightsData.sobNo || "";
+            hlSobDate.value = highlightsData.sobDate || "";
+            hlSobTitle.value = highlightsData.sobTitle || "";
+            hlDriveTitle.value = highlightsData.driveTitle || "";
+            hlDriveDate.value = highlightsData.driveDate || "";
+            hlDriveNote.value = highlightsData.driveNote || "";
+            hlMemoNo.value = highlightsData.memoNo || "";
+            hlMemoDate.value = highlightsData.memoDate || "";
+            hlMemoNote.value = highlightsData.memoNote || "";
+            hlPassword.value = "";
+            hlFormError.classList.add("hidden");
+        }
+
+        /* =====================================================================
            BACKEND API (GOOGLE APPS SCRIPT)
            ===================================================================== */
         function hideAllViewStates() {
@@ -1365,6 +1677,11 @@
                     ? payload
                     : (Array.isArray(payload?.data) ? payload.data : []);
 
+                if (payload && !Array.isArray(payload) && payload.highlights && typeof payload.highlights === "object") {
+                    highlightsData = { ...highlightsData, ...payload.highlights };
+                    saveLocalHighlights();
+                }
+
                 sobList = rows.map(item => ({
                     id: String(item.id ?? ""),
                     sobNo: String(item.sobNo ?? "").trim(),
@@ -1387,6 +1704,7 @@
                 isLoading = false;
                 hasError = true;
                 sobList = [];
+                renderHighlights();
                 renderStats();
                 renderYearFilter();
                 renderPrimaryCategories();
@@ -1437,6 +1755,7 @@
            RENDERING FUNCTIONS
            ===================================================================== */
         function renderAll() {
+            renderHighlights();
             renderStats();
             renderYearFilter();
             renderPrimaryCategories();
@@ -1447,8 +1766,9 @@
         }
 
         function renderStats() {
+            const allInstructionsCount = sobList.filter(doc => doc.category !== "DOCUMENTS").length;
             const counts = {
-                NEW: sobList.filter(doc => isDocumentNew(doc)).length,
+                ALL: allInstructionsCount,
                 SAFETY: 0,
                 TECHNICAL: 0,
                 OTHER: 0,
@@ -1456,18 +1776,18 @@
             };
 
             sobList.forEach(doc => {
-                if (counts[doc.category] !== undefined) counts[doc.category] += 1;
+                if (counts[doc.category] !== undefined && doc.category !== "ALL") counts[doc.category] += 1;
             });
 
             const cards = [
                 {
-                    key: "NEW",
-                    label: "NEW INSTRUCTIONS",
+                    key: "ALL",
+                    label: "ALL INSTRUCTIONS",
                     gradient: "kpi-all",
                     border: "border-white/25",
                     active: "ring-4 ring-white/60 scale-[1.02]",
                     labelColor: "text-blue-50",
-                    isActive: onlyNew,
+                    isActive: activePage === "all" && activeCategory === "ALL",
                     icon: `<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`
                 },
                 {
@@ -1477,7 +1797,7 @@
                     border: CATEGORY_STYLES.SAFETY.statBorder,
                     active: CATEGORY_STYLES.SAFETY.statActive,
                     labelColor: CATEGORY_STYLES.SAFETY.statLabel,
-                    isActive: !onlyNew && activeCategory === "SAFETY",
+                    isActive: activeCategory === "SAFETY",
                     icon: `<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>`
                 },
                 {
@@ -1487,7 +1807,7 @@
                     border: CATEGORY_STYLES.TECHNICAL.statBorder,
                     active: CATEGORY_STYLES.TECHNICAL.statActive,
                     labelColor: CATEGORY_STYLES.TECHNICAL.statLabel,
-                    isActive: !onlyNew && activeCategory === "TECHNICAL",
+                    isActive: activeCategory === "TECHNICAL",
                     icon: `<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>`
                 },
                 {
@@ -1497,7 +1817,7 @@
                     border: CATEGORY_STYLES.OTHER.statBorder,
                     active: CATEGORY_STYLES.OTHER.statActive,
                     labelColor: CATEGORY_STYLES.OTHER.statLabel,
-                    isActive: !onlyNew && activeCategory === "OTHER",
+                    isActive: activeCategory === "OTHER",
                     icon: `<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>`
                 },
                 {
@@ -1507,7 +1827,7 @@
                     border: CATEGORY_STYLES.DOCUMENTS.statBorder,
                     active: CATEGORY_STYLES.DOCUMENTS.statActive,
                     labelColor: CATEGORY_STYLES.DOCUMENTS.statLabel,
-                    isActive: !onlyNew && activeCategory === "DOCUMENTS",
+                    isActive: activeCategory === "DOCUMENTS",
                     icon: `<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>`
                 }
             ];
@@ -1536,14 +1856,15 @@
             statsBar.querySelectorAll("[data-stat-key]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const key = btn.getAttribute("data-stat-key");
-                    if (key === "NEW") {
-                        onlyNew = true;
+                    if (key === "ALL") {
+                        activePage = "all";
                         activeCategory = "ALL";
                     } else {
-                        onlyNew = false;
+                        activePage = "dashboard";
                         activeCategory = key;
                     }
                     activeSubCategory = "ALL";
+                    renderHighlights();
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
@@ -1573,9 +1894,9 @@
 
         function renderPrimaryCategories() {
             primaryCategoryBar.innerHTML = PRIMARY_CATEGORIES.map(cat => {
-                const isActive = !onlyNew && activeCategory === cat;
+                const isActive = activeCategory === cat;
                 const count = cat === "ALL"
-                    ? sobList.length
+                    ? sobList.filter(d => d.category !== "DOCUMENTS").length
                     : sobList.filter(d => d.category === cat).length;
 
                 let btnClasses = "";
@@ -1611,9 +1932,10 @@
 
             primaryCategoryBar.querySelectorAll("[data-primary-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    onlyNew = false;
                     activeCategory = btn.getAttribute("data-primary-cat");
+                    activePage = activeCategory === "ALL" ? "all" : "dashboard";
                     activeSubCategory = "ALL";
+                    renderHighlights();
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
@@ -1624,7 +1946,7 @@
         }
 
         function renderSubCategories() {
-            const subs = (!onlyNew && activeCategory !== "ALL") ? (SUB_CATEGORIES[activeCategory] || []) : [];
+            const subs = activeCategory !== "ALL" ? (SUB_CATEGORIES[activeCategory] || []) : [];
 
             if (subs.length === 0) {
                 subCategoryWrapper.classList.add("hidden");
@@ -1665,6 +1987,7 @@
             subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     activeSubCategory = btn.getAttribute("data-sub-cat");
+                    renderHighlights();
                     renderSubCategories();
                     renderDocuments();
                 });
@@ -1680,7 +2003,7 @@
             return `
                 <article
                     data-doc-index="${index}"
-                    class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${style.cardBorder} hover:border-blue-400 shadow-sm hover:shadow-md p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"
+                    class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${style.cardBorder} hover:border-blue-400 shadow-md ring-1 ring-black/5 hover:shadow-lg p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"
                 >
                     <div>
                         <div class="flex items-start sm:items-center justify-between gap-2 mb-3">
@@ -1774,7 +2097,7 @@
             return `
                 <article
                     data-doc-index="${index}"
-                    class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 transition cursor-pointer"
+                    class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-md ring-1 ring-black/5 hover:shadow-lg p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 transition cursor-pointer"
                 >
                     <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-full ${style.iconBg} flex items-center justify-center shrink-0">
@@ -1857,15 +2180,16 @@
             if (!isScriptConfigured() || isLoading || hasError) return;
 
             const query = searchQuery.trim().toLowerCase();
-            const isHomePage = !onlyNew && activeCategory === "ALL" && activeSubCategory === "ALL" && activeYear === "ALL" && query.length === 0;
-            const showLatest3PerCategory = (isHomePage || onlyNew) && activeSubCategory === "ALL" && activeYear === "ALL" && query.length === 0;
+            const isHomePage = isDashboardHomeView();
+            const isAllInstructionsPage = activePage === "all" && activeCategory === "ALL" && activeSubCategory === "ALL" && activeYear === "ALL" && query.length === 0;
 
             const filtered = sobList
                 .map((doc, index) => ({ doc, index }))
                 .filter(({ doc }) => {
-                    if (onlyNew && !isDocumentNew(doc)) return false;
-                    if (!onlyNew && activeCategory !== "ALL" && doc.category !== activeCategory) return false;
-                    if (!onlyNew && activeSubCategory !== "ALL" && doc.subCategory !== activeSubCategory) return false;
+                    // Exclude DOCUMENTS from ALL INSTRUCTIONS and Dashboard unless explicitly selected
+                    if (activeCategory === "ALL" && doc.category === "DOCUMENTS") return false;
+                    if (activeCategory !== "ALL" && doc.category !== activeCategory) return false;
+                    if (activeSubCategory !== "ALL" && doc.subCategory !== activeSubCategory) return false;
 
                     const year = getYearFromDate(doc.issueDate);
                     if (activeYear !== "ALL" && year !== activeYear) return false;
@@ -1884,36 +2208,38 @@
                     return true;
                 });
 
-            const hasActiveFilters = onlyNew || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
+            const hasActiveFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
             clearFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
             clearFiltersBtn.classList.toggle("inline-flex", hasActiveFilters);
 
-            const total = sobList.length;
+            const totalEligible = activeCategory === "DOCUMENTS"
+                ? sobList.filter(d => d.category === "DOCUMENTS").length
+                : sobList.filter(d => d.category !== "DOCUMENTS").length;
             const shown = filtered.length;
 
-            if (total === 0) {
+            if (sobList.length === 0) {
                 resultsCount.textContent = "No instructions available yet";
-            } else if (onlyNew && showLatest3PerCategory) {
-                resultsCount.textContent = "Showing latest 3 new instructions in each category";
             } else if (isHomePage) {
-                resultsCount.textContent = "Showing latest 3 instructions in each category";
+                resultsCount.textContent = "Dashboard — Showing latest 3 instructions in each category";
+            } else if (isAllInstructionsPage) {
+                resultsCount.textContent = `All Instructions — Showing all ${shown} instruction${shown === 1 ? "" : "s"} (excluding documents)`;
             } else {
-                resultsCount.textContent = shown === total
-                    ? `Showing all ${total} instruction${total === 1 ? "" : "s"}`
-                    : `Showing ${shown} of ${total} instruction${total === 1 ? "" : "s"}`;
+                resultsCount.textContent = shown === totalEligible
+                    ? `Showing all ${totalEligible} instruction${totalEligible === 1 ? "" : "s"}`
+                    : `Showing ${shown} of ${totalEligible} instruction${totalEligible === 1 ? "" : "s"}`;
             }
 
             hideAllViewStates();
 
             if (shown === 0) {
-                if (total === 0) {
+                if (sobList.length === 0) {
                     emptyStateTitle.textContent = "No instructions available yet";
                     emptyStateDesc.textContent = "New Standing Order Books, Safety Circulars, and Technical Instructions will appear here automatically once added.";
                     emptyClearBtn.classList.add("hidden");
                     emptyClearBtn.classList.remove("inline-flex");
                 } else {
                     emptyStateTitle.textContent = "No matching instructions found";
-                    emptyStateDesc.textContent = "No documents match your current search or filter selection. Try another keyword or reset the filters.";
+                    emptyStateDesc.textContent = "No documents match your current search or filter selection. Try another keyword or return to the dashboard.";
                     emptyClearBtn.classList.remove("hidden");
                     emptyClearBtn.classList.add("inline-flex");
                 }
@@ -1935,8 +2261,8 @@
             const renderItem = ({ doc, index }) =>
                 viewMode === "grid" ? createCardHtml(doc, index) : createListRowHtml(doc, index);
 
-            if (showLatest3PerCategory) {
-                const categoriesToShow = ["SAFETY", "TECHNICAL", "OTHER", "DOCUMENTS"];
+            if (isHomePage) {
+                const categoriesToShow = ["SAFETY", "TECHNICAL", "OTHER"];
                 documentContainer.className = "space-y-6 sm:space-y-7";
                 documentContainer.innerHTML = categoriesToShow.map(cat => {
                     const style = CATEGORY_STYLES[cat] || CATEGORY_STYLES.OTHER;
@@ -1962,10 +2288,10 @@
                     if (catEntries.length === 0) return "";
 
                     return `
-                        <section class="rounded-2xl border ${style.sectionBg} p-4 sm:p-5 space-y-3.5 sm:space-y-4 shadow-xs">
-                            <div class="flex items-center justify-between gap-3 pb-2 border-b border-black/10">
-                                <span class="inline-flex items-center gap-2 rounded-full bg-[#0b3c9c] text-white px-3.5 sm:px-4 py-1 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
-                                    <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+                        <section class="rounded-2xl border ${style.sectionBg} p-4 sm:p-5 space-y-3.5 sm:space-y-4 shadow-sm">
+                            <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-black/10">
+                                <span class="inline-flex items-center gap-2 rounded-full ${style.headerBg} text-white px-3.5 sm:px-4 py-1 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
+                                    <span class="w-2 h-2 rounded-full bg-white"></span>
                                     <span>${escapeHtml(cat)}</span>
                                 </span>
                                 <button
@@ -2056,9 +2382,10 @@
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(btn => {
                 btn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    onlyNew = false;
                     activeCategory = btn.getAttribute("data-filter-cat") || "ALL";
+                    activePage = activeCategory === "ALL" ? "all" : "dashboard";
                     activeSubCategory = btn.getAttribute("data-filter-sub") || "ALL";
+                    renderHighlights();
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
@@ -2103,7 +2430,7 @@
         }
 
         function resetAllFilters() {
-            onlyNew = false;
+            activePage = "dashboard";
             activeCategory = "ALL";
             activeSubCategory = "ALL";
             activeYear = "ALL";
@@ -2112,6 +2439,7 @@
             yearFilter.value = "ALL";
             clearSearchBtn.classList.add("hidden");
             clearSearchBtn.classList.remove("flex");
+            renderHighlights();
             renderStats();
             renderPrimaryCategories();
             renderSubCategories();
@@ -2183,6 +2511,7 @@
                 }
             }
 
+            renderHighlights();
             renderDocuments();
 
             if (notify) {
@@ -2226,22 +2555,29 @@
         }
 
         function switchAdminTab(tabName) {
-            const isAdd = tabName !== "manage";
-            adminTabAdd.setAttribute("aria-selected", String(isAdd));
-            adminTabManage.setAttribute("aria-selected", String(!isAdd));
+            const activeTab = tabName === "highlights" ? "highlights" : (tabName === "manage" ? "manage" : "add");
 
-            adminTabAdd.className = isAdd
-                ? "inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer shrink-0"
-                : "inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0";
+            const tabDefs = [
+                { el: adminTabAdd, key: "add" },
+                { el: adminTabHighlights, key: "highlights" },
+                { el: adminTabManage, key: "manage" }
+            ];
 
-            adminTabManage.className = !isAdd
-                ? "inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer shrink-0"
-                : "inline-flex items-center gap-2 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0";
+            tabDefs.forEach(({ el, key }) => {
+                const isSel = key === activeTab;
+                el.setAttribute("aria-selected", String(isSel));
+                el.className = isSel
+                    ? "inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-900 transition cursor-pointer shrink-0"
+                    : "inline-flex items-center gap-1.5 rounded-t-xl border border-transparent px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer shrink-0";
+            });
 
-            adminPanelAdd.classList.toggle("hidden", !isAdd);
-            adminPanelManage.classList.toggle("hidden", isAdd);
+            adminPanelAdd.classList.toggle("hidden", activeTab !== "add");
+            adminPanelHighlights.classList.toggle("hidden", activeTab !== "highlights");
+            adminPanelManage.classList.toggle("hidden", activeTab !== "manage");
 
-            if (!isAdd) {
+            if (activeTab === "highlights") {
+                populateHighlightsForm();
+            } else if (activeTab === "manage") {
                 renderAdminManageList();
             }
         }
@@ -2268,6 +2604,50 @@
             addPassword.type = "password";
             addFormError.classList.add("hidden");
             syncAddSubCategories();
+        }
+
+        async function handleHighlightsSubmit(e) {
+            e.preventDefault();
+            hlFormError.classList.add("hidden");
+
+            const nextHighlights = {
+                sobNo: hlSobNo.value.trim(),
+                sobDate: hlSobDate.value.trim(),
+                sobTitle: hlSobTitle.value.trim(),
+                driveTitle: hlDriveTitle.value.trim(),
+                driveDate: hlDriveDate.value.trim(),
+                driveNote: hlDriveNote.value.trim(),
+                memoNo: hlMemoNo.value.trim(),
+                memoDate: hlMemoDate.value.trim(),
+                memoNote: hlMemoNote.value.trim()
+            };
+
+            saveHighlightsBtn.disabled = true;
+            saveHighlightsBtnText.textContent = "Saving...";
+
+            try {
+                if (isScriptConfigured()) {
+                    await postToScript({
+                        action: "saveHighlights",
+                        password: hlPassword.value,
+                        data: nextHighlights
+                    });
+                }
+                highlightsData = nextHighlights;
+                saveLocalHighlights();
+                renderHighlights();
+                closeAdminModal();
+                showToast("Dashboard highlights updated!", "success");
+            } catch (err) {
+                highlightsData = nextHighlights;
+                saveLocalHighlights();
+                renderHighlights();
+                hlFormError.textContent = `${err.message} (Saved locally on this browser.)`;
+                hlFormError.classList.remove("hidden");
+            } finally {
+                saveHighlightsBtn.disabled = false;
+                saveHighlightsBtnText.textContent = "Save Dashboard Highlights";
+            }
         }
 
         function renderAdminManageList() {
@@ -2429,16 +2809,35 @@
             }
         }
 
+        function applyQuickSearch(value) {
+            const clean = String(value || "").trim();
+            if (!clean || clean === "—") return;
+            searchQuery = clean;
+            searchInput.value = clean;
+            clearSearchBtn.classList.remove("hidden");
+            clearSearchBtn.classList.add("flex");
+            renderHighlights();
+            syncToolbarVisibility();
+            renderDocuments();
+            searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
         /* =====================================================================
            INITIALIZATION
            ===================================================================== */
         function init() {
             document.getElementById("currentYear").textContent = new Date().getFullYear();
+            loadLocalHighlights();
+            renderHighlights();
             updateLiveClock();
             setInterval(updateLiveClock, 30000);
 
             addIssueDate.value = getTodayIso();
             syncAddSubCategories();
+
+            // Highlight quick search buttons
+            highlightSobSearchBtn.addEventListener("click", () => applyQuickSearch(highlightSobNo.textContent));
+            highlightMemoSearchBtn.addEventListener("click", () => applyQuickSearch(highlightMemoNo.textContent));
 
             // Mobile drawer listeners
             openMobileDrawerBtn.addEventListener("click", openMobileDrawer);
@@ -2451,12 +2850,29 @@
                 syncBodyScrollLock();
             });
 
-            // Sidebar navigation buttons
+            // Sidebar page buttons (Dashboard vs All Instructions)
+            document.querySelectorAll("[data-sidebar-page]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activePage = btn.getAttribute("data-sidebar-page") || "dashboard";
+                    activeCategory = "ALL";
+                    activeSubCategory = "ALL";
+                    renderHighlights();
+                    renderStats();
+                    renderPrimaryCategories();
+                    renderSubCategories();
+                    renderDocuments();
+                    updateSidebarActiveState();
+                    closeMobileDrawer();
+                });
+            });
+
+            // Sidebar category buttons
             document.querySelectorAll("[data-sidebar-cat]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    onlyNew = false;
                     activeCategory = btn.getAttribute("data-sidebar-cat") || "ALL";
+                    activePage = activeCategory === "ALL" ? "all" : "dashboard";
                     activeSubCategory = "ALL";
+                    renderHighlights();
                     renderStats();
                     renderPrimaryCategories();
                     renderSubCategories();
@@ -2482,6 +2898,7 @@
                 const hasText = searchQuery.length > 0;
                 clearSearchBtn.classList.toggle("hidden", !hasText);
                 clearSearchBtn.classList.toggle("flex", hasText);
+                renderHighlights();
                 renderDocuments();
             });
 
@@ -2490,11 +2907,13 @@
                 searchInput.value = "";
                 clearSearchBtn.classList.add("hidden");
                 clearSearchBtn.classList.remove("flex");
+                renderHighlights();
                 renderDocuments();
             });
 
             yearFilter.addEventListener("change", (e) => {
                 activeYear = e.target.value;
+                renderHighlights();
                 renderDocuments();
             });
 
@@ -2539,9 +2958,11 @@
                 if (e.target === adminModal) closeAdminModal();
             });
             adminTabAdd.addEventListener("click", () => switchAdminTab("add"));
+            adminTabHighlights.addEventListener("click", () => switchAdminTab("highlights"));
             adminTabManage.addEventListener("click", () => switchAdminTab("manage"));
             addCategory.addEventListener("change", syncAddSubCategories);
             addEntryForm.addEventListener("submit", handleAddEntrySubmit);
+            highlightsForm.addEventListener("submit", handleHighlightsSubmit);
             adminManageSearch.addEventListener("input", renderAdminManageList);
 
             toggleAddPassBtn.addEventListener("click", () => {
