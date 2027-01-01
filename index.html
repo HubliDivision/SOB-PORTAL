@@ -226,6 +226,22 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 self-start sm:self-center w-full sm:w-auto">
+                        <!-- Header Year Selector (Defaults to Latest Year, updates all KPI counts & filters) -->
+                        <div class="relative">
+                            <label for="headerYearFilter" class="sr-only">Select year for KPI counts</label>
+                            <select
+                                id="headerYearFilter"
+                                class="appearance-none rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 py-2 pl-3.5 pr-8 text-xs font-bold text-white backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-white/60 transition cursor-pointer min-h-[40px]"
+                            >
+                                <option value="ALL" class="text-slate-900">All Years</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-blue-100">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+
                         <!-- Live Date/Time Badge -->
                         <div class="hidden md:flex items-center gap-2 rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 backdrop-blur-sm text-xs">
                             <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1213,6 +1229,7 @@
         let activeCategory = "ALL";
         let activeSubCategory = "ALL";
         let activeYear = "ALL";
+        let hasInitializedYear = false;
         let searchQuery = "";
         let sortBy = "yearDesc";
         let viewMode = "grid"; // "grid" or "list"
@@ -1232,6 +1249,7 @@
         const openMobileDrawerBtn = document.getElementById("openMobileDrawerBtn");
         const closeMobileDrawerBtn = document.getElementById("closeMobileDrawerBtn");
 
+        const headerYearFilter = document.getElementById("headerYearFilter");
         const statsBar = document.getElementById("statsBar");
         const primaryCategoryBar = document.getElementById("primaryCategoryBar");
         const filterToolbar = document.getElementById("filterToolbar");
@@ -1755,9 +1773,9 @@
            RENDERING FUNCTIONS
            ===================================================================== */
         function renderAll() {
+            renderYearFilter();
             renderHighlights();
             renderStats();
-            renderYearFilter();
             renderPrimaryCategories();
             renderSubCategories();
             renderDocuments();
@@ -1766,7 +1784,11 @@
         }
 
         function renderStats() {
-            const allInstructionsCount = sobList.filter(doc => doc.category !== "DOCUMENTS").length;
+            const yearFilteredDocs = activeYear === "ALL"
+                ? sobList
+                : sobList.filter(doc => getYearFromDate(doc.issueDate) === activeYear);
+
+            const allInstructionsCount = yearFilteredDocs.filter(doc => doc.category !== "DOCUMENTS").length;
             const counts = {
                 ALL: allInstructionsCount,
                 SAFETY: 0,
@@ -1775,7 +1797,7 @@
                 DOCUMENTS: 0
             };
 
-            sobList.forEach(doc => {
+            yearFilteredDocs.forEach(doc => {
                 if (counts[doc.category] !== undefined && doc.category !== "ALL") counts[doc.category] += 1;
             });
 
@@ -1882,14 +1904,35 @@
             });
 
             const sortedYears = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
-            yearFilter.innerHTML = `<option value="ALL">All Years</option>` + sortedYears
+            const toolbarOptions = `<option value="ALL">All Years</option>` + sortedYears
                 .map(yr => `<option value="${escapeHtml(yr)}">Year: ${escapeHtml(yr)}</option>`)
                 .join("");
+            const headerOptions = `<option value="ALL" class="text-slate-900">All Years</option>` + sortedYears
+                .map(yr => `<option value="${escapeHtml(yr)}" class="text-slate-900">${escapeHtml(yr)}</option>`)
+                .join("");
 
-            if (!sortedYears.includes(activeYear)) {
-                activeYear = "ALL";
+            yearFilter.innerHTML = toolbarOptions;
+            headerYearFilter.innerHTML = headerOptions;
+
+            if (!hasInitializedYear && sortedYears.length > 0) {
+                activeYear = sortedYears[0];
+                hasInitializedYear = true;
+            } else if (activeYear !== "ALL" && !sortedYears.includes(activeYear)) {
+                activeYear = sortedYears.length > 0 ? sortedYears[0] : "ALL";
             }
+
             yearFilter.value = activeYear;
+            headerYearFilter.value = activeYear;
+        }
+
+        function setActiveYear(nextYear) {
+            activeYear = nextYear || "ALL";
+            hasInitializedYear = true;
+            yearFilter.value = activeYear;
+            headerYearFilter.value = activeYear;
+            renderHighlights();
+            renderStats();
+            renderDocuments();
         }
 
         function renderPrimaryCategories() {
@@ -2208,19 +2251,25 @@
                     return true;
                 });
 
-            const hasActiveFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== "ALL" || query.length > 0;
+            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
+            const hasActiveFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== latestYear || query.length > 0;
             clearFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
             clearFiltersBtn.classList.toggle("inline-flex", hasActiveFilters);
 
+            const yearPool = activeYear === "ALL"
+                ? sobList
+                : sobList.filter(d => getYearFromDate(d.issueDate) === activeYear);
             const totalEligible = activeCategory === "DOCUMENTS"
-                ? sobList.filter(d => d.category === "DOCUMENTS").length
-                : sobList.filter(d => d.category !== "DOCUMENTS").length;
+                ? yearPool.filter(d => d.category === "DOCUMENTS").length
+                : yearPool.filter(d => d.category !== "DOCUMENTS").length;
             const shown = filtered.length;
 
             if (sobList.length === 0) {
                 resultsCount.textContent = "No instructions available yet";
             } else if (isHomePage) {
-                resultsCount.textContent = "Dashboard — Showing latest 3 instructions in each category";
+                resultsCount.textContent = activeYear === "ALL"
+                    ? "Dashboard — Showing latest 3 instructions in each category"
+                    : `Dashboard (${activeYear}) — Showing latest 3 instructions in each category`;
             } else if (isAllInstructionsPage) {
                 resultsCount.textContent = `All Instructions — Showing all ${shown} instruction${shown === 1 ? "" : "s"} (excluding documents)`;
             } else {
@@ -2430,13 +2479,15 @@
         }
 
         function resetAllFilters() {
+            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
             activePage = "dashboard";
             activeCategory = "ALL";
             activeSubCategory = "ALL";
-            activeYear = "ALL";
+            activeYear = latestYear;
+            yearFilter.value = activeYear;
+            headerYearFilter.value = activeYear;
             searchQuery = "";
             searchInput.value = "";
-            yearFilter.value = "ALL";
             clearSearchBtn.classList.add("hidden");
             clearSearchBtn.classList.remove("flex");
             renderHighlights();
@@ -2911,11 +2962,8 @@
                 renderDocuments();
             });
 
-            yearFilter.addEventListener("change", (e) => {
-                activeYear = e.target.value;
-                renderHighlights();
-                renderDocuments();
-            });
+            headerYearFilter.addEventListener("change", (e) => setActiveYear(e.target.value));
+            yearFilter.addEventListener("change", (e) => setActiveYear(e.target.value));
 
             sortSelect.addEventListener("change", (e) => {
                 sortBy = e.target.value;
@@ -2954,6 +3002,7 @@
             // Admin Modal listeners
             closeAdminModalBtn.addEventListener("click", closeAdminModal);
             cancelAddBtn.addEventListener("click", closeAdminModal);
+            cancelHighlightsBtn.addEventListener("click", closeAdminModal);
             adminModal.addEventListener("click", (e) => {
                 if (e.target === adminModal) closeAdminModal();
             });
