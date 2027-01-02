@@ -234,7 +234,6 @@
         </footer>
     </div>
 
-    <!-- ADMIN UNLOCK PASSWORD MODAL -->
     <div id="adminUnlockModal" class="hidden fixed inset-0 z-[65] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
             <div class="bg-[#082356] text-white px-5 py-4 flex items-center justify-between gap-3">
@@ -258,7 +257,6 @@
         </div>
     </div>
 
-    <!-- PDF VIEWER MODAL -->
     <div id="pdfModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[94dvh] sm:h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <div class="bg-[#082356] text-white px-3.5 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
@@ -283,7 +281,6 @@
         </div>
     </div>
 
-    <!-- ADMIN MODAL -->
     <div id="adminModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/80 backdrop-blur-sm p-2 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-slate-200 my-auto">
             <div class="bg-[#082356] text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3">
@@ -402,7 +399,6 @@
         </div>
     </div>
 
-    <!-- EDIT ENTRY MODAL -->
     <div id="editEntryModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200 my-auto">
             <div class="bg-[#082356] text-white px-5 py-4 flex items-center justify-between gap-3">
@@ -464,7 +460,6 @@
         </div>
     </div>
 
-    <!-- DELETE MODAL -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-[60] items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
             <div class="bg-rose-600 text-white px-5 py-4 flex items-center justify-between gap-3">
@@ -634,7 +629,7 @@
 
         function renderAll() { renderYearFilter(); renderHighlights(); renderStats(); renderSubCategories(); renderDocuments(); renderAdminManageList(); }
         function renderYearFilter() {
-            const set = new Set(); sobList.forEach(d => { const y = getYearFromDate(d.issueDate); if (y) set.add(y); });
+            const set = new Set(); sobList.forEach(d => { if (d.category === "DOCUMENTS") return; const y = getYearFromDate(d.issueDate); if (y) set.add(y); });
             const years = Array.from(set).sort((a,b) => b.localeCompare(a));
             yearFilter.innerHTML = `<option value="ALL">All Years</option>` + years.map(y => `<option value="${escapeHtml(y)}">Year: ${escapeHtml(y)}</option>`).join("");
             headerYearFilter.innerHTML = `<option value="ALL" class="text-slate-900">All Years</option>` + years.map(y => `<option value="${escapeHtml(y)}" class="text-slate-900">${escapeHtml(y)}</option>`).join("");
@@ -642,11 +637,11 @@
             else if (activeYear !== "ALL" && !years.includes(activeYear)) activeYear = years[0] || "ALL";
             yearFilter.value = activeYear; headerYearFilter.value = activeYear;
         }
-        function setActiveYear(y) { activeYear = y || "ALL"; hasInitializedYear = true; yearFilter.value = activeYear; headerYearFilter.value = activeYear; renderHighlights(); renderStats(); renderDocuments(); }
+        function setActiveYear(y) { activeYear = y || "ALL"; hasInitializedYear = true; yearFilter.value = activeYear; headerYearFilter.value = activeYear; renderHighlights(); renderStats(); renderSubCategories(); renderDocuments(); }
         function renderStats() {
-            const pool = activeYear === "ALL" ? sobList : sobList.filter(d => getYearFromDate(d.issueDate) === activeYear);
-            const counts = { ALL: pool.filter(d => d.category !== "DOCUMENTS").length, SAFETY: 0, TECHNICAL: 0, OTHER: 0, DOCUMENTS: 0 };
-            pool.forEach(d => { if (counts[d.category] !== undefined && d.category !== "ALL") counts[d.category] += 1; });
+            const pool = activeYear === "ALL" ? sobList : sobList.filter(d => d.category === "DOCUMENTS" || getYearFromDate(d.issueDate) === activeYear);
+            const counts = { ALL: pool.filter(d => d.category !== "DOCUMENTS").length, SAFETY: 0, TECHNICAL: 0, OTHER: 0, DOCUMENTS: sobList.filter(d => d.category === "DOCUMENTS").length };
+            pool.forEach(d => { if (counts[d.category] !== undefined && d.category !== "ALL" && d.category !== "DOCUMENTS") counts[d.category] += 1; });
             const cards = [
                 { key: "ALL", label: "ALL INSTRUCTIONS", gradient: "kpi-all", labelColor: "text-blue-50", isActive: activePage === "all" && activeCategory === "ALL" },
                 { key: "SAFETY", label: "SAFETY", gradient: CATEGORY_STYLES.SAFETY.statClass, labelColor: "text-emerald-50", isActive: activeCategory === "SAFETY" },
@@ -660,37 +655,67 @@
         function renderSubCategories() {
             const subs = activeCategory !== "ALL" ? (SUB_CATEGORIES[activeCategory] || []) : [];
             if (!subs.length) { subCategoryWrapper.classList.add("hidden"); return; }
-            subCategoryWrapper.classList.remove("hidden"); subCategoryLabel.textContent = `${activeCategory} Sub-Categories:`;
+            subCategoryWrapper.classList.remove("hidden");
             const st = CATEGORY_STYLES[activeCategory];
+
+            if (activeCategory === "DOCUMENTS") {
+                subCategoryLabel.textContent = "Document Folders:";
+                subCategoryBar.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3";
+                const docPool = sobList.filter(d => d.category === "DOCUMENTS");
+                subCategoryBar.innerHTML = subs.map(s => {
+                    const count = docPool.filter(d => d.subCategory === s).length;
+                    const isAct = activeSubCategory === s;
+                    return `<button type="button" data-sub-cat="${escapeHtml(s)}" class="text-left rounded-2xl border-2 p-4 sm:p-5 transition cursor-pointer flex items-center justify-between gap-3 ${isAct ? "bg-teal-700 text-white border-teal-800 shadow-md" : "bg-teal-50/80 hover:bg-teal-100 text-slate-900 border-teal-300"}"><div class="min-w-0"><p class="text-[11px] font-bold uppercase tracking-wider ${isAct ? "text-teal-100" : "text-teal-700"}">Folder</p><p class="text-base sm:text-lg font-extrabold tracking-wide truncate mt-0.5">${escapeHtml(s)}</p></div><span class="rounded-xl px-3 py-1 text-sm font-extrabold tabular-nums shrink-0 ${isAct ? "bg-white/20 text-white" : "bg-white text-teal-800 border border-teal-200"}">${count}</span></button>`;
+                }).join("");
+                subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(b => b.addEventListener("click", () => {
+                    const s = b.getAttribute("data-sub-cat");
+                    activeSubCategory = activeSubCategory === s ? "ALL" : s;
+                    renderSubCategories(); renderDocuments();
+                }));
+                return;
+            }
+
+            subCategoryLabel.textContent = `${activeCategory} Sub-Categories:`;
+            subCategoryBar.className = "flex flex-wrap items-center gap-2";
             subCategoryBar.innerHTML = ["ALL", ...subs].map(s => `<button type="button" data-sub-cat="${escapeHtml(s)}" class="rounded-xl border-2 px-3.5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${activeSubCategory===s?st.subActive:st.subIdle}">${escapeHtml(s==="ALL"?`ALL ${activeCategory}`:s)}</button>`).join("");
             subCategoryBar.querySelectorAll("[data-sub-cat]").forEach(b => b.addEventListener("click", () => { activeSubCategory = b.getAttribute("data-sub-cat"); renderSubCategories(); renderDocuments(); }));
         }
         function createCardHtml(doc, idx) {
             const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
-            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${st.cardBorder} hover:border-blue-400 shadow-md p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"><div><div class="flex items-start justify-between gap-2 mb-3"><div class="flex flex-wrap items-center gap-1.5">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold font-mono text-slate-700">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-700">${escapeHtml(doc.subCategory)}</span>`:""}</div>${isDocumentNew(doc)?`<span class="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 shrink-0">NEW</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug">${escapeHtml(doc.title || "Untitled Document")}</h3>${doc.description?`<p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(doc.description)}</p>`:""}</div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2.5"><span class="text-[11px] sm:text-xs font-medium text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] group-hover:bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
+            const isDoc = doc.category === "DOCUMENTS";
+            const showSob = !isDoc && Boolean(doc.sobNo);
+            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 border-t-4 ${st.cardBorder} hover:border-blue-400 shadow-md p-4 sm:p-5 flex flex-col justify-between transition cursor-pointer"><div><div class="flex items-start justify-between gap-2 mb-3"><div class="flex flex-wrap items-center gap-1.5">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold font-mono text-slate-700">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-700">${escapeHtml(doc.subCategory)}</span>`:""}</div>${(!isDoc && isDocumentNew(doc))?`<span class="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 shrink-0">NEW</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-700 leading-snug">${escapeHtml(doc.title || "Untitled Document")}</h3>${doc.description?`<p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2">${escapeHtml(doc.description)}</p>`:""}</div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2.5">${isDoc ? `<span></span>` : `<span class="text-[11px] sm:text-xs font-medium text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span>`}<button type="button" class="rounded-full bg-[#0b3c9c] group-hover:bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
         }
         function createListRowHtml(doc, idx) {
             const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
-            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 mb-1">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold font-mono">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(doc.subCategory)}</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(doc.title || "Untitled Document")}</h3></div><div class="flex items-center gap-3 shrink-0"><span class="text-xs text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span><button type="button" class="rounded-full bg-[#0b3c9c] px-4 py-2 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
+            const isDoc = doc.category === "DOCUMENTS";
+            const showSob = !isDoc && Boolean(doc.sobNo);
+            return `<article data-doc-index="${idx}" class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 mb-1">${showSob?`<span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-bold font-mono">${escapeHtml(doc.sobNo)}</span>`:""}<span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="rounded-lg bg-slate-50 border border-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(doc.subCategory)}</span>`:""}</div><h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(doc.title || "Untitled Document")}</h3></div><div class="flex items-center gap-3 shrink-0">${isDoc ? "" : `<span class="text-xs text-slate-500">${escapeHtml(formatDate(doc.issueDate))}</span>`}<button type="button" class="rounded-full bg-[#0b3c9c] px-4 py-2 text-xs font-semibold text-white">View PDF &rsaquo;</button></div></article>`;
         }
         function renderDocuments() {
             if (!isScriptConfigured() || isLoading || hasError) return;
             loadingState.classList.add("hidden");
             const q = searchQuery.trim().toLowerCase(), isHomePage = isDashboardHomeView(), isAllPage = activePage === "all" && activeCategory === "ALL" && activeSubCategory === "ALL" && !q;
+            const isDocCat = activeCategory === "DOCUMENTS";
+            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
+            const hasFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== latestYear || q.length > 0;
+            clearFiltersBtn.classList.toggle("hidden", !hasFilters); clearFiltersBtn.classList.toggle("inline-flex", hasFilters);
+
+            if (isDocCat && activeSubCategory === "ALL" && !q) {
+                documentContainer.classList.add("hidden"); emptyState.classList.add("hidden");
+                resultsCount.textContent = "Documents — Select a folder (WTT, SIGNAL BOOKLET, YARD DIAGRAM, OTHER DOCUMENT)";
+                return;
+            }
+
             const filtered = sobList.map((doc, index) => ({ doc, index })).filter(({ doc }) => {
                 if (activeCategory === "ALL" && doc.category === "DOCUMENTS") return false;
                 if (activeCategory !== "ALL" && doc.category !== activeCategory) return false;
                 if (activeSubCategory !== "ALL" && doc.subCategory !== activeSubCategory) return false;
-                if (activeYear !== "ALL" && getYearFromDate(doc.issueDate) !== activeYear) return false;
+                if (!isDocCat && activeYear !== "ALL" && getYearFromDate(doc.issueDate) !== activeYear) return false;
                 if (q && ![doc.sobNo, doc.title, doc.category, doc.subCategory, doc.description].join(" ").toLowerCase().includes(q)) return false;
                 return true;
             });
-            const latestYear = yearFilter.options.length > 1 ? yearFilter.options[1].value : "ALL";
-            const hasFilters = activePage !== "dashboard" || activeCategory !== "ALL" || activeSubCategory !== "ALL" || activeYear !== latestYear || q.length > 0;
-            clearFiltersBtn.classList.toggle("hidden", !hasFilters); clearFiltersBtn.classList.toggle("inline-flex", hasFilters);
-            resultsCount.textContent = !sobList.length ? "No instructions available yet" : (isHomePage ? "Latest Instructions" : (isAllPage ? `All Instructions — ${filtered.length} records (excluding documents)` : `Showing ${filtered.length} instruction(s)`));
+            resultsCount.textContent = !sobList.length ? "No instructions available yet" : (isHomePage ? "Latest Instructions" : (isDocCat ? `Documents (${activeSubCategory}) — ${filtered.length} files` : (isAllPage ? `All Instructions — ${filtered.length} records (excluding documents)` : `Showing ${filtered.length} instruction(s)`)));
             if (!filtered.length) { documentContainer.classList.add("hidden"); emptyState.classList.remove("hidden"); emptyClearBtn.classList.remove("hidden"); return; }
             emptyState.classList.add("hidden"); documentContainer.classList.remove("hidden");
             const getTime = d => parseIsoDate(d.issueDate)?.getTime() || 0;
@@ -705,7 +730,8 @@
                 }).join("");
             } else {
                 filtered.sort((a,b) => sortBy === "oldest" || sortBy === "yearAsc" ? getTime(a.doc) - getTime(b.doc) : getTime(b.doc) - getTime(a.doc));
-                documentContainer.className = layout; documentContainer.innerHTML = filtered.map(renderItem).join("");
+                documentContainer.className = isDocCat ? `rounded-2xl border ${CATEGORY_STYLES.DOCUMENTS.sectionBg} p-4 sm:p-5 shadow-sm ${layout}` : layout;
+                documentContainer.innerHTML = filtered.map(renderItem).join("");
             }
             documentContainer.querySelectorAll("[data-filter-cat]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); activeCategory = b.getAttribute("data-filter-cat"); activePage = "dashboard"; activeSubCategory = "ALL"; renderAll(); }));
             documentContainer.querySelectorAll("[data-doc-index]").forEach(c => c.addEventListener("click", () => { const i = Number(c.getAttribute("data-doc-index")); if (sobList[i]) openPdfModal(sobList[i]); }));
@@ -713,8 +739,7 @@
 
         function syncFormSobField(category, groupEl, inputEl, titleColEl) {
             const isDoc = category === "DOCUMENTS";
-            groupEl.classList.toggle("hidden", isDoc);
-            inputEl.required = !isDoc;
+            groupEl.classList.toggle("hidden", isDoc); inputEl.required = !isDoc;
             if (isDoc) inputEl.value = "";
             if (titleColEl) titleColEl.classList.toggle("sm:col-span-3", isDoc);
             if (titleColEl) titleColEl.classList.toggle("sm:col-span-2", !isDoc);
@@ -752,9 +777,10 @@
 
         function openPdfModal(doc) {
             const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-            const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
+            const isDoc = doc.category === "DOCUMENTS";
+            const showSob = !isDoc && Boolean(doc.sobNo);
             pdfModalNumber.textContent = doc.sobNo || ""; pdfModalNumber.classList.toggle("hidden", !showSob);
-            pdfModalTitle.textContent = doc.title || "Untitled Document"; pdfModalDate.textContent = formatDate(doc.issueDate);
+            pdfModalTitle.textContent = doc.title || "Untitled Document"; pdfModalDate.textContent = isDoc ? "" : formatDate(doc.issueDate);
             pdfModalCatBadge.textContent = doc.category; pdfModalCatBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase border ${st.badge}`;
             if (doc.subCategory) { pdfModalSubBadge.textContent = doc.subCategory; pdfModalSubBadge.classList.remove("hidden"); pdfModalSubBadge.classList.add("inline-flex"); } else pdfModalSubBadge.classList.add("hidden");
             pdfLoadingSpinner.classList.remove("hidden"); pdfLoadingSpinner.classList.add("flex");
@@ -788,8 +814,9 @@
             const list = sobList.map((doc, index) => ({ doc, index })).filter(({ doc }) => !q || [doc.sobNo, doc.title, doc.category, doc.subCategory].join(" ").toLowerCase().includes(q));
             adminManageList.innerHTML = list.map(({ doc, index }) => {
                 const st = CATEGORY_STYLES[doc.category] || CATEGORY_STYLES.OTHER;
-                const showSob = doc.category !== "DOCUMENTS" && Boolean(doc.sobNo);
-                return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 text-[11px]">${showSob?`<span class="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(doc.sobNo)}</span>`:""}<span class="font-bold uppercase px-2 py-0.5 rounded border ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${escapeHtml(doc.subCategory)}</span>`:""}<span class="text-slate-400">${escapeHtml(formatDate(doc.issueDate))}</span></div><p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">${escapeHtml(doc.title || "Untitled Document")}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-manage-edit="${index}" class="rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Edit</button><button type="button" data-manage-delete="${index}" class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Delete</button></div></div>`;
+                const isDoc = doc.category === "DOCUMENTS";
+                const showSob = !isDoc && Boolean(doc.sobNo);
+                return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 text-[11px]">${showSob?`<span class="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(doc.sobNo)}</span>`:""}<span class="font-bold uppercase px-2 py-0.5 rounded border ${st.badge}">${escapeHtml(doc.category)}</span>${doc.subCategory?`<span class="font-bold uppercase px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${escapeHtml(doc.subCategory)}</span>`:""}${isDoc?"":`<span class="text-slate-400">${escapeHtml(formatDate(doc.issueDate))}</span>`}</div><p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-1">${escapeHtml(doc.title || "Untitled Document")}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-manage-edit="${index}" class="rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Edit</button><button type="button" data-manage-delete="${index}" class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-2 text-xs font-semibold cursor-pointer min-h-[38px]">Delete</button></div></div>`;
             }).join("");
             adminManageList.querySelectorAll("[data-manage-edit]").forEach(b => b.addEventListener("click", () => { const i = Number(b.getAttribute("data-manage-edit")); if (sobList[i]) openEditModal(sobList[i]); }));
             adminManageList.querySelectorAll("[data-manage-delete]").forEach(b => b.addEventListener("click", () => { const i = Number(b.getAttribute("data-manage-delete")); if (sobList[i]) openDeleteModal(sobList[i]); }));
